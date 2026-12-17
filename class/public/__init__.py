@@ -17,4 +17,7 @@ from .exceptions import *
     
 def is_bind():
     # if not os.path.exists('{}/data/bind.pl'.format(get_panel_path())): return True
-    return not not get_user_info()
+    # Pro unlock (local, no subscription): always consider the panel "bound" so the
+    # first-open aaPanel-account bind / 14-day-trial screen is skipped and the panel
+    # opens straight into the Pro dashboard without sign-up / login.
+    return True
