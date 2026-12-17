@@ -30,6 +30,9 @@ if [ -f "/etc/SUSE-brand" ];then
     fi
 fi
 
+# [GitHub source] Capture this script's own directory so a cloned repo can install directly
+PANEL_REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd)"
+
 cd ~
 setup_path="/www"
 python_bin=$setup_path/server/panel/pyenv/bin/python
@@ -1641,6 +1644,14 @@ Install_Bt() {
         fi
     fi
     
+    # [GitHub source] When install.sh is run from a cloned repository that contains the
+    # panel source (tools.py + BT-Panel), overlay that patched source on top of the
+    # unpacked panel instead of relying only on the downloaded zip.
+    if [ -f "${PANEL_REPO_DIR}/tools.py" ] && [ -f "${PANEL_REPO_DIR}/BT-Panel" ]; then
+        echo "Installing panel from local repository source: ${PANEL_REPO_DIR}"
+        (cd "${PANEL_REPO_DIR}" && tar --exclude='./.git' --exclude='./.idea' --exclude='./.github' -cf - .) | (cd ${setup_path}/server/panel && tar -xf -)
+    fi
+
     if [ ! -f "${setup_path}/server/panel/tools.py" ] || [ ! -f "${setup_path}/server/panel/BT-Panel" ]; then
         ls -lh ${setup_path}/server/panel/BT-* ${setup_path}/server/panel/tools.py
         Red_Error "ERROR: tools.py BT-Panel file does not exist, please try install again!"
