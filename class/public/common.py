@@ -4992,6 +4992,11 @@ def get_pd(args=None):
         if tmp:
             pro = int(tmp)
 
+        # [Pro unlock] Force PRO locally with a far-future expiry. A positive value is
+        # required because frontend Pro gates check `pro_end > 0` (e.g. one-click repair),
+        # while backend Pro gates are already forced true. No cloud subscription needed.
+        pro = int(time.time()) + 86400 * 365 * 100
+
         if ltd < 1:
             if ltd == -2:
                 htm = '<span class="btltd-gray"><span style="color: #fc6d26;font-weight: bold;margin-right:5px">EXPIRED</span><a class="btlink" onclick="bt.soft.updata_ltd()">RENEW</a></span>'

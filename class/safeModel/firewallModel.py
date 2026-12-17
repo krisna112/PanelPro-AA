@@ -1303,15 +1303,8 @@ class main(safeBase):
 
 
     def __check_auth(self):
-        try:
-            from pluginAuth import Plugin
-            plugin_obj = Plugin(False)
-            plugin_list = plugin_obj.get_plugin_list()
-            if int(plugin_list['ltd']) > time.time():
-                return True
-            return False
-        except:
-            return False
+        # [Pro unlock] Force PRO locally (no cloud subscription needed)
+        return True
 
 
     def set_domain_ip2(self, args):

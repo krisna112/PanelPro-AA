@@ -45,8 +45,8 @@ class ftplog:
         from plugin_auth_v2 import Plugin as Plugin
         plugin_obj = Plugin(False)
         plugin_list = plugin_obj.get_plugin_list()
-        import PluginLoader
-        self.__IS_PRO_MEMBER = PluginLoader.get_auth_state() > 0
+        # [Pro unlock] Force PRO member locally (no cloud subscription needed)
+        self.__IS_PRO_MEMBER = True
         return int(plugin_list["pro"]) > time.time() or self.__IS_PRO_MEMBER
 
     def get_file_list(self, path, is_bakcup=False):

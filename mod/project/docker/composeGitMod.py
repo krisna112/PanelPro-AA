@@ -244,12 +244,7 @@ class main(ComposeGitDeploy):
         except Exception:
             return fallback
         count = max(1, min(20, count))
-        try:
-            import PluginLoader
-            if PluginLoader.get_auth_state() < 1 and count != 5:
-                return 5
-        except Exception:
-            pass
+        # [Pro unlock] PRO version: keep the requested copy count
         return count
 
     @staticmethod

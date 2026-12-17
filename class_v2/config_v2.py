@@ -2194,12 +2194,8 @@ class config:
         return public.GetNumLines('logs/error.log', 2000)
 
     def is_pro(self, get):
-        import panelAuth, json
-        pdata = panelAuth.panelAuth().create_serverid(None)
-        url = public.GetConfigValue('home') + '/api/panel/is_pro'
-        pluginTmp = public.httpPost(url, pdata)
-        pluginInfo = json.loads(pluginTmp)
-        return pluginInfo
+        # [Pro unlock] Report PRO locally, no cloud subscription required
+        return {'status': True, 'msg': 'Pro', 'is_pro': True, 'pro': 0, 'ltd': -1}
 
     def get_token(self, get):
         import panel_api_v2 as panelApi

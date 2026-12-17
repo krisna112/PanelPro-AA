@@ -1650,12 +1650,7 @@ def save_site_git_conf(self, get):
             ).setField("ignore_paths", json.dumps(cleaned))
         if _has_field(get, "number_copies"):
             number_copies = int(get.get("number_copies", 5) or 5)
-            import PluginLoader
-            if PluginLoader.get_auth_state() < 1 and number_copies != 5:
-                raise ValueError(
-                    "Sorry. Free version users are only supported to save "
-                    "5 deployment records."
-                )
+            # [Pro unlock] PRO version: no 5-record limit on deployment copies
             public.M("git_sites_auth").where(
                 "site_id=?", (site_id,)
             ).setField("number_copies", number_copies)

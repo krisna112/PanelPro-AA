@@ -7476,9 +7476,8 @@ def panel_mod_v2(name=None, sub_name=None, fun=None, stype=None):
 def check_auth_v2(pdata=None):
     comReturn = comm.local()
     if comReturn: return comReturn
-    if os.path.exists('data/.is_pro.pl'):
-        return public.return_message(0, 0, 'true')
-    return public.return_message(-1, 0, 'false')
+    # [Pro unlock] Always report PRO without subscription
+    return public.return_message(0, 0, 'true')
 
 
 @app.route('/bind', methods=method_get)

@@ -143,8 +143,8 @@ class database(datatool.datatools):
         if not pro_value or str(pro_value).strip() == "":
             pro_value = plugin_list.get("ltd", "0")
 
-        import PluginLoader
-        self.__IS_PRO_MEMBER = PluginLoader.get_auth_state() > 0
+        # [Pro unlock] Force PRO member locally (no cloud subscription needed)
+        self.__IS_PRO_MEMBER = True
         return int(pro_value) > time.time() or self.__IS_PRO_MEMBER
 
     def __check_mysql_query_error(self, result):
