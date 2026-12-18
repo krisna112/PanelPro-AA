@@ -34,7 +34,7 @@
 			"manageVersions": "Manage versions",
 			"noRuntimeInstalled": "Please open [Node Version Manager], install at least 1 Node version to continue",
 			"loading": "Loading, please wait...",
-			"panelManaged": "aaPanel-managed",
+			"panelManaged": "Ocean Panel-managed",
 			"systemNode": "System Node.js",
 			"scanWithSystemNode": "Scan with System Node.js",
 			"installManagerRequired": "Please install the Node.js manager",

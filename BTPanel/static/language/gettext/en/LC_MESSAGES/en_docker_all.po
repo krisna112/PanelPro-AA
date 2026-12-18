@@ -488,7 +488,7 @@ msgstr ""
 msgid "There's no way to do that"
 msgstr ""
 
-msgid "Docker service setup failed, please turn off aapanel anti-intrusion and try again!"
+msgid "Docker service setup failed, please turn off Ocean Panel anti-intrusion and try again!"
 msgstr ""
 
 msgid "Setup failed! Reason for failure:{}"

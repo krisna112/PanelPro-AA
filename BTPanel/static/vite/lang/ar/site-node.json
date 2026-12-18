@@ -34,7 +34,7 @@
 			"manageVersions": "إدارة الإصدارات",
 			"noRuntimeInstalled": "يرجى فتح [مدير إصدارات Node]، وتثبيت إصدار Node واحد على الأقل للمتابعة",
 			"loading": "جاري التحميل، يرجى الانتظار...",
-			"panelManaged": "مُدار بواسطة aaPanel",
+			"panelManaged": "مُدار بواسطة Ocean Panel",
 			"systemNode": "Node.js النظام",
 			"scanWithSystemNode": "فحص باستخدام Node.js النظام",
 			"installManagerRequired": "يرجى تثبيت مدير Node.js",

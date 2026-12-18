@@ -13,7 +13,7 @@
 				"customize": "Customize situs Anda",
 				"dashboard": "Dashboard yang",
 				"demo": "← Login gratis animasi preview",
-				"description": "Gunakan sesi aaPanel aktif Anda untuk membuka dashboard WordPress situs yang dipilih tanpa memasukkan kembali pengesahan WordPress.",
+				"description": "Gunakan sesi Ocean Panel aktif Anda untuk membuka dashboard WordPress situs yang dipilih tanpa memasukkan kembali pengesahan WordPress.",
 				"getStarted": "Bermula dengan",
 				"greeting": "Selamat Datang Admin",
 				"healthy": "Situs Anda berjalan dengan baik.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Masuk dengan kata sandi",
 				"plugin": {
 					"benefitAccess": "Masukkan WP Admin untuk mengelola plugin dalam satu klik",
-					"description": "Pergi langsung dari aaPanel ke WordPress Admin untuk mengelola plugin Anda—tidak ada nama pengguna atau kata sandi untuk masuk.",
+					"description": "Pergi langsung dari Ocean Panel ke WordPress Admin untuk mengelola plugin Anda—tidak ada nama pengguna atau kata sandi untuk masuk.",
 					"title": "Kelola plugin WordPress"
 				},
 				"plugins": "Plugin",
@@ -39,7 +39,7 @@
 				"siteHealth": "Status kesehatan situs",
 				"theme": {
 					"benefitAccess": "Masukkan WP Admin untuk mengelola tema dalam satu klik",
-					"description": "Pergi langsung dari aaPanel ke WordPress Admin untuk mengelola tema Anda—tidak ada nama pengguna atau kata sandi untuk masuk.",
+					"description": "Pergi langsung dari Ocean Panel ke WordPress Admin untuk mengelola tema Anda—tidak ada nama pengguna atau kata sandi untuk masuk.",
 					"title": "Kelola tema WordPress"
 				},
 				"title": "Buka admin WordPress",

@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: 沐落 <cjx@aapanel.com>
 # | Author: lx
@@ -58,7 +58,7 @@ class mail_msg:
         data['ps'] = 'Email is used to receive panel message push'
         data['version'] = '1.1'
         data['date'] = '2022-08-10'
-        data['author'] = 'aaPanel'
+        data['author'] = 'Ocean Panel'
         data['title'] = 'Email'
         data['help'] = 'http://www.aapanel.com'
         return data
@@ -154,7 +154,7 @@ class mail_msg:
         except:pass
         return msg,title
 
-    def send_msg(self,msg , title = 'aaPanel panel message push',to_email = None):
+    def send_msg(self,msg , title = 'Ocean Panel panel message push',to_email = None):
         """
         邮箱发送
         @msg 消息正文

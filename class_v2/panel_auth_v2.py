@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2019 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2019 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 # -------------------------------------------------------------------
@@ -28,7 +28,6 @@ class panelAuth:
     @property
     def __official_url(self):
         # todo dev测试 上线前切换
-        # return "http://dev.aapanel.com"
         return public.OfficialApiBase()
 
     def create_serverid(self, get):
@@ -105,7 +104,7 @@ class panelAuth:
                 return data
             data=data['message']
             if not data:
-                return public.return_message(-1, 0, public.lang("Please log in to your aaPanel account on the panel first!"))
+                return public.return_message(-1, 0, public.lang("Please log in to your Ocean Panel account on the panel first!"))
             if not data['success']:
                 return public.return_message(-1, 0,data['msg'])
             # if len(data['res']) == 6:
@@ -1001,7 +1000,7 @@ class panelAuth:
 
     def _check_official_url(self, url):
         """校验 URL 为 https 且域名与官网主域名一致。
-        官网签发 login_url 固定用主域名(www.aapanel.com / dev 环境 dev.aapanel.com)，
+        官网签发 login_url 固定用主域名(www.oceanpanel.com / dev 环境 dev.oceanpanel.com)，
         """
         if not isinstance(url, str) or not url.startswith('https://'):
             return False
@@ -1075,7 +1074,7 @@ class panelAuth:
 
             data = data['message']
             if not data:
-                return public.return_message(-1, 0, public.lang("Please log in to your aaPanel account on the panel first!"))
+                return public.return_message(-1, 0, public.lang("Please log in to your Ocean Panel account on the panel first!"))
             if not data['success']:
                 # public.print_log('1')
                 return public.return_message(-1, 0,data['msg'])

@@ -361,17 +361,17 @@
 				"hide": "Hide",
 				"restore": "Restore",
 				"confirmTitle": "Hint",
-				"confirmContent": "After hiding, you can use aaPanel normally. Please do not repeat the current creation operation, as this may cause conflicts."
+				"confirmContent": "After hiding, you can use Ocean Panel normally. Please do not repeat the current creation operation, as this may cause conflicts."
 			},
 			"layout": {
-				"title": "aaPanel Setup Wizard"
+				"title": "Ocean Panel Setup Wizard"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "Software install entry is unavailable",
 				"projectPathUnavailable": "Project path unavailable"
 			},
 			"welcome": {
-				"title": "Welcome to aaPanel",
+				"title": "Welcome to Ocean Panel",
 				"description": "Let's set up your first project in minutes.",
 				"softwarePage": "Software page",
 				"lastConfig": "Last deployed: ",
@@ -383,7 +383,7 @@
 					},
 					"importProject": {
 						"title": "Import an existing project",
-						"description": "Choose where your project is stored. aaPanel will suggest a project type for you to review."
+						"description": "Choose where your project is stored. Ocean Panel will suggest a project type for you to review."
 					},
 					"php": {
 						"title": "Create PHP site",
@@ -413,9 +413,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel Project Import",
+				"brand": "Ocean Panel Project Import",
 				"title": "Import an existing project",
-				"description": "Choose where your project is stored. aaPanel will suggest a project type for you to review.",
+				"description": "Choose where your project is stored. Ocean Panel will suggest a project type for you to review.",
 				"steps": {
 					"source": "Choose a source",
 					"analyzing": "Analyzing project",
@@ -448,7 +448,7 @@
 						"projectArchive": "Project archive",
 						"dropTitle": "Drop an archive here or choose a file",
 						"dropHint": "ZIP, TAR.GZ or TGZ · Up to 5 GB",
-						"localHint": "The directory on this aaPanel server where the archive will be extracted.",
+						"localHint": "The directory on this Ocean Panel server where the archive will be extracted.",
 						"cleanup": "Import cleanup",
 						"cleanupHint": "Remove temporary files after import"
 					},
@@ -495,7 +495,7 @@
 					},
 					"localArchive": {
 						"title": "Configure local source",
-						"description": "Choose a project folder or archive stored on this aaPanel server.",
+						"description": "Choose a project folder or archive stored on this Ocean Panel server.",
 						"action": "Analyze source",
 						"archiveLocation": "Project source",
 						"archiveHint": "Select a project folder or a ZIP, TAR.GZ or TGZ archive from the current server.",
@@ -593,7 +593,7 @@
 					"saveSettings": "Save settings"
 				},
 				"directory": {
-					"currentServer": "Current aaPanel server",
+					"currentServer": "Current Ocean Panel server",
 					"localTitle": "Select local directory",
 					"remoteTitle": "Select remote directory",
 					"empty": "No child directories in this simulated location",
@@ -621,7 +621,7 @@
 				},
 				"success": {
 					"title": "Project imported successfully",
-					"description": "The project is now available in your aaPanel website list.",
+					"description": "The project is now available in your Ocean Panel website list.",
 					"domain": "Domain",
 					"project": "Project",
 					"type": "Type",

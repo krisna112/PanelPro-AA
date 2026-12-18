@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2017 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hezhihong <hezhihong@aapanel.com>
 # -------------------------------------------------------------------
@@ -89,7 +89,7 @@ class main(safeBase):
   `black_reason` INTEGER
 )'''
 
-            #black_reason 0 手动添加 1 ssh爆破ip 2 aapanel爆破ip 3 ftp爆破ip 4 历史记录爆破ip
+            #black_reason 0 手动添加 1 ssh爆破ip 2 Ocean Panel爆破ip 3 ftp爆破ip 4 历史记录爆破ip
 
             sql.execute(black_white_sql, ())
             sql.close()
@@ -332,7 +332,7 @@ class main(safeBase):
                 for line in line_list:
                     if line =='' or len(line)<50 :continue
                     
-                    # ssh_info={"user":"","exptime":"","ip":"","authservice":"aapanel safe","country_code":"","logintime":"","service":"","country_name":"","timeleft":"","lock_status":'unlock'}
+                    # ssh_info={"user":"","exptime":"","ip":"","authservice":"Ocean Panel safe","country_code":"","logintime":"","service":"","country_name":"","timeleft":"","lock_status":'unlock'}
                     ssh_info={"user":"","exptime":"","ip":"","authservice":"","country_code":"","logintime":"","service":"","country_name":"","timeleft":"","lock_status":'unlock'}
                     user='root'
                     ip = self._ssh_peer(line)
@@ -524,23 +524,23 @@ class main(safeBase):
         if not self._config['global_status']:
             return 
         # public.print_log('防爆破脚本开始运行...')
-        aapanel_login_info=[]
+        oceanpanel_login_info=[]
         now_time=old_limit=time.time()
         if  self._config['username_status']:
             limit_time=int(self._config['based_on_username']['limit'])*60
             count=int(self._config['based_on_username']['count'])
             
             start_time=public.format_date(times=now_time-limit_time)
-            aapanel_login_info=public.M('logs').where('type=? and addtime>=? and log LIKE ?',('Login',start_time,'%is incorrec%')).select()
-            aapanel_login_limit=now_time+limit_time
+            oceanpanel_login_info=public.M('logs').where('type=? and addtime>=? and log LIKE ?',('Login',start_time,'%is incorrec%')).select()
+            oceanpanel_login_limit=now_time+limit_time
             try:
                 old_limit=int(public.readFile(self._limit_file))
             except:old_limit=now_time
-            if len(aapanel_login_info)>=count and old_limit<=now_time:
-                public.writeFile(self._limit_file,str(aapanel_login_limit))
+            if len(oceanpanel_login_info)>=count and old_limit<=now_time:
+                public.writeFile(self._limit_file,str(oceanpanel_login_limit))
                 # public.print_log('统计到面板登录最大尝试次数')
                 # public.print_log('当前时间为：{}'.format(public.format_date(times=now_time)))
-                # public.print_log('限制时间为：{}'.format(public.format_date(times=aapanel_login_limit)))
+                # public.print_log('限制时间为：{}'.format(public.format_date(times=oceanpanel_login_limit)))
             
             
         if self._config['ip_status']:
@@ -651,7 +651,7 @@ class main(safeBase):
         keyword=get.keyword.strip()
         result=[]
         limit_time=int(self._config['history_limit'])*60  #默认最近1小时
-        aapanel_user=public.M('users').where("id=?", (1,)).getField('username')
+        oceanpanel_user=public.M('users').where("id=?", (1,)).getField('username')
         start_time=public.format_date(times=now_time-limit_time)
         if self._config['history_start'] !=0 and int(time.time())-int(self._config['history_start'])<limit_time:
             start_time=public.format_date(times=self._config['history_start'])
@@ -667,17 +667,17 @@ class main(safeBase):
                     timeleft= 0 if now_time>public.to_date(i['addtime'])+limit_time else now_time-(public.to_date(i['addtime'])+limit_time)
                     tt_time=public.format_date(times=public.to_date(times=i['addtime'])+limit_time)
                     single_info={"timeleft":timeleft,
-                    "user":aapanel_user,
+                    "user":oceanpanel_user,
                     "ip":ip,
-                    "authservice":"aapanel",
+                    "authservice":"Ocean Panel",
                     "exptime":tt_time,#当前时间-超时时间-登录时间
                     "country_code":"",
                     "logintime":i['addtime'],
-                    "service":"aapanel",
+                    "service":"Ocean Panel",
                     "country_name":""
                     }
                     #搜索过滤
-                    if keyword !='' and (keyword in aapanel_user or keyword in ip or keyword in "aapanel" or keyword in i['addtime']) :result.append(single_info)
+                    if keyword !='' and (keyword in oceanpanel_user or keyword in ip or keyword in "Ocean Panel" or keyword in i['addtime']) :result.append(single_info)
                     if keyword =='':result.append(single_info)
             #取ssh记录
             _,ssh_result=self.get_ssh_info_v2()
@@ -695,14 +695,14 @@ class main(safeBase):
                     "country_name":""
                     }
                 #搜索过滤
-                if keyword !='' and (keyword in aapanel_user or keyword in i["address"] or keyword in "sshd" or keyword in single_info['logintime']) :result.append(single_info)
+                if keyword !='' and (keyword in oceanpanel_user or keyword in i["address"] or keyword in "sshd" or keyword in single_info['logintime']) :result.append(single_info)
                 if keyword =='':result.append(single_info)
 
                     
         elif get.types == 'ip':
             ip_info=public.M('black_white').where('add_type=? and timeout !=? and add_time>?', ('black',0,start_time )).select()
             for i in ip_info:
-                if keyword !='' and (keyword not in i['ip'] and keyword in "aapanel" and  keyword in i['addtime']) :continue
+                if keyword !='' and (keyword not in i['ip'] and keyword in "Ocean Panel" and  keyword in i['addtime']) :continue
                 add_time=int(public.to_date(times=i['add_time']))
                 exptime=add_time+i['timeout']
                 timeleft= 0 if now_time>exptime else exptime-now_time
@@ -712,10 +712,10 @@ class main(safeBase):
                 "begin":i['add_time'],
                 "country_code":"",
                 "note":"",
-                "action":"aapanel",
+                "action":"Ocean Panel",
                 "country_name":"",
                 'lock_status':'blocked',
-                'block_reason':'Trigger SSH explosion-proof rule breaking' if i['black_reason']==1 else 'Trigger aapanel explosion-proof rule breaking'
+                'block_reason':'Trigger SSH explosion-proof rule breaking' if i['black_reason']==1 else 'Trigger Ocean Panel explosion-proof rule breaking'
                 }
                 result.append(single_info)
                 
@@ -748,10 +748,10 @@ class main(safeBase):
         ]}
         """
         # 常量定义：避免硬编码，便于维护
-        SERVICE_AAPANEL = "aapanel"
+        SERVICE_OCEANPANEL = "Ocean Panel"
         SERVICE_SSHD = "sshd"
         BLOCK_REASON_SSH = "Trigger SSH explosion-proof rule breaking"
-        BLOCK_REASON_PANEL = "Trigger aapanel explosion-proof rule breaking"
+        BLOCK_REASON_PANEL = "Trigger Ocean Panel explosion-proof rule breaking"
 
         # 初始化配置和时间参数
         self._config = self.read_config()
@@ -761,15 +761,15 @@ class main(safeBase):
         start_time = self._get_start_time(now_time, limit_time)
 
         # 获取用户名
-        aapanel_user = public.M('users').where("id=?", (1,)).getField('username')
+        oceanpanel_user = public.M('users').where("id=?", (1,)).getField('username')
 
         result = []
         # 根据类型分发处理逻辑
         if get.types == 'login':
             result = self._handle_login_type(
                 start_time, now_time, limit_time, 
-                aapanel_user, keyword, 
-                SERVICE_AAPANEL, SERVICE_SSHD
+                oceanpanel_user, keyword, 
+                SERVICE_OCEANPANEL, SERVICE_SSHD
             )
             # 排序
             if len(result)>1:
@@ -777,7 +777,7 @@ class main(safeBase):
         elif get.types == 'ip':
             result = self._handle_ip_type(
                 start_time, now_time, keyword,
-                SERVICE_AAPANEL, BLOCK_REASON_SSH, BLOCK_REASON_PANEL
+                SERVICE_OCEANPANEL, BLOCK_REASON_SSH, BLOCK_REASON_PANEL
             )
 
             # 排序
@@ -797,7 +797,7 @@ class main(safeBase):
             return public.format_date(times=config_start)
         return public.format_date(times=now_time - limit_time)
 
-    def _handle_login_type(self, start_time, now_time, limit_time, aapanel_user, keyword, service_panel, service_sshd):
+    def _handle_login_type(self, start_time, now_time, limit_time, oceanpanel_user, keyword, service_panel, service_sshd):
         """处理登录类型(login)的记录逻辑"""
         result = []
         # 1. 处理面板登录记录
@@ -807,7 +807,7 @@ class main(safeBase):
         ).select()
         for login_log in panel_logs:
             login_info = self._build_panel_login_info(
-                login_log, aapanel_user, now_time, limit_time, service_panel
+                login_log, oceanpanel_user, now_time, limit_time, service_panel
             )
             if self._is_match_keyword(login_info, keyword, service_panel):
                 result.append(login_info)
@@ -1220,7 +1220,7 @@ class main(safeBase):
         """
         @name 获取防护配置
         """
-        result={'based_on_username':['aapanel'],'based_on_ip':['ssh']}
+        result={'based_on_username':['Ocean Panel'],'based_on_ip':['ssh']}
             
         return public.return_message(0,0,result)
     

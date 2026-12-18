@@ -13,7 +13,7 @@
 				"customize": "自定义站点",
 				"dashboard": "仪表盘",
 				"demo": "免密码登录动画预览",
-				"description": "从 aaPanel 直接进入 WordPress 仪表盘，无需输入用户名或密码。",
+				"description": "从 Ocean Panel 直接进入 WordPress 仪表盘，无需输入用户名或密码。",
 				"getStarted": "开始使用",
 				"greeting": "欢迎，Admin",
 				"healthy": "站点运行良好。",
@@ -29,7 +29,7 @@
 				"passwordLogin": "使用密码登录",
 				"plugin": {
 					"benefitAccess": "一键进入 WP 后台管理插件",
-					"description": "从 aaPanel 直接进入 WordPress 后台管理插件，无需输入用户名或密码。",
+					"description": "从 Ocean Panel 直接进入 WordPress 后台管理插件，无需输入用户名或密码。",
 					"title": "管理 WP 插件"
 				},
 				"plugins": "插件",
@@ -39,7 +39,7 @@
 				"siteHealth": "站点健康状态",
 				"theme": {
 					"benefitAccess": "一键进入 WP 后台管理主题",
-					"description": "从 aaPanel 直接进入 WordPress 后台管理主题，无需输入用户名或密码。",
+					"description": "从 Ocean Panel 直接进入 WordPress 后台管理主题，无需输入用户名或密码。",
 					"title": "管理 WP 主题"
 				},
 				"title": "打开 WP 后台",

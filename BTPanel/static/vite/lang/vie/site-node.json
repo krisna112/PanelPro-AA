@@ -34,7 +34,7 @@
 			"manageVersions": "Quản lý phiên bản",
 			"noRuntimeInstalled": "Vui lòng mở [Trình quản lý phiên bản NodeJS], cài đặt ít nhất 1 phiên bản nút để tiếp tục",
 			"loading": "Đang tải, vui lòng đợi ...",
-			"panelManaged": "Do aaPanel quản lý",
+			"panelManaged": "Do Ocean Panel quản lý",
 			"systemNode": "Node.js hệ thống",
 			"scanWithSystemNode": "Quét bằng Node.js hệ thống",
 			"installManagerRequired": "Vui lòng cài đặt trình quản lý Node.js",

@@ -89,7 +89,7 @@
 			"noRepository": "Collega un repository Git in {settings} per abilitare la distribuzione automatica.",
 			"buildDeploy": "Compilazione e distribuzione",
 			"commandPreview": "Anteprima dei comandi di distribuzione",
-			"commandPreviewHelp": "L’anteprima mostra i comandi per la directory di distribuzione gestita da aaPanel. Concedi l’accesso al repository e agli script a collaboratori fidati.",
+			"commandPreviewHelp": "L’anteprima mostra i comandi per la directory di distribuzione gestita da Ocean Panel. Concedi l’accesso al repository e agli script a collaboratori fidati.",
 			"unsaved": "Modifiche non salvate",
 			"saved": "Salvato",
 			"saveConfig": "Salva configurazione",

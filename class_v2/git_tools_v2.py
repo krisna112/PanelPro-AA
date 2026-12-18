@@ -207,7 +207,7 @@ def _environment(config):
             "-o UserKnownHostsFile=/root/.ssh/known_hosts"
         ).format(shlex.quote(config["key_path"]))
     elif config["auth_type"] == "token":
-        auth_dir = tempfile.mkdtemp(prefix="aapanel_git_auth_")
+        auth_dir = tempfile.mkdtemp(prefix="oceanpanel_git_auth_")
         os.chmod(auth_dir, 0o700)
         username_file = os.path.join(auth_dir, "username")
         token_file = os.path.join(auth_dir, "token")
@@ -442,7 +442,7 @@ def _mirror_repository(self, site_id, config, branch, refresh=True):
     os.makedirs(cache_dir, mode=0o700, exist_ok=True)
     import fcntl
     lock_handle = open(
-        "/tmp/aapanel_git_cache_{}_{}.lock".format(
+        "/tmp/oceanpanel_git_cache_{}_{}.lock".format(
             int(site_id), branch.replace("/", "__")
         ),
         "a+",
@@ -799,7 +799,7 @@ def get_commit_detail(self, get):
 def _deploy_lock(site_id):
     import fcntl
     lock_handle = open(
-        "/tmp/aapanel_git_deploy_{}.lock".format(int(site_id)), "a+"
+        "/tmp/oceanpanel_git_deploy_{}.lock".format(int(site_id)), "a+"
     )
     try:
         try:
@@ -960,7 +960,7 @@ def _deploy_revision(
     try:
         with _deploy_lock(site_id):
             temporary_root = tempfile.mkdtemp(
-                prefix=".aapanel_git_deploy_", dir=parent_dir
+                prefix=".oceanpanel_git_deploy_", dir=parent_dir
             )
             shallow = not commit_hash
             # 克隆项目
@@ -972,7 +972,7 @@ def _deploy_revision(
             _run(["reset", "--hard", full_commit], config, cwd=target_path)
             commit_info = _commit_info(target_path, config, full_commit)
             log_lines.append("commit: {}".format(full_commit))
-            backup_path = "{}.aapanel_git_backup_{}".format(
+            backup_path = "{}.oceanpanel_git_backup_{}".format(
                 site_path, uuid.uuid4().hex[:12]
             )
             # 重命名网站目录为备份
@@ -1103,7 +1103,7 @@ def _deploy_merge(
     try:
         with _deploy_lock(site_id):
             temporary_root = tempfile.mkdtemp(
-                prefix=".aapanel_git_deploy_", dir=parent_dir
+                prefix=".oceanpanel_git_deploy_", dir=parent_dir
             )
             shallow = not commit_hash
             target_path = _clone(config, branch, temporary_root, shallow)

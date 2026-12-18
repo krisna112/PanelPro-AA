@@ -188,7 +188,7 @@ class main:
         import asyncio
         account_id = self._get_value(get, "id") or self._get_value(get, "account_id")
         target = self._get_value(get, "target") or self._get_value(get, "chat_id") or self._get_value(get, "channel_id")
-        text = self._get_value(get, "text") or "aaPanel social bot test"
+        text = self._get_value(get, "text") or "Ocean Panel social bot test"
         if not target:
             return return_response(False, "target is required")
         config = self.store.load_runtime()

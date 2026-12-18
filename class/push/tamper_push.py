@@ -1,6 +1,6 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2020 宝塔软件(https://www.bt.cn) All rights reserved.
 # +-------------------------------------------------------------------
@@ -83,7 +83,7 @@ class tamper_push(base_push):
         data['ps'] = 'Tamper-proof for Enterprise'
         data['version'] = '1.0'
         data['date'] = '2023-03-24'
-        data['author'] = 'aaPanel'
+        data['author'] = 'Ocean Panel'
         data['help'] = 'http://www.bt.cn/bbs'
         return data
 

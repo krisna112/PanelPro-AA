@@ -123,7 +123,7 @@ def pretty_title(services_name: str) -> str:
         "php-fpm-86": "PHP 8.6 FPM",
 
         # plugins
-        "btwaf": "aaPanel WAF",
+        "btwaf": "Ocean Panel WAF",
         "fail2ban": "Fail2Ban",
     }
     return title.get(services_name, services_name)

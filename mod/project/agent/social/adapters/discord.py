@@ -229,7 +229,7 @@ class DiscordAdapter(BaseSocialAdapter):
             "d": {
                 "token": token,
                 "intents": intents,
-                "properties": {"os": "linux", "browser": "aapanel", "device": "aapanel"}
+                "properties": {"os": "linux", "browser": "oceanpanel", "device": "oceanpanel"}
             }
         }
         await self._ws.send_str(json.dumps(identify))

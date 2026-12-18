@@ -34,7 +34,7 @@
 			"manageVersions": "Gérer la version",
 			"noRuntimeInstalled": "Veuillez ouvrir [Node Version Manager], installer au moins 1 version de nœud pour continuer",
 			"loading": "Chargement, veuillez attendre ...",
-			"panelManaged": "Géré par aaPanel",
+			"panelManaged": "Géré par Ocean Panel",
 			"systemNode": "Node.js système",
 			"scanWithSystemNode": "Analyser avec le Node.js système",
 			"installManagerRequired": "Veuillez installer le gestionnaire Node.js",

@@ -1,7 +1,7 @@
 #!/www/server/panel/pyenv/bin/python
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
 # docker compose - 从 git 部署：webhook 插件回调入口
 # 由 plugin/webhook 的 shell 脚本调用，只做“写入排队记录 + 拉起 worker”，

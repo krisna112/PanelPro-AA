@@ -151,10 +151,10 @@ class BaseTask:
         beautified_list = self._beautify_msg_list(msg_list)
         content = "\n\n".join(beautified_list)
 
-        # 钉钉：确保标题包含 aapanel
+        # 钉钉：确保标题包含 Ocean Panel
         title = self.title
-        if "aapanel" not in title.lower():
-            title += " - aaPanel"
+        if "ocean panel" not in title.lower():
+            title += " - Ocean Panel"
 
         return f"#### 🔔 {title}\n\n{headers}\n\n{content}"
 
@@ -355,8 +355,8 @@ class BaseTask:
         if spc is None:
             spc = "\n\n"
         title = self.title
-        if dingding and "aapanel" not in title:
-            title += "aapanel"
+        if dingding and "Ocean Panel" not in title:
+            title += "Ocean Panel"
         return spc.join([
             "#### {}".format(title),
             ">Server:" + push_public_data['server_name'],

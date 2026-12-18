@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -282,7 +282,7 @@ class plugin_deployment:
 
             if not os.path.exists(packageZip): raise ValueError('File download failed!' + packageZip)
             ok = self.set_temp_file(packageZip,path)
-            if not ok: raise ValueError( public.lang("Cannot find [aaPanel Auto Deployment Configuration File] in the installation package"))
+            if not ok: raise ValueError( public.lang("Cannot find [Ocean Panel Auto Deployment Configuration File] in the installation package"))
 
             #设置权限
             self.WriteLogs(json.dumps({'name':'Setting permissions','total':0,'used':0,'pre':0,'speed':0, 'status': 0}))

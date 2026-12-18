@@ -40,7 +40,7 @@ IMPORT_STEPS = [
     {"key": "preflight", "title": "Validate import settings", "status": STEP_WAITING},
     {"key": "runtime", "title": "Prepare project runtime", "status": STEP_WAITING},
     {"key": "commit_files", "title": "Commit project files", "status": STEP_WAITING},
-    {"key": "create_project", "title": "Create aaPanel project", "status": STEP_WAITING},
+    {"key": "create_project", "title": "Create Ocean Panel project", "status": STEP_WAITING},
     {"key": "database", "title": "Import database", "status": STEP_WAITING},
     {"key": "ssl", "title": "Configure SSL", "status": STEP_WAITING},
     {"key": "health", "title": "Check project health", "status": STEP_WAITING},

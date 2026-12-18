@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
 # Author: miku <miku@bt.cn>
 # -------------------------------------------------------------------

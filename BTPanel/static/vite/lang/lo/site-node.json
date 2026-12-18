@@ -34,7 +34,7 @@
 			"manageVersions": "ຈັດການເວີຊັນ",
 			"noRuntimeInstalled": "ກະລຸນາເປີດ [ຕົວຈັດການເວີຊັນ Node] ແລະ ຕິດຕັ້ງຢ່າງໜ້ອຍ 1 ເວີຊັນເພື່ອດຳເນີນການຕໍ່",
 			"loading": "ກຳລັງໂຫຼດ, ກະລຸນາລໍຖ້າ...",
-			"panelManaged": "ຈັດການໂດຍ aaPanel",
+			"panelManaged": "ຈັດການໂດຍ Ocean Panel",
 			"systemNode": "Node.js ຂອງລະບົບ",
 			"scanWithSystemNode": "ສະແກນດ້ວຍ Node.js ຂອງລະບົບ",
 			"installManagerRequired": "ກະລຸນາຕິດຕັ້ງຕົວຈັດການ Node.js",

@@ -1,8 +1,8 @@
  #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2016 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -1024,7 +1024,7 @@ class ajax:
             public.serviceReload()
             if i=="apache":
                 import firewalls
-                # aapanel 使用 get_msg_gettext
+                # Ocean Panel 使用 get_msg_gettext
                 get.ps = public.lang("New phpMyAdmin SSL Port")
                 fw = firewalls.firewalls()
                 fw.AddAcceptPort(get)

@@ -1,6 +1,6 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
 
 import copy
@@ -1569,7 +1569,7 @@ class main:
                     mode = "password_login"
                     password = app_data.get("admin", {}).get("password", "")
                     if not username or not password:
-                        return self._err("aaPanel SSO endpoint is unavailable and admin credential is unavailable")
+                        return self._err("Ocean Panel SSO endpoint is unavailable and admin credential is unavailable")
                     body, status_code = self._post_password_login(target_base, username, password)
             else:
                 mode = "password_login"

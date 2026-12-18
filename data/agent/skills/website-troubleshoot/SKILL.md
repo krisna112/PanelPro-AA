@@ -1,7 +1,7 @@
 ---
-name: aaPanel Website-Troubleshoot
+name: Ocean Panel Website-Troubleshoot
 description: >
-  Diagnose and fix aaPanel website access problems and service start failures.
+  Diagnose and fix Ocean Panel website access problems and service start failures.
   Use this skill when users report: site not opening, 403/404/500/502/503 errors,
   blank/white page, database connection errors, nginx or php-fpm start failure,
   service start failed with no specific reason, or any site down / access denied.
@@ -11,7 +11,7 @@ description: >
   denied, site unreachable, service unavailable, bad gateway, site anomaly.
 ---
 
-# aaPanel Website Troubleshoot
+# Ocean Panel Website Troubleshoot
 
 > **STOP. Read this document completely before doing anything.**
 > **Your FIRST action is always `TodoWrite`** — create the diagnostic task list before running any probe or command.
@@ -53,7 +53,7 @@ These probes are read-only and side-effect free. Create them, test, then **delet
 
 ### Probe A — Static file (verifies domain binding + nginx + root path)
 
-1. `RunCommand: echo 'aaPanel probe $(date)' > <site_path>/.probe_static.html`
+1. `RunCommand: echo 'Ocean Panel probe $(date)' > <site_path>/.probe_static.html`
 2. `RunCommand: chown www:www <site_path>/.probe_static.html && chmod 644 <site_path>/.probe_static.html`
 3. `RunCommand: curl --resolve <domain>:80:127.0.0.1 -sS http://<domain>/.probe_static.html`
 4. **Expect**: returns the probe text with HTTP 200.
@@ -61,7 +61,7 @@ These probes are read-only and side-effect free. Create them, test, then **delet
 
 ### Probe B — PHP file (verifies PHP runtime + php-fpm socket)
 
-1. `RunCommand: echo '<?php echo "aaPanel PHP probe ".PHP_VERSION; ?>' > <site_path>/.probe_php.php`
+1. `RunCommand: echo '<?php echo "Ocean Panel PHP probe ".PHP_VERSION; ?>' > <site_path>/.probe_php.php`
 2. `RunCommand: chown www:www <site_path>/.probe_php.php && chmod 644 <site_path>/.probe_php.php`
 3. `RunCommand: curl --resolve <domain>:80:127.0.0.1 -sS http://<domain>/.probe_php.php`
 4. **Expect**: returns the probe text with the PHP version string.

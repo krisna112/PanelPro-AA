@@ -1,8 +1,8 @@
  #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2016 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -806,7 +806,6 @@ class ajax:
     #
     #         data['local']['update_time'] = int(update_time)
     #         try:
-    #             down_url = 'https://node.aapanel.com/install/update/LinuxPanel_EN-{}.pl'.format(data['local']['version'])
     #             if os.path.exists("/tmp/LinuxPanel_EN-{}.pl".format(data['local']['version'])):
     #                 os.remove("/tmp/LinuxPanel_EN-{}.pl".format(data['local']['version']))
     #             public.downloadFile(down_url, "/tmp/LinuxPanel_EN-{}.pl".format(data['local']['version']))
@@ -1560,7 +1559,7 @@ echo "=====================================" """
             public.serviceReload()
             if i=="apache":
                 import firewalls
-                # aapanel 使用 get_msg_gettext
+                # Ocean Panel 使用 get_msg_gettext
                 get.ps = public.lang("New phpMyAdmin SSL Port")
                 fw = firewalls.firewalls()
                 fw.AddAcceptPort(get)

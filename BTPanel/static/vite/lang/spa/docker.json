@@ -89,7 +89,7 @@
 			"noRepository": "Conecte un repositorio Git en {settings} para activar el despliegue automático.",
 			"buildDeploy": "Compilación y despliegue",
 			"commandPreview": "Vista previa de comandos de despliegue",
-			"commandPreviewHelp": "La vista previa muestra los comandos del directorio de despliegue gestionado por aaPanel. Conceda acceso al repositorio y a los scripts a colaboradores de confianza.",
+			"commandPreviewHelp": "La vista previa muestra los comandos del directorio de despliegue gestionado por Ocean Panel. Conceda acceso al repositorio y a los scripts a colaboradores de confianza.",
 			"unsaved": "Cambios sin guardar",
 			"saved": "Guardado",
 			"saveConfig": "Guardar configuración",

@@ -1,8 +1,8 @@
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2016 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: zhwen <zhwen@aapanel.com>
 # +-------------------------------------------------------------------
@@ -813,7 +813,7 @@ class one_key_wp:
                 values['domain'] = public.xssencode2(args.domain)
             else:
                 return public.return_msg_gettext(False, "Please check if the [{}] format is correct For example: {}",
-                                                 ("domain", "aapanel.com"))
+                                                 ("domain", "oceanpanel.com"))
         if hasattr(args, 'weblog_title'):
             values['weblog_title'] = public.xssencode2(args.weblog_title)
         if hasattr(args, 'user_name'):

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyleft (c) 2015-2099 aaPanel(www.aapanel.com) All lefts reserved.
+# | Copyleft (c) 2015-2099 Ocean Panel All lefts reserved.
 # +-------------------------------------------------------------------
 # | Author: wzz
 # | email : wzz@bt.cn

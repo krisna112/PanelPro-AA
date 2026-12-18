@@ -47,7 +47,7 @@ class BaseCreator:
 
     @classmethod
     def error_message(cls, value, fallback="Project creation failed"):
-        """Extract the useful message from old and v2 aaPanel responses."""
+        """Extract the useful message from old and v2 Ocean Panel responses."""
         if isinstance(value, str):
             return value.strip() or fallback
         if isinstance(value, (list, tuple)):

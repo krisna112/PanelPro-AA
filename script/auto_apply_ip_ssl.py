@@ -573,7 +573,7 @@ class AutoApplyIPSSL:
                     res = self.acme_request(self._apis['newOrder'], payload)
             if not res.status_code in [201,200]:
                 print(res.json())
-                # 2025/12/25 aapanel
+                # 2025/12/25 Ocean Panel
                 raise Exception(str(res.json()))
                 # return {}
         return res.json()
@@ -667,7 +667,7 @@ class AutoApplyIPSSL:
                     server_thread.start()
 
 
-                    # 2025/12/26 aapanel
+                    # 2025/12/26 Ocean Panel
                     time.sleep(2)  # 等待服务器启动
                     try:
                         # ========================= 校验服务 ==================================
@@ -935,7 +935,7 @@ if __name__ == '__main__':
     try:
         cert_path, key_path = auto_ssl.apply_ip_ssl(ips, email, webroot=args.webroot, mode=mode, path=args.path)
     except Exception as e:
-        # 2025/12/25 aapanel
+        # 2025/12/25 Ocean Panel
         print(f"[ERROR] Certificate application failed! Error details: {e}", file=sys.stderr)
         exit(1)
     exit(0)

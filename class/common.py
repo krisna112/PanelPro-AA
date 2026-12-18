@@ -1,8 +1,8 @@
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -127,7 +127,7 @@ class panelAdmin(panelSetup):
             "The current IE browser version is too low to display some features, please use another browser."
             " Or if you use a browser developed by a Chinese company, please switch to Extreme Mode!"
         )
-        session["bt_help"] = public.lang("For Support|Suggestions, please visit the aaPanel Forum")
+        session["bt_help"] = public.lang("For Support|Suggestions, please visit the Ocean Panel Forum")
         session["download"] = public.lang("Downloading:")
         if request.method == 'GET':
             self.__set_session_munes()

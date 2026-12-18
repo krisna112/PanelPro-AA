@@ -8,7 +8,7 @@
 				"benefitFolders": "Dosyaları doğrudan {storage}'de oluşturun ve düzenleyin",
 				"benefitTransfer": "Dosyaları ve klasörleri orta indirme olmadan hareket ettirin",
 				"demo": "{storage} transfer gösterisi",
-				"description": "Yerel ve uzaktan dosyaları bir taraftan, her yönde öğeleri aktarın ve aaPanel'den ayrılmadan {storage}'i yönetin.",
+				"description": "Yerel ve uzaktan dosyaları bir taraftan, her yönde öğeleri aktarın ve Ocean Panel'den ayrılmadan {storage}'i yönetin.",
 				"fileName": "Dosya Adı",
 				"highlight": "yerel ve {storage} arasında hareket ettirin",
 				"localFiles": "Yerel dosyalar",

@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "ຊ່ວຍພວກເຮົາປັບປຸງ aaPanel",
+			"title": "ຊ່ວຍພວກເຮົາປັບປຸງ Ocean Panel",
 			"progress": "ຄວາມຄືບໜ້າຂອງແບບສອບຖາມ",
 			"other": "ຟັງຊັນອື່ນ",
 			"noNeed": "ຍັງບໍ່ມີຄວາມຕ້ອງການ",
@@ -163,8 +163,8 @@
 			"wap_13": "ຫນ້າຈໍປ້ອງກັນ"
 		},
 		"Footer": {
-			"index_1": "aaPanel Linux panel ©2014-{0} aaPanel",
-			"index_2": "ສຳລັບການຊ່ວຍເຫຼືອ ແລະ ຂໍ້ສະເໜີແນະ, ກະລຸນາເຂົ້າເບິ່ງ aaPanel Forum",
+			"index_1": "Ocean Panel Linux panel ©2014-{0} Ocean Panel",
+			"index_2": "ສຳລັບການຊ່ວຍເຫຼືອ ແລະ ຂໍ້ສະເໜີແນະ, ກະລຸນາເຂົ້າເບິ່ງ Ocean Panel Forum",
 			"index_3": "ເອກະສານຄູ່ມື"
 		},
 		"MessageBox": {

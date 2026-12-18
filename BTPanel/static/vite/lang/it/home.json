@@ -146,7 +146,7 @@
 			"index_12": "Richiedi la versione beta di Linux",
 			"index_13": "Sei sicuro di passare dalla beta alla versione stabile?",
 			"index_14": "[Linux {0}] - Aggiornamento della versione",
-			"index_15": "Nuova versione di aapanel disponibile",
+			"index_15": "Nuova versione di Ocean Panel disponibile",
 			"index_16": "Tempo di aggiornamento: {0}",
 			"index_17": "Ultima versione: ",
 			"index_18": "Ignora gli aggiornamenti",
@@ -186,7 +186,7 @@
 		},
 		"Restart": {
 			"index_1": "RIAVVIA SERVER",
-			"index_2": "RIAVVIA AAPANEL",
+			"index_2": "RIAVVIA Ocean Panel",
 			"index_3": "Riavvia il pannello",
 			"index_4": "Il pannello si riavvierà, vuoi continuare?",
 			"index_5": "ATTENZIONE, se questo server è un contenitore, si prega di annullare!",
@@ -325,17 +325,17 @@
 				"hide": "Nascondi",
 				"restore": "Ripristina",
 				"confirmTitle": "Suggerimento",
-				"confirmContent": "Dopo aver nascosto, puoi visualizzare aaPanel ed eseguire altre operazioni. Non ripetere l'operazione di creazione corrente, altrimenti potrebbero verificarsi conflitti."
+				"confirmContent": "Dopo aver nascosto, puoi visualizzare Ocean Panel ed eseguire altre operazioni. Non ripetere l'operazione di creazione corrente, altrimenti potrebbero verificarsi conflitti."
 			},
 			"layout": {
-				"title": "Procedura guidata di configurazione aaPanel"
+				"title": "Procedura guidata di configurazione Ocean Panel"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "La voce di installazione del software non è disponibile",
 				"projectPathUnavailable": "Percorso del progetto non disponibile"
 			},
 			"welcome": {
-				"title": "Benvenuto in aaPanel",
+				"title": "Benvenuto in Ocean Panel",
 				"description": "Configuriamo il tuo primo progetto in pochi minuti.",
 				"softwarePage": "Pagina software",
 				"lastConfig": "Last config: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Importa un progetto esistente",
-						"description": "Scegli dove archiviare il tuo progetto. aaPanel ti suggerirà un tipo di progetto da esaminare."
+						"description": "Scegli dove archiviare il tuo progetto. Ocean Panel ti suggerirà un tipo di progetto da esaminare."
 					},
 					"aiBuilder": {
 						"title": "Costruttore di siti web AI",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "Importazione progetto aaPanel",
+				"brand": "Importazione progetto Ocean Panel",
 				"title": "Importa un progetto esistente",
-				"description": "Scegli dove archiviare il tuo progetto. aaPanel ti suggerirà un tipo di progetto da esaminare.",
+				"description": "Scegli dove archiviare il tuo progetto. Ocean Panel ti suggerirà un tipo di progetto da esaminare.",
 				"steps": {
 					"source": "Scegli una fonte",
 					"analyzing": "Analisi del progetto",
@@ -412,7 +412,7 @@
 						"projectArchive": "Archivio progetti",
 						"dropTitle": "Trascina un archivio qui o scegli un file",
 						"dropHint": "ZIP, TAR.GZ o TGZ · Fino a 5 GB",
-						"localHint": "La directory su questo server aaPanel in cui verrà estratto l'archivio.",
+						"localHint": "La directory su questo server Ocean Panel in cui verrà estratto l'archivio.",
 						"cleanup": "Pulizia importazione",
 						"cleanupHint": "Rimuovi i file temporanei dopo l'importazione"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Configura origine locale",
-						"description": "Scegli una cartella di progetto o un archivio archiviato su questo server aaPanel.",
+						"description": "Scegli una cartella di progetto o un archivio archiviato su questo server Ocean Panel.",
 						"action": "Analizza sorgente",
 						"archiveLocation": "Origine del progetto",
 						"archiveHint": "Seleziona una cartella di progetto o un archivio ZIP, TAR.GZ o TGZ dal server corrente.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Salva impostazioni"
 				},
 				"directory": {
-					"currentServer": "Server aaPanel attuale",
+					"currentServer": "Server Ocean Panel attuale",
 					"localTitle": "Seleziona la directory locale",
 					"remoteTitle": "Seleziona directory remota",
 					"empty": "Nessuna directory secondaria in questa posizione simulata",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Progetto importato correttamente",
-					"description": "Il progetto è ora disponibile nell'elenco dei siti Web aaPanel.",
+					"description": "Il progetto è ora disponibile nell'elenco dei siti Web Ocean Panel.",
 					"domain": "Dominio",
 					"project": "Progetto",
 					"type": "Tipo di progetto",

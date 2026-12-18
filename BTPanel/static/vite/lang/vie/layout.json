@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "Hãy giúp chúng tôi cải thiện aaPanel",
+			"title": "Hãy giúp chúng tôi cải thiện Ocean Panel",
 			"progress": "Tiến độ khảo sát",
 			"other": "Tính năng khác",
 			"noNeed": "Hiện chưa cần",
@@ -163,8 +163,8 @@
 			"wap_13": "Protection Screen"
 		},
 		"Footer": {
-			"index_1": "Bảng điều khiển Aapanel Linux © 2014- {0} Aapanel",
-			"index_2": "Để được đề xuất hỗ trợ, vui lòng truy cập Diễn đàn Aapanel",
+			"index_1": "Bảng điều khiển Ocean Panel Linux © 2014- {0} Ocean Panel",
+			"index_2": "Để được đề xuất hỗ trợ, vui lòng truy cập Diễn đàn Ocean Panel",
 			"index_3": "Tài liệu"
 		},
 		"MessageBox": {

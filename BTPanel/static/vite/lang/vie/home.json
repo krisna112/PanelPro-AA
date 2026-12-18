@@ -325,17 +325,17 @@
 				"hide": "Ẩn",
 				"restore": "Khôi phục",
 				"confirmTitle": "Gợi ý",
-				"confirmContent": "Sau khi ẩn, bạn có thể xem aaPanel và thực hiện các thao tác khác. Vui lòng không lặp lại thao tác tạo hiện tại, nếu không có thể xảy ra xung đột"
+				"confirmContent": "Sau khi ẩn, bạn có thể xem Ocean Panel và thực hiện các thao tác khác. Vui lòng không lặp lại thao tác tạo hiện tại, nếu không có thể xảy ra xung đột"
 			},
 			"layout": {
-				"title": "Trình hướng dẫn thiết lập aaPanel"
+				"title": "Trình hướng dẫn thiết lập Ocean Panel"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "Mục cài đặt phần mềm không khả dụng",
 				"projectPathUnavailable": "Đường dẫn dự án không khả dụng"
 			},
 			"welcome": {
-				"title": "Chào mừng đến với aaPanel",
+				"title": "Chào mừng đến với Ocean Panel",
 				"description": "Hãy thiết lập dự án đầu tiên của bạn chỉ trong vài phút.",
 				"softwarePage": "Trang phần mềm",
 				"lastConfig": "Cấu hình cuối: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Nhập dự án hiện có",
-						"description": "Chọn nơi lưu trữ dự án của bạn. aaPanel sẽ đề xuất loại dự án để bạn xem xét."
+						"description": "Chọn nơi lưu trữ dự án của bạn. Ocean Panel sẽ đề xuất loại dự án để bạn xem xét."
 					},
 					"aiBuilder": {
 						"title": "Trình tạo trang web AI",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "Nhập dự án aaPanel",
+				"brand": "Nhập dự án Ocean Panel",
 				"title": "Nhập dự án hiện có",
-				"description": "Chọn nơi lưu trữ dự án của bạn. aaPanel sẽ đề xuất loại dự án để bạn xem xét.",
+				"description": "Chọn nơi lưu trữ dự án của bạn. Ocean Panel sẽ đề xuất loại dự án để bạn xem xét.",
 				"steps": {
 					"source": "Chọn nguồn",
 					"analyzing": "Đang phân tích dự án",
@@ -412,7 +412,7 @@
 						"projectArchive": "Lưu trữ dự án",
 						"dropTitle": "Thả bản lưu trữ vào đây hoặc chọn một tệp",
 						"dropHint": "ZIP, TAR.GZ hoặc TGZ · Tối đa 5 GB",
-						"localHint": "Thư mục trên máy chủ aaPanel này nơi kho lưu trữ sẽ được trích xuất.",
+						"localHint": "Thư mục trên máy chủ Ocean Panel này nơi kho lưu trữ sẽ được trích xuất.",
 						"cleanup": "Dọn dẹp nhập",
 						"cleanupHint": "Xóa các tệp tạm thời sau khi nhập"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Định cấu hình nguồn cục bộ",
-						"description": "Chọn thư mục dự án hoặc kho lưu trữ được lưu trữ trên máy chủ aaPanel này.",
+						"description": "Chọn thư mục dự án hoặc kho lưu trữ được lưu trữ trên máy chủ Ocean Panel này.",
 						"action": "Phân tích nguồn",
 						"archiveLocation": "Nguồn dự án",
 						"archiveHint": "Chọn thư mục dự án hoặc kho lưu trữ ZIP, TAR.GZ hoặc TGZ từ máy chủ hiện tại.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Lưu cài đặt"
 				},
 				"directory": {
-					"currentServer": "Máy chủ aaPanel hiện tại",
+					"currentServer": "Máy chủ Ocean Panel hiện tại",
 					"localTitle": "Chọn thư mục cục bộ",
 					"remoteTitle": "Chọn thư mục từ xa",
 					"empty": "Không có thư mục con nào ở vị trí mô phỏng này",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Dự án đã được nhập thành công",
-					"description": "Dự án hiện có sẵn trong danh sách trang web aaPanel của bạn.",
+					"description": "Dự án hiện có sẵn trong danh sách trang web Ocean Panel của bạn.",
 					"domain": "Tên miền",
 					"project": "Dự án",
 					"type": "Loại dự án",

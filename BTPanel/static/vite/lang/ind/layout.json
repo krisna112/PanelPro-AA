@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "Bantu kami meningkatkan aaPanel",
+			"title": "Bantu kami meningkatkan Ocean Panel",
 			"progress": "Progres survei",
 			"other": "Fitur lain",
 			"noNeed": "Belum perlu saat ini",
@@ -163,8 +163,8 @@
 			"wap_13": "Protection Screen"
 		},
 		"Footer": {
-			"index_1": "Panel Linux Aapanel © 2014- {0} Aapanel",
-			"index_2": "Untuk saran dukungan, silakan kunjungi Forum Aapanel",
+			"index_1": "Panel Linux Ocean Panel © 2014- {0} Ocean Panel",
+			"index_2": "Untuk saran dukungan, silakan kunjungi Forum Ocean Panel",
 			"index_3": "Dokumentasi"
 		},
 		"MessageBox": {

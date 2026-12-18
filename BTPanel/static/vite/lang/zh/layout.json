@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "帮助我们改进 aaPanel",
+			"title": "帮助我们改进 Ocean Panel",
 			"progress": "问卷进度",
 			"other": "其他功能",
 			"noNeed": "暂无需要",
@@ -163,8 +163,8 @@
 			"domain_2": "证书"
 		},
 		"Footer": {
-			"index_1": "aaPanel Linux面板©2014-{0} aaPanel(www.aapanel.com)",
-			"index_2": "有关支持建议，请访问aaPanel论坛",
+			"index_1": "Ocean Panel Linux面板©2014-{0} Ocean Panel(www.oceanpanel.com)",
+			"index_2": "有关支持建议，请访问Ocean Panel论坛",
 			"index_3": "文档"
 		},
 		"MessageBox": {

@@ -13,7 +13,7 @@
 				"customize": "Настройка вашего сайта",
 				"dashboard": "Dashboard →",
 				"demo": "Password-free login анимация преглед",
-				"description": "Используйте активную сессию aaPanel, чтобы открыть выбранный сайт WordPress Dashboard без повторного ввода в WordPress аккредитаций.",
+				"description": "Используйте активную сессию Ocean Panel, чтобы открыть выбранный сайт WordPress Dashboard без повторного ввода в WordPress аккредитаций.",
 				"getStarted": "Начните с",
 				"greeting": "Добро пожаловать admin",
 				"healthy": "Ваш сайт работает хорошо.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Войти с паролем",
 				"plugin": {
 					"benefitAccess": "Введите WP Admin для управления плагинами в одном клике",
-					"description": "Перейти напрямую от aaPanel до WordPress Admin для управления вашими плагинами — нет пользовательского имени или пароля, чтобы ввести.",
+					"description": "Перейти напрямую от Ocean Panel до WordPress Admin для управления вашими плагинами — нет пользовательского имени или пароля, чтобы ввести.",
 					"title": "Управляйте плагинами WordPress"
 				},
 				"plugins": "Плугины",
@@ -39,7 +39,7 @@
 				"siteHealth": "Сайт здравоохранения",
 				"theme": {
 					"benefitAccess": "Введите WP Admin для управления темами в одном клике",
-					"description": "Перейти напрямую от aaPanel до WordPress Admin для управления вашими темами — нет пользовательского имени или пароля, чтобы ввести.",
+					"description": "Перейти напрямую от Ocean Panel до WordPress Admin для управления вашими темами — нет пользовательского имени или пароля, чтобы ввести.",
 					"title": "Управляйте темами WordPress"
 				},
 				"title": "Откройте панель управления WordPress",

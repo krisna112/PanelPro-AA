@@ -1,8 +1,8 @@
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <2020-08-04>
 # +-------------------------------------------------------------------
@@ -1485,7 +1485,7 @@ class panelWarning:
         """
         return {
             "bt_basic": {
-                "name": "aaPanel Security Audit",
+                "name": "Ocean Panel Security Audit",
                 "enabled": True
             },
             "international": {

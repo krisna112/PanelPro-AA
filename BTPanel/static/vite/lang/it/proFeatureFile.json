@@ -8,7 +8,7 @@
 				"benefitFolders": "Creare e organizzare cartelle direttamente in {storage}",
 				"benefitTransfer": "Movi file e cartelle senza download intermedi",
 				"demo": "{storage} Trasferimento",
-				"description": "Navigare su cartelle locali e remote, trasferire gli articoli in entrambe le direzioni e gestire {storage} senza lasciare aaPanel.",
+				"description": "Navigare su cartelle locali e remote, trasferire gli articoli in entrambe le direzioni e gestire {storage} senza lasciare Ocean Panel.",
 				"fileName": "Nome del file",
 				"highlight": "locale e {storage}",
 				"localFiles": "File locali",

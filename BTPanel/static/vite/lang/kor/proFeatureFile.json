@@ -8,7 +8,7 @@
 				"benefitFolders": "{storage}에서 직접 폴더 만들기 및 조직",
 				"benefitTransfer": "중간 다운로드 없이 파일과 폴더를 이동",
 				"demo": "{storage} 전송 시위",
-				"description": "현지 및 원격 폴더를 측면으로 탐색하고, 각 방향으로 항목을 전송하고, aaPanel을 떠나지 않고 {storage}을 관리합니다.",
+				"description": "현지 및 원격 폴더를 측면으로 탐색하고, 각 방향으로 항목을 전송하고, Ocean Panel을 떠나지 않고 {storage}을 관리합니다.",
 				"fileName": "파일 이름",
 				"highlight": "지역 및 {storage}",
 				"localFiles": "로컬 파일",

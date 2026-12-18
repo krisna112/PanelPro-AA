@@ -134,7 +134,7 @@
 			"index_131": "TOP 10"
 		},
 		"Site": {
-			"index_1": "Interceptar acesso de IPs maliciosos conhecidos do aaPanel",
+			"index_1": "Interceptar acesso de IPs maliciosos conhecidos do Ocean Panel",
 			"index_2": "Por favor, insira o nome do site",
 			"index_3": "Opção CDN: Após habilitar CDN para um site, o botão CDN deve ser ativado. Caso contrário, os IPs dos nós CDN serão interceptados. Para informações detalhadas, consulte o tutorial.",
 			"index_4": "Exportar padrão exporta tudo. Se você deseja exportar um único site ou sites específicos, marque os sites primeiro e depois exporte.",
@@ -303,13 +303,13 @@
 			},
 			"ReptileProtection": {
 				"index_1": "Criptografia Dinâmica",
-				"index_2": "Padrão (com logo aaPanel)",
+				"index_2": "Padrão (com logo Ocean Panel)",
 				"index_3": "Conteúdo de Redirecionamento de Página Personalizado",
-				"index_4": "Por exemplo: O site www.aapanel.com está sendo descriptografado, por favor aguarde.",
+				"index_4": "Por exemplo: O site www.oceanpanel.com está sendo descriptografado, por favor aguarde.",
 				"index_5": "Marca d'água de Imagem",
 				"index_6": "Padrão (Domínio do Site)",
 				"index_7": "Conteúdo de Marca d'água Personalizado",
-				"index_8": "Por exemplo: www.aapanel.com ainda não é suportado, será adicionado na próxima versão.",
+				"index_8": "Por exemplo: www.oceanpanel.com ainda não é suportado, será adicionado na próxima versão.",
 				"index_9": "Proteção contra Crawlers (Atualmente um recurso beta)",
 				"index_10": "Efeito: ",
 				"index_11": "Quando habilitado, a página da web será criptografada aleatoriamente, e cada visita exibirá uma página diferente, prevenindo crawlers efetivamente.",
@@ -329,7 +329,7 @@
 				"index_4": "Minutos, QPS excede",
 				"index_5": "vezes para acionar",
 				"index_6": "Página de Identificação",
-				"index_7": "Padrão (com logo aaPanel 6KB)",
+				"index_7": "Padrão (com logo Ocean Panel 6KB)",
 				"index_8": "Conteúdo Web Personalizado (3KB)",
 				"index_9": "Por exemplo: Muitos usuários online no site, precisa entrar na fila",
 				"index_10": "Sala de Espera/Limite de Taxa atualmente em teste",
@@ -939,7 +939,7 @@
 			"index_9": "Comprar agora"
 		},
 		"ProtectionScreen": {
-			"defaultTitle": "Painel WAF aaPanel",
+			"defaultTitle": "Painel WAF Ocean Panel",
 			"common": {
 				"live": "Ao vivo",
 				"dashboardLabel": "Painel de proteção WAF"
@@ -1036,7 +1036,7 @@
 				"label": "Análise de segurança WAF"
 			},
 			"footer": {
-				"engine": "aaPanel WAF · Mecanismo de proteção",
+				"engine": "Ocean Panel WAF · Mecanismo de proteção",
 				"lastLiveRefresh": "Última atualização ao vivo {0}",
 				"activeRegions": "{0} regiões de ataque ativas"
 			}

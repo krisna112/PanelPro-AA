@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: zhwwen <zhw@aapanel.com>
 # -------------------------------------------------------------------
@@ -36,7 +36,7 @@ class panel_restore:
         safe_name = ''.join(char for char in safe_name if char.isprintable())[-120:]
         if not safe_name:
             safe_name = 'backup'
-        fd, path = tempfile.mkstemp(prefix='aapanel_restore_', suffix='_' + safe_name, dir='/tmp')
+        fd, path = tempfile.mkstemp(prefix='oceanpanel_restore_', suffix='_' + safe_name, dir='/tmp')
         os.close(fd)
         return path
 

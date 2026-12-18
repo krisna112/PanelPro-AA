@@ -74,7 +74,7 @@ def _refresh_via_official(grant_id, grant_secret):
     }).encode("utf-8")
     request = urllib.request.Request(url, data=payload, method="POST")
     request.add_header("Content-Type", "application/json")
-    request.add_header("User-Agent", "aaPanel")
+    request.add_header("User-Agent", "Ocean Panel")
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             data = json.loads(response.read().decode("utf-8"))
@@ -181,7 +181,7 @@ def _github_api_request(path, token):
     request = urllib.request.Request(url)
     request.add_header("Authorization", "Bearer {}".format(token))
     request.add_header("Accept", "application/vnd.github+json")
-    request.add_header("User-Agent", "aaPanel")
+    request.add_header("User-Agent", "Ocean Panel")
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))

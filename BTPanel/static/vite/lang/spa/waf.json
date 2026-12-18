@@ -134,7 +134,7 @@
 			"index_131": "TOP 10"
 		},
 		"Site": {
-			"index_1": "Intercepto de acceso a partir de IP maliciosos conocidos de Aapanel",
+			"index_1": "Intercepto de acceso a partir de IP maliciosos conocidos de Ocean Panel",
 			"index_2": "Ingrese el nombre del sitio",
 			"index_3": "Opción CDN: después de habilitar CDN para un sitio web, el botón CDN debe activarse. De lo contrario, se interceptarán los IP de los nodos CDN. Para obtener información detallada, consulte el tutorial.",
 			"index_4": "Exportación de valores predeterminados para exportar todos. Si desea exportar un solo sitio o sitios específicos, consulte los sitios primero y luego exporte.",
@@ -303,13 +303,13 @@
 			},
 			"ReptileProtection": {
 				"index_1": "Cifrado dinámico",
-				"index_2": "Predeterminado (con el logotipo de Aapanel)",
+				"index_2": "Predeterminado (con el logotipo de Ocean Panel)",
 				"index_3": "Contenido de redirección de página personalizado",
-				"index_4": "Por ejemplo: el sitio web www.aapanel.com está siendo descifrado, espere.",
+				"index_4": "Por ejemplo: el sitio web www.oceanpanel.com está siendo descifrado, espere.",
 				"index_5": "Imagen de marca de agua",
 				"index_6": "Predeterminado (dominio del sitio web)",
 				"index_7": "Contenido de marca de agua personalizado",
-				"index_8": "Por ejemplo: www.aapanel.com aún no es compatible, se agregará en la próxima versión.",
+				"index_8": "Por ejemplo: www.oceanpanel.com aún no es compatible, se agregará en la próxima versión.",
 				"index_9": "Protección de rastreadores (actualmente una característica beta)",
 				"index_10": "Efecto: ",
 				"index_11": "Cuando esté habilitado, la página web se encriptará aleatoriamente, y cada visita mostrará una página diferente, evitando efectivamente rastreadores.",
@@ -329,7 +329,7 @@
 				"index_4": "Actas, QPS excede",
 				"index_5": "veces para activar",
 				"index_6": "Página de identificación",
-				"index_7": "Predeterminado (con el logotipo de AAPANEL 6KB)",
+				"index_7": "Predeterminado (con el logotipo de Ocean Panel 6KB)",
 				"index_8": "Contenido web personalizado (3kb)",
 				"index_9": "Por ejemplo: demasiados usuarios en línea en el sitio web, necesitan hacer cola",
 				"index_10": "Limitación de la sala de espera/tarifa actualmente en las pruebas",
@@ -953,7 +953,7 @@
 			"index_9": "Comprar ahora"
 		},
 		"ProtectionScreen": {
-			"defaultTitle": "Panel WAF de aaPanel",
+			"defaultTitle": "Panel WAF de Ocean Panel",
 			"common": {
 				"live": "En vivo",
 				"dashboardLabel": "Panel de protección WAF"
@@ -1050,7 +1050,7 @@
 				"label": "Análisis de seguridad WAF"
 			},
 			"footer": {
-				"engine": "aaPanel WAF · Motor de protección",
+				"engine": "Ocean Panel WAF · Motor de protección",
 				"lastLiveRefresh": "Última actualización en vivo {0}",
 				"activeRegions": "{0} regiones de ataque activas"
 			}

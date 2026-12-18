@@ -89,7 +89,7 @@
 			"noRepository": "在{settings}中連結 Git 儲存庫，即可啟用自動部署。",
 			"buildDeploy": "建置與部署",
 			"commandPreview": "部署命令預覽",
-			"commandPreviewHelp": "此處顯示 aaPanel 管理的部署目錄所使用的命令。請僅向受信任的協作者授予儲存庫及指令碼的存取權限。",
+			"commandPreviewHelp": "此處顯示 Ocean Panel 管理的部署目錄所使用的命令。請僅向受信任的協作者授予儲存庫及指令碼的存取權限。",
 			"unsaved": "有未儲存的變更",
 			"saved": "已儲存",
 			"saveConfig": "儲存設定",

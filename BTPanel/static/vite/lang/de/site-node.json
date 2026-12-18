@@ -34,7 +34,7 @@
 			"manageVersions": "Versionen verwalten",
 			"noRuntimeInstalled": "Bitte öffnen Sie [Knotenversion Manager], installieren Sie mindestens 1 Knotenversion, um fortzufahren",
 			"loading": "Laden, bitte warten ...",
-			"panelManaged": "Von aaPanel verwaltet",
+			"panelManaged": "Von Ocean Panel verwaltet",
 			"systemNode": "System-Node.js",
 			"scanWithSystemNode": "Mit System-Node.js scannen",
 			"installManagerRequired": "Bitte installieren Sie den Node.js-Manager",

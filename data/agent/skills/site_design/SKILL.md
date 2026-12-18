@@ -1,5 +1,5 @@
 ---
-name: aaPanel Site Design
+name: Ocean Panel Site Design
 description: >
   Design a website's UI spec and author a complete static front-end (HTML/CSS/JS) — the model
   picks a style, fetches the UI spec, and writes clean static pages. The artifact is a static
@@ -11,7 +11,7 @@ description: >
   these are refused with a pointer to a chat session (this skill never exits the website session).
 ---
 
-# aaPanel Site Design
+# Ocean Panel Site Design
 
 > **Single Source of Truth**: tool-usage limits (ProjectSave only for info docs; no Write/cp/echo on them; memory ProjectSave only, no NoteSave/DocSave; Hard Red Lines scope) live in the **website system_prompt** (`dynamic.py designer_prompts`, `prompts_name="website"`) — prompts are maintained centrally in `dynamic.py`. This document governs the **design workflow** (S0–S3, state machine, iteration). Changes to those limits must be made in `dynamic.py`, not here.
 

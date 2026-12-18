@@ -1252,7 +1252,7 @@ def DNSRecordDelete(id: int) -> str:
 # @register_tool(category="Plugin", name_cn="List Software Store", risk_level="low")
 # def PluginSoftList(type: str = "0", query: str = "", p: int = 1, limit: int = 15) -> str:
 #     """
-#     List software in the aaPanel app store. Supports type and keyword filtering.
+#     List software in the Ocean Panel app store. Supports type and keyword filtering.
 #
 #     Args:
 #     #type: "0" = all (default), "-1" = installed only.
@@ -1659,7 +1659,7 @@ def FirewallForwardList(query: str = "", p: int = 1, limit: int = 20) -> str:
 
     Returns: Paginated list of port forwarding rules.
 
-    Read-only: no tool exists to create/delete forwarding rules. Manage them via the aaPanel Web GUI (Security -> Firewall).
+    Read-only: no tool exists to create/delete forwarding rules. Manage them via the Ocean Panel Web GUI (Security -> Firewall).
     """
     try:
         from class_v2.safeModelV2.firewallModel import main as FirewallMain
@@ -1681,7 +1681,7 @@ def FirewallCountryList(query: str = "", p: int = 1, limit: int = 20) -> str:
 
     Returns: Paginated list of country rules.
 
-    Read-only: no tool exists to create/delete country rules. Manage them via the aaPanel Web GUI (Security -> Firewall).
+    Read-only: no tool exists to create/delete country rules. Manage them via the Ocean Panel Web GUI (Security -> Firewall).
     """
     try:
         from class_v2.safeModelV2.firewallModel import main as FirewallMain

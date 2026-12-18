@@ -89,7 +89,7 @@
 			"noRepository": "Hubungkan repositori Git di {settings} untuk mengaktifkan deployment otomatis.",
 			"buildDeploy": "Build dan deployment",
 			"commandPreview": "Pratinjau perintah deployment",
-			"commandPreviewHelp": "Pratinjau menampilkan perintah untuk direktori deployment yang dikelola aaPanel. Berikan akses repositori dan skrip kepada kolaborator tepercaya.",
+			"commandPreviewHelp": "Pratinjau menampilkan perintah untuk direktori deployment yang dikelola Ocean Panel. Berikan akses repositori dan skrip kepada kolaborator tepercaya.",
 			"unsaved": "Perubahan belum disimpan",
 			"saved": "Tersimpan",
 			"saveConfig": "Simpan konfigurasi",

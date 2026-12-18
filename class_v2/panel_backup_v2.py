@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 # -------------------------------------------------------------------
@@ -1677,7 +1677,7 @@ class backup:
         return title
 
     def generate_failture_title(self, task_name):
-        title = "aapanel Plan Task Backup Failure Reminder".format(task_name)
+        title = "Ocean Panel Plan Task Backup Failure Reminder".format(task_name)
         return title
 
     def generate_all_failture_notice(self, task_name, msg, backup_type, remark=""):

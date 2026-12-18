@@ -1,9 +1,9 @@
 # #!/bin/python
 # #coding: utf-8
 # # +-------------------------------------------------------------------
-# # | aaPanel
+# # | Ocean Panel
 # # +-------------------------------------------------------------------
-# # | Copyright (c) 2015-2016 aaPanel(www.aapanel.com) All rights reserved.
+# # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # # +-------------------------------------------------------------------
 # # | Author: hwliang <hwl@aapanel.com>
 # # +-------------------------------------------------------------------
@@ -894,8 +894,6 @@
 #         time.sleep(10)
 #
 #
-# def update_panel():
-#     os.system("curl -k https://node.aapanel.com/install/update_7.x_en.sh|bash &")
 #
 #
 # def service_panel(action='reload'):
@@ -1284,7 +1282,6 @@
 #         if type(load_time) != dict: return
 #
 #         def get_yun_infos(page):
-#             url = "https://wafapi2.aapanel.com/api/bt_waf/get_wordpress_scan?size=100&p=" + str(page)
 #             yun_infos = requests.get(url, verify=False, timeout=60).json()
 #             for i in yun_infos['res']:
 #                 if i['data_time'] > load_time['data_time']:
@@ -1317,7 +1314,6 @@
 #         check_sql=M("plugin_error", "plugin_error").order("id desc").limit("1").field("id").find()
 #         if type(check_sql) != dict: return
 #         time.sleep(30)
-#         url = "https://wafapi2.aapanel.com/api/bt_waf/plugin_error_list"
 #         try:
 #             res = requests.get(url, verify=False, timeout=60).json()
 #         except:
@@ -1349,7 +1345,6 @@
 #         import random
 #         def get_plugin_time(id):
 #             time.sleep(30)
-#             url = "https://wafapi2.aapanel.com/api/bt_waf/get_wordpress_not_update?p=" + str(id)
 #             try:
 #                 res = requests.get(url, verify=False, timeout=60).json()
 #                 if len(res['res']) == 0:
@@ -1512,7 +1507,6 @@
 #     import panelAuth
 #     import requests
 #     from BTPanel import session
-#     cloudUrl = '{}/api/panel/submit_feature_invoked_bulk'.format(public.OfficialApiBase())
 #     pdata = panelAuth.panelAuth().create_serverid(None)
 #     url_headers = {}
 #     if 'token' in pdata:
@@ -2143,7 +2137,6 @@
 #         if not os.path.exists(site_total_uninstall):
 #             if not os.path.exists(site_total_install_path):public.ExecShell("rm -f {}".format(site_total_service))
 #             if public.GetWebServer() !="openlitespeed" and not os.path.exists(site_total_service) and not os.path.exists(os.path.join(public.get_panel_path(),"plugin/monitor/info.json")) and public.M('tasks').where('name=? and status=?',('Install [site_total_monitor]','0')).count() < 1:
-#                 execstr="curl https://node.aapanel.com/site_total/install.sh|bash"
 #                 install_name = 'Install [site_total_monitor]'
 #                 sleep_time=86400
 #         else:
@@ -2204,7 +2197,7 @@
 #
 #         if from_version < '1.0.1':
 #             sites = public.M('sites').field('id,name,path').select()
-#             pattern = r'<a class="btlink" href="https://www\.aapanel\.com/new/download\.html\?invite_code=aapanele" target="_blank">(.+?)</a>'
+#             pattern = r'<a class="btlink" href="https://www\.Ocean Panel\.com/new/download\.html\?invite_code=aapanele" target="_blank">(.+?)</a>'
 #             import re
 #             for site in sites:
 #                 dir = [

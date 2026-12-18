@@ -731,8 +731,8 @@ define(['require', 'exports', './snabbdom', './configMixin'], function (require,
 							return [
 								4,
 								this.$confirm({
-									title: 'Unbind aaPanel account',
-									msg: 'Unbind the aaPanel account and continue!',
+									title: 'Unbind Ocean Panel account',
+									msg: 'Unbind the Ocean Panel account and continue!',
 								}),
 							];
 						case 1:

@@ -1,9 +1,9 @@
 #!/usr/bin/python
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com)  All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel  All rights reserved.
 # -------------------------------------------------------------------
 # PHP CVE-2026-109618 / CVE-2026-109619 安全更新检测
 # -------------------------------------------------------------------
@@ -29,7 +29,7 @@ _ignore = os.path.exists(
 )
 _tips = [
     'PHP 8.5.12, 8.4.27, 8.3.36, 8.2.35 are the current official latest security versions for their respective branches. Please upgrade to the official latest version first.',
-    'For PHP 7.4, 8.1, 8.0, 7.0, 7.3, please upgrade directly in the aaPanel App store to the patched version of the corresponding branch; 7.4.34, 8.1.35, 8.0.31 are patched versions packaged by aaPanel.',
+    'For PHP 7.4, 8.1, 8.0, 7.0, 7.3, please upgrade directly in the Ocean Panel App store to the patched version of the corresponding branch; 7.4.34, 8.1.35, 8.0.31 are patched versions packaged by Ocean Panel.',
     'After the upgrade, please restart the corresponding PHP service and check whether website, upload, database connection and other business functions are working normally.',
     'For versions below 7.4, please enable WAF+, Anti-intrusion, System hardening, and PHP code security to intercept attacks.'
 ]

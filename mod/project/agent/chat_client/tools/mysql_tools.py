@@ -17,7 +17,7 @@ from . import register_tool
 from .base import _xml_response
 from . import mysql_engine
 
-# aaPanel runtime environment (mirrors panel_tools.py)
+# Ocean Panel runtime environment (mirrors panel_tools.py)
 _panel_path = '/www/server/panel'
 os.chdir(_panel_path)
 sys.path.insert(0, _panel_path + "/class/")

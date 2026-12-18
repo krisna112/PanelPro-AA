@@ -134,7 +134,7 @@
 			"index_131": "TOP 10"
 		},
 		"Site": {
-			"index_1": "Intercetta l'accesso da IPs maligosi noti di Aapanel",
+			"index_1": "Intercetta l'accesso da IPs maligosi noti di Ocean Panel",
 			"index_2": "Inserisci il nome del sito",
 			"index_3": "Opzione CDN: dopo aver abilitato la CDN per un sito Web, il pulsante CDN deve essere acceso. Altrimenti, gli IP dei nodi CDN verranno intercettati. Per informazioni dettagliate, consultare il tutorial.",
 			"index_4": "L'esportazione di impostazioni predefinite per esportare tutto. Se si desidera esportare un singolo sito o siti specifici, controlla prima i siti e quindi esporta.",
@@ -303,13 +303,13 @@
 			},
 			"ReptileProtection": {
 				"index_1": "Crittografia dinamica",
-				"index_2": "Predefinito (con logo Aapanel)",
+				"index_2": "Predefinito (con logo Ocean Panel)",
 				"index_3": "Contenuto di reindirizzamento della pagina personalizzato",
-				"index_4": "Ad esempio: il sito Web www.aapanel.com viene decrittografato, per favore aspetta.",
+				"index_4": "Ad esempio: il sito Web www.oceanpanel.com viene decrittografato, per favore aspetta.",
 				"index_5": "Filigrana dell'immagine",
 				"index_6": "Predefinito (dominio del sito Web)",
 				"index_7": "Contenuto personalizzato della filigrana",
-				"index_8": "Ad esempio: www.aapanel.com non è ancora supportato, verrà aggiunto nella prossima versione.",
+				"index_8": "Ad esempio: www.oceanpanel.com non è ancora supportato, verrà aggiunto nella prossima versione.",
 				"index_9": "Crawler Protection (attualmente una funzionalità beta)",
 				"index_10": "Effetto: ",
 				"index_11": "Se abilitata, la pagina Web verrà crittografata in modo casuale e ogni visita visualizzerà una pagina diversa, impedendo efficacemente i crawler.",
@@ -329,7 +329,7 @@
 				"index_4": "Minuti, QPS supera",
 				"index_5": "volte da innescare",
 				"index_6": "Pagina di identificazione",
-				"index_7": "Predefinito (con logo Aapanel 6KB)",
+				"index_7": "Predefinito (con logo Ocean Panel 6KB)",
 				"index_8": "Contenuti Web personalizzati (3KB)",
 				"index_9": "Ad esempio: troppi utenti online sul sito Web, devono fare la fila",
 				"index_10": "Sala d'attesa/tariffa limitazione attualmente nei test",
@@ -939,7 +939,7 @@
 			"index_9": "Acquista ora"
 		},
 		"ProtectionScreen": {
-			"defaultTitle": "Dashboard WAF aaPanel",
+			"defaultTitle": "Dashboard WAF Ocean Panel",
 			"common": {
 				"live": "Live",
 				"dashboardLabel": "Dashboard di protezione WAF"
@@ -1036,7 +1036,7 @@
 				"label": "Analisi della sicurezza WAF"
 			},
 			"footer": {
-				"engine": "aaPanel WAF · Motore di protezione",
+				"engine": "Ocean Panel WAF · Motore di protezione",
 				"lastLiveRefresh": "Ultimo aggiornamento live {0}",
 				"activeRegions": "{0} regioni di attacco attive"
 			}

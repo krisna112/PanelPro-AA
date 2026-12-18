@@ -325,17 +325,17 @@
 				"hide": "إخفاء",
 				"restore": "استعادة",
 				"confirmTitle": "تلميح",
-				"confirmContent": "بعد الإخفاء، يمكنك عرض aaPanel وتنفيذ عمليات أخرى. يرجى عدم تكرار عملية الإنشاء الحالية، وإلا قد تحدث تعارضات"
+				"confirmContent": "بعد الإخفاء، يمكنك عرض Ocean Panel وتنفيذ عمليات أخرى. يرجى عدم تكرار عملية الإنشاء الحالية، وإلا قد تحدث تعارضات"
 			},
 			"layout": {
-				"title": "معالج إعداد aaPanel"
+				"title": "معالج إعداد Ocean Panel"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "مدخل تثبيت البرامج غير متاح",
 				"projectPathUnavailable": "مسار المشروع غير متاح"
 			},
 			"welcome": {
-				"title": "مرحباً بك في aaPanel",
+				"title": "مرحباً بك في Ocean Panel",
 				"description": "دعنا نعد مشروعك الأول في دقائق.",
 				"softwarePage": "صفحة البرامج",
 				"lastConfig": "آخر تكوين: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "استيراد مشروع موجود",
-						"description": "اختر مكان تخزين مشروعك. سيقترح عليك aaPanel نوع المشروع لمراجعته."
+						"description": "اختر مكان تخزين مشروعك. سيقترح عليك Ocean Panel نوع المشروع لمراجعته."
 					},
 					"aiBuilder": {
 						"title": "أداة إنشاء مواقع الويب بالذكاء الاصطناعي",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "استيراد مشروع aaPanel",
+				"brand": "استيراد مشروع Ocean Panel",
 				"title": "استيراد مشروع موجود",
-				"description": "اختر مكان تخزين مشروعك. سيقترح عليك aaPanel نوع المشروع لمراجعته.",
+				"description": "اختر مكان تخزين مشروعك. سيقترح عليك Ocean Panel نوع المشروع لمراجعته.",
 				"steps": {
 					"source": "اختر مصدرًا",
 					"analyzing": "تحليل المشروع",
@@ -412,7 +412,7 @@
 						"projectArchive": "أرشيف المشروع",
 						"dropTitle": "أسقط أرشيفًا هنا أو اختر ملفًا",
 						"dropHint": "ZIP أو TAR.GZ أو TGZ · ما يصل إلى 5 جيجابايت",
-						"localHint": "الدليل الموجود على خادم aaPanel حيث سيتم استخراج الأرشيف.",
+						"localHint": "الدليل الموجود على خادم Ocean Panel حيث سيتم استخراج الأرشيف.",
 						"cleanup": "تنظيف الاستيراد",
 						"cleanupHint": "إزالة الملفات المؤقتة بعد الاستيراد"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "تكوين المصدر المحلي",
-						"description": "اختر مجلد المشروع أو الأرشيف المخزن على خادم aaPanel هذا.",
+						"description": "اختر مجلد المشروع أو الأرشيف المخزن على خادم Ocean Panel هذا.",
 						"action": "تحليل المصدر",
 						"archiveLocation": "مصدر المشروع",
 						"archiveHint": "حدد مجلد المشروع أو أرشيف ZIP أو TAR.GZ أو TGZ من الخادم الحالي.",
@@ -557,7 +557,7 @@
 					"saveSettings": "حفظ الإعدادات"
 				},
 				"directory": {
-					"currentServer": "خادم aaPanel الحالي",
+					"currentServer": "خادم Ocean Panel الحالي",
 					"localTitle": "حدد الدليل المحلي",
 					"remoteTitle": "حدد الدليل البعيد",
 					"empty": "لا توجد أدلة فرعية في هذا الموقع الذي تمت محاكاته",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "تم استيراد المشروع بنجاح",
-					"description": "المشروع متاح الآن في قائمة مواقع الويب الخاصة بك على aaPanel.",
+					"description": "المشروع متاح الآن في قائمة مواقع الويب الخاصة بك على Ocean Panel.",
 					"domain": "النطاق",
 					"project": "المشروع",
 					"type": "نوع المشروع",

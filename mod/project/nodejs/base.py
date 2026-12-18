@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
 # Author: wzz <wzz@aapanel.com>
 # -------------------------------------------------------------------
@@ -491,7 +491,7 @@ class NodeJs():
                 head = 'System Node not detected: nodejs {} package is installed in system'.format(pkg_ver)
             else:
                 head = 'System Node not detected'
-            notes.append('{}, but its executable path is managed by aaPanel default version symlink ({}), '
+            notes.append('{}, but its executable path is managed by Ocean Panel default version symlink ({}), '
                          'the real system binary has been replaced and removed, so it will not be included. '
                          'To restore system Node, unset the default version in panel and reinstall nodejs via system package manager.'.format(
                 head, ';'.join(covered)))

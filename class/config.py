@@ -1,8 +1,8 @@
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel x3
+# | Ocean Panel x3
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2017 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -133,7 +133,7 @@ class config:
         # 自定义邮件
         self.mail.qq_stmp_insert(get.email.strip(), get.stmp_pwd.strip(), get.hosts.strip(),get.port.strip())
         # 测试发送
-        if self.mail.qq_smtp_send(get.email.strip(), public.lang("aaPanel Alert Test Email"), public.lang("aaPanel Alert Test Email")):
+        if self.mail.qq_smtp_send(get.email.strip(), public.lang("Ocean Panel Alert Test Email"), public.lang("Ocean Panel Alert Test Email")):
             if not get.email.strip() in self.__mail_list:
                 self.__mail_list.append(get.email.strip())
                 public.writeFile(self.__mail_list_data, json.dumps(self.__mail_list))
@@ -1584,7 +1584,7 @@ class config:
                 self.CreateSSL()
                 cert['info'] = public.get_cert_data(cert_file)
             if cert['info']:
-                if cert['info']['issuer'] == 'aapanel.com':
+                if cert['info']['issuer'] in ('aapanel.com', 'oceanpanel.com'):
                     if os.path.exists('ssl/baota_root.pfx'):
                         cert['download_root'] = True
                         cert['root_password'] = public.readFile('ssl/root_password.pl')
@@ -2013,7 +2013,7 @@ class config:
                 try:
                     panel_name = json.loads(public.readFile(self._setup_path+'/config/config.json'))['title']
                 except:
-                    panel_name = 'aaPanel'
+                    panel_name = 'Ocean Panel'
                 data = pyotp.totp.TOTP(secret_key).provisioning_uri(username, issuer_name='{}--{}'.format(panel_name,local_ip))
                 public.writeFile(self._core_fle_path+'/qrcode.txt',str(data))
                 return public.return_msg_gettext(True, 'Setup successfully!')
@@ -2420,7 +2420,7 @@ class config:
         public.create_logs()
         import page
         page = page.Page()
-        count = public.M('logs2').where('type=?', (u'aapanel login reminder',)).field('log,addtime').count()
+        count = public.M('logs2').where('type IN (?, ?)', (u'Ocean Panel login reminder', u'Ocean Panel login reminder')).field('log,addtime').count()
         limit = 7
         info = {}
         info['count'] = count
@@ -2435,7 +2435,7 @@ class config:
         data = {}
         # 获取分页数据
         data['page'] = page.GetPage(info, '1,2,3,4,5,8')
-        data['data'] = public.M('logs2').where('type=?', (u'aapanel login reminder',)).field('log,addtime').order('id desc').limit(
+        data['data'] = public.M('logs2').where('type IN (?, ?)', (u'Ocean Panel login reminder', u'Ocean Panel login reminder')).field('log,addtime').order('id desc').limit(
             str(page.SHIFT) + ',' + str(page.ROW)).field('log,addtime').select()
         return data
 
@@ -2762,7 +2762,7 @@ class config:
 
     def install_msg_module(self,get):
         """
-        aapanel 不与面板相同，不删除通道模块
+        Ocean Panel 不与面板相同，不删除通道模块
         安装/更新消息通道模块
         @name 需要安装的模块名称
         """
@@ -2807,7 +2807,7 @@ class config:
 
     def uninstall_msg_module(self,get):
         """
-        aapanel 不与面板相同，不删除通道模块，只删除配置文件
+        Ocean Panel 不与面板相同，不删除通道模块，只删除配置文件
         @module_name 是删除配置文件
         """
         module_name = get.name
@@ -3646,7 +3646,6 @@ class config:
     #     software_name = get.software_name
     #     product_type = get.product_type
     #     import json, requests
-    #     api_url = 'https://wafapi2.aapanel.com/api/v2/contact/nps/submit'
     #     user_info = json.loads(public.ReadFile("{}/data/userInfo.json".format(public.get_panel_path())))
     #     if 'rate' not in get:
     #         return public.returnMsg(False, "参数错误")

@@ -59,7 +59,7 @@ class main():
 
     def __init__(self):
         panel_path = public.get_panel_path()
-        self.data_dir = os.path.join(tempfile.gettempdir(), "aapanel_cloud_storage")
+        self.data_dir = os.path.join(tempfile.gettempdir(), "oceanpanel_cloud_storage")
         self.task_dir = os.path.join(self.data_dir, "tasks")
         self.upload_dir = os.path.join(self.data_dir, "uploads")
         self.log_file = os.path.join(panel_path, "logs", "cloud_storage.log")
@@ -1206,7 +1206,7 @@ class main():
         raise ValueError("Unsupported cloud provider")
 
     def __download_url(self, url, destination):
-        request = Request(url, headers={"User-Agent": "aaPanel cloud storage"})
+        request = Request(url, headers={"User-Agent": "Ocean Panel cloud storage"})
         with urlopen(request, timeout=60) as response:
             with open(destination, "wb") as fp:
                 shutil.copyfileobj(response, fp, length=1024 * 1024)

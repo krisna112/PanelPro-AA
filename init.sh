@@ -397,26 +397,26 @@ case "$1" in
                 fi
                 LOCAL_IP=$(ip addr | grep -E -o '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}' | grep -E -v "^127\.|^255\.|^0\." | head -n 1)
                 echo -e "=================================================================="
-                echo -e "\033[32maaPanel default info!\033[0m"
+                echo -e "\033[32mOcean Panel default info!\033[0m"
                 echo -e "=================================================================="
-                #echo  "aaPanel Internet Address: $pool://$address:$port$auth_path"
-                #echo  "aaPanel Internal Address: $pool://${LOCAL_IP}:$port$auth_path"
+                #echo  "Ocean Panel Internet Address: $pool://$address:$port$auth_path"
+                #echo  "Ocean Panel Internal Address: $pool://${LOCAL_IP}:$port$auth_path"
 
                 if [ "${ipv6_address}" ];then
-                        echo  "aaPanel Internet IPv6 Address: ${pool}://${ipv6_address}:${port}${auth_path}"
+                        echo  "Ocean Panel Internet IPv6 Address: ${pool}://${ipv6_address}:${port}${auth_path}"
                 fi
                 if [ "${ipv4_address}" ];then
-                        echo  "aaPanel Internet IPv4 Address: ${pool}://${ipv4_address}:${port}${auth_path}"
+                        echo  "Ocean Panel Internet IPv4 Address: ${pool}://${ipv4_address}:${port}${auth_path}"
                 fi
                 if [ "${address}" ];then
-                        echo  "aaPanel Internet Address: ${pool}://${address}:${port}${auth_path}"
+                        echo  "Ocean Panel Internet Address: ${pool}://${address}:${port}${auth_path}"
                 fi
 
                 if [ "${address}" ] && [[ "${address}" != "SERVER_IP" ]];then
-                    echo  "aaPanel Internal Address: ${pool}://${address}:${port}${auth_path}"
+                    echo  "Ocean Panel Internal Address: ${pool}://${address}:${port}${auth_path}"
                     echo -e "\033[33mNote: After binding a Domain, access is only allowed via the Domain. \nTo unbind the Domain, use: bt 12 \033[0m"
                 else
-                    echo  "aaPanel Internal Address: ${pool}://${LOCAL_IP}:${port}${auth_path}"
+                    echo  "Ocean Panel Internal Address: ${pool}://${LOCAL_IP}:${port}${auth_path}"
                 fi
 
                 echo -e `$pythonV $panel_path/tools.py username`

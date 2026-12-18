@@ -34,7 +34,7 @@
 			"manageVersions": "مدیریت نسخه‌ها",
 			"noRuntimeInstalled": "لطفاً [Node Version Manager] را باز کنید، برای ادامه حداقل 1 نسخه Node را نصب کنید",
 			"loading": "در حال بارگیری، لطفا صبر کنید...",
-			"panelManaged": "مدیریت‌شده توسط aaPanel",
+			"panelManaged": "مدیریت‌شده توسط Ocean Panel",
 			"systemNode": "Node.js سیستم",
 			"scanWithSystemNode": "اسکن با Node.js سیستم",
 			"installManagerRequired": "لطفاً مدیر Node.js را نصب کنید",

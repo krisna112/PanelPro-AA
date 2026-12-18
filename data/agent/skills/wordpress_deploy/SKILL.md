@@ -1,14 +1,14 @@
 ---
-name: aaPanel WordPress
+name: Ocean Panel WordPress
 description: >
-  Create and manage WordPress sites on aaPanel servers. Use this skill when users want to:
+  Create and manage WordPress sites on Ocean Panel servers. Use this skill when users want to:
   deploy new WordPress sites, install/activate themes and plugins via WP-CLI, get site info,
   list WordPress sites, manage WordPress installations, or perform any WP-CLI operations.
   Also use for: troubleshooting WP deployments, PHP version detection, or WordPress site management.
   Trigger keywords: WordPress, WP, deploy WP, install WP, WP theme, WP plugin, create site.
 ---
 
-# aaPanel WordPress
+# Ocean Panel WordPress
 
 > **STOP. Do NOT read wp_helper.py. Do NOT run --help.**
 > All commands, parameters, and usage are in this document.
@@ -198,16 +198,16 @@ When `create-site` returns an error about missing MySQL, PHP, or web server:
 
 1. Read the error message to identify **which specific component** is missing or errored (MySQL / PHP / Nginx / Apache / OpenLiteSpeed).
 2. Report the missing component to the user with a clear message, for example:
-   > "Creation failed: MySQL is not installed. Please go to aaPanel App Store to install MySQL and try again."
-   > "Creation failed: PHP is not installed. Please go to aaPanel App Store to install PHP and try again."
-   > "Creation failed: Web server (Nginx/Apache) is not installed. Please go to aaPanel App Store to install one and try again."
+   > "Creation failed: MySQL is not installed. Please go to Ocean Panel App Store to install MySQL and try again."
+   > "Creation failed: PHP is not installed. Please go to Ocean Panel App Store to install PHP and try again."
+   > "Creation failed: Web server (Nginx/Apache) is not installed. Please go to Ocean Panel App Store to install one and try again."
 3. **STOP immediately after reporting.** Do NOT try to fix the issue, do NOT suggest workarounds, do NOT check for alternatives, do NOT proceed with any other action. Just report and wait for the user.
 
 **Key**: always name the exact missing component in the error message — do not use generic "environment error". Never attempt to resolve environment issues yourself.
 
 ### Other errors
 
-- **PHP errors / PHP not working**: report to user: "PHP is not installed or has errors. Please go to aaPanel App Store to install PHP and try again."
+- **PHP errors / PHP not working**: report to user: "PHP is not installed or has errors. Please go to Ocean Panel App Store to install PHP and try again."
 - **PHP version mismatch**: show available versions
 - **WP-CLI download failed**: provide manual install command
 - **Site already exists**: show existing site ID

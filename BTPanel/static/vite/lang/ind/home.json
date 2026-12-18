@@ -325,17 +325,17 @@
 				"hide": "Sembunyikan",
 				"restore": "Pulihkan",
 				"confirmTitle": "Petunjuk",
-				"confirmContent": "Setelah disembunyikan, Anda dapat melihat aaPanel dan melakukan operasi lainnya. Harap jangan mengulangi operasi pembuatan saat ini, karena dapat menimbulkan konflik"
+				"confirmContent": "Setelah disembunyikan, Anda dapat melihat Ocean Panel dan melakukan operasi lainnya. Harap jangan mengulangi operasi pembuatan saat ini, karena dapat menimbulkan konflik"
 			},
 			"layout": {
-				"title": "Panduan Pengaturan aaPanel"
+				"title": "Panduan Pengaturan Ocean Panel"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "Entri instalasi perangkat lunak tidak tersedia",
 				"projectPathUnavailable": "Jalur proyek tidak tersedia"
 			},
 			"welcome": {
-				"title": "Selamat datang di aaPanel",
+				"title": "Selamat datang di Ocean Panel",
 				"description": "Mari siapkan proyek pertama Anda dalam beberapa menit.",
 				"softwarePage": "Halaman perangkat lunak",
 				"lastConfig": "Última configuración: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Impor proyek yang sudah ada",
-						"description": "Pilih tempat penyimpanan proyek Anda. aaPanel akan menyarankan jenis proyek untuk Anda tinjau."
+						"description": "Pilih tempat penyimpanan proyek Anda. Ocean Panel akan menyarankan jenis proyek untuk Anda tinjau."
 					},
 					"aiBuilder": {
 						"title": "Pembuat Situs Web AI",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "Impor Proyek aaPanel",
+				"brand": "Impor Proyek Ocean Panel",
 				"title": "Impor proyek yang sudah ada",
-				"description": "Pilih tempat penyimpanan proyek Anda. aaPanel akan menyarankan jenis proyek untuk Anda tinjau.",
+				"description": "Pilih tempat penyimpanan proyek Anda. Ocean Panel akan menyarankan jenis proyek untuk Anda tinjau.",
 				"steps": {
 					"source": "Pilih sumber",
 					"analyzing": "Menganalisis proyek",
@@ -412,7 +412,7 @@
 						"projectArchive": "Arsip proyek",
 						"dropTitle": "Letakkan arsip di sini atau pilih file",
 						"dropHint": "ZIP, TAR.GZ atau TGZ · Hingga 5 GB",
-						"localHint": "Direktori di server aaPanel tempat arsip akan diekstraksi.",
+						"localHint": "Direktori di server Ocean Panel tempat arsip akan diekstraksi.",
 						"cleanup": "Impor pembersihan",
 						"cleanupHint": "Hapus file sementara setelah impor"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Konfigurasikan sumber lokal",
-						"description": "Pilih folder atau arsip proyek yang disimpan di server aaPanel ini.",
+						"description": "Pilih folder atau arsip proyek yang disimpan di server Ocean Panel ini.",
 						"action": "Analisis sumber",
 						"archiveLocation": "Sumber proyek",
 						"archiveHint": "Pilih folder proyek atau arsip ZIP, TAR.GZ atau TGZ dari server saat ini.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Simpan setelan"
 				},
 				"directory": {
-					"currentServer": "Server aaPanel saat ini",
+					"currentServer": "Server Ocean Panel saat ini",
 					"localTitle": "Pilih direktori lokal",
 					"remoteTitle": "Pilih direktori jarak jauh",
 					"empty": "Tidak ada direktori anak di lokasi simulasi ini",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Proyek berhasil diimpor",
-					"description": "Proyek sekarang tersedia di daftar situs web aaPanel Anda.",
+					"description": "Proyek sekarang tersedia di daftar situs web Ocean Panel Anda.",
 					"domain": "Domain",
 					"project": "Proyek",
 					"type": "Jenis proyek",

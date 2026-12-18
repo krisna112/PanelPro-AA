@@ -2,7 +2,7 @@
 # -----------------------------
 # Website Project Restart Script
 # -----------------------------
-# author: aaPanel
+# author: Ocean Panel
 
 import os
 import sys
@@ -48,12 +48,12 @@ def restart_project_based_on_model(model_name: str, project_name: str) -> bool:
             print(f"[ERROR] Could not load operation class for '{model_name}'.")
             return False
 
-        # Execute aaPanel restart method
+        # Execute Ocean Panel restart method
         res = model_obj.restart_project(public.to_dict_obj({
             "project_name": project_name
         }))
 
-        # Safely evaluate aaPanel status response (handles True/False, 'success', or status code 0/1)
+        # Safely evaluate Ocean Panel status response (handles True/False, 'success', or status code 0/1)
         is_success = False
         if isinstance(res, dict):
             status = res.get('status')

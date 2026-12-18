@@ -361,17 +361,17 @@
 				"hide": "隐藏",
 				"restore": "恢复",
 				"confirmTitle": "提示",
-				"confirmContent": "隐藏后可正常操作aaPanel，当前正在执行创建操作，请勿重复操作，否则可能导致冲突"
+				"confirmContent": "隐藏后可正常操作Ocean Panel，当前正在执行创建操作，请勿重复操作，否则可能导致冲突"
 			},
 			"layout": {
-				"title": "aaPanel 设置引导"
+				"title": "Ocean Panel 设置引导"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "软件安装入口不可用",
 				"projectPathUnavailable": "项目路径不可用"
 			},
 			"welcome": {
-				"title": "欢迎使用 aaPanel",
+				"title": "欢迎使用 Ocean Panel",
 				"description": "只需几分钟，即可完成第一个项目的设置。",
 				"softwarePage": "软件页面",
 				"lastConfig": "上次部署：",
@@ -383,7 +383,7 @@
 					},
 					"importProject": {
 						"title": "导入现有项目",
-						"description": "选择项目存放位置，aaPanel 将识别项目类型并供您复核。"
+						"description": "选择项目存放位置，Ocean Panel 将识别项目类型并供您复核。"
 					},
 					"php": {
 						"title": "创建 PHP 站点",
@@ -413,9 +413,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel 项目导入",
+				"brand": "Ocean Panel 项目导入",
 				"title": "导入现有项目",
-				"description": "选择项目存放位置，aaPanel 将推荐一个项目类型供您复核。",
+				"description": "选择项目存放位置，Ocean Panel 将推荐一个项目类型供您复核。",
 				"steps": {
 					"source": "选择来源",
 					"analyzing": "正在分析项目",
@@ -448,7 +448,7 @@
 						"projectArchive": "项目压缩包",
 						"dropTitle": "将压缩包拖到此处或选择文件",
 						"dropHint": "ZIP、TAR.GZ 或 TGZ · 最大 5 GB",
-						"localHint": "压缩包将解压到当前 aaPanel 服务器的此目录。",
+						"localHint": "压缩包将解压到当前 Ocean Panel 服务器的此目录。",
 						"cleanup": "导入清理",
 						"cleanupHint": "导入完成后删除临时文件"
 					},
@@ -495,7 +495,7 @@
 					},
 					"localArchive": {
 						"title": "配置本地来源",
-						"description": "选择当前 aaPanel 服务器上已有的项目目录或压缩包。",
+						"description": "选择当前 Ocean Panel 服务器上已有的项目目录或压缩包。",
 						"action": "分析来源",
 						"archiveLocation": "项目来源",
 						"archiveHint": "从当前服务器选择项目目录，或 ZIP、TAR.GZ、TGZ 压缩包。",
@@ -593,7 +593,7 @@
 					"saveSettings": "保存设置"
 				},
 				"directory": {
-					"currentServer": "当前 aaPanel 服务器",
+					"currentServer": "当前 Ocean Panel 服务器",
 					"localTitle": "选择本地目录",
 					"remoteTitle": "选择远程目录",
 					"empty": "此模拟位置没有子目录",
@@ -621,7 +621,7 @@
 				},
 				"success": {
 					"title": "项目导入成功",
-					"description": "该项目现已添加到您的 aaPanel 网站列表中。",
+					"description": "该项目现已添加到您的 Ocean Panel 网站列表中。",
 					"domain": "域名",
 					"project": "项目",
 					"type": "类型",

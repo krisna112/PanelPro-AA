@@ -134,7 +134,7 @@
 			"index_131": "톱 10"
 		},
 		"Site": {
-			"index_1": "aaPanel의 알려진 악성 IP로부터의 액세스를 차단합니다.",
+			"index_1": "Ocean Panel의 알려진 악성 IP로부터의 액세스를 차단합니다.",
 			"index_2": "사이트 이름을 입력하세요",
 			"index_3": "CDN 옵션: 웹사이트에 대해 CDN을 활성화한 후 CDN 버튼을 켜야 합니다. 그렇지 않으면 CDN 노드의 IP가 차단됩니다. 자세한 내용은 튜토리얼을 참고해 주세요.",
 			"index_4": "내보내기 기본값은 모두 내보내기입니다. 단일 사이트 또는 특정 사이트를 내보내려면 먼저 사이트를 확인한 후 내보내기하세요.",
@@ -303,13 +303,13 @@
 			},
 			"ReptileProtection": {
 				"index_1": "동적 암호화",
-				"index_2": "기본값(aaPanel 로고 포함)",
+				"index_2": "기본값(Ocean Panel 로고 포함)",
 				"index_3": "사용자 지정 페이지 리디렉션 콘텐츠",
-				"index_4": "예: www.aapanel.com 웹사이트를 복호화하는 중입니다. 잠시 기다려 주세요.",
+				"index_4": "예: www.oceanpanel.com 웹사이트를 복호화하는 중입니다. 잠시 기다려 주세요.",
 				"index_5": "이미지 워터마크",
 				"index_6": "기본값(웹사이트 도메인)",
 				"index_7": "사용자 지정 워터마크 콘텐츠",
-				"index_8": "예: www.aapanel.com은 아직 지원되지 않으며 다음 버전에 추가될 예정입니다.",
+				"index_8": "예: www.Ocean Panel.com은 아직 지원되지 않으며 다음 버전에 추가될 예정입니다.",
 				"index_9": "크롤러 보호(현재 베타 기능)",
 				"index_10": "효과: ",
 				"index_11": "활성화하면 웹페이지가 무작위로 암호화되고 방문할 때마다 다른 페이지가 표시되어 크롤러를 효과적으로 방지할 수 있습니다.",
@@ -329,7 +329,7 @@
 				"index_4": "분, QPS 초과",
 				"index_5": "트리거할 시간",
 				"index_6": "식별 페이지",
-				"index_7": "기본값(aaPanel 로고 6KB 포함)",
+				"index_7": "기본값(Ocean Panel 로고 6KB 포함)",
 				"index_8": "사용자 지정 웹 콘텐츠(3KB)",
 				"index_9": "예: 웹사이트에 온라인 사용자가 너무 많아 대기해야 합니다.",
 				"index_10": "대기실/속도 제한 현재 테스트 중",
@@ -939,7 +939,7 @@
 			"index_9": "지금 구매"
 		},
 		"ProtectionScreen": {
-			"defaultTitle": "aaPanel WAF 대시보드",
+			"defaultTitle": "Ocean Panel WAF 대시보드",
 			"common": {
 				"live": "실시간",
 				"dashboardLabel": "WAF 보호 대시보드"
@@ -1036,7 +1036,7 @@
 				"label": "WAF 보안 분석"
 			},
 			"footer": {
-				"engine": "aaPanel WAF · 보호 엔진",
+				"engine": "Ocean Panel WAF · 보호 엔진",
 				"lastLiveRefresh": "마지막 라이브 새로고침 {0}",
 				"activeRegions": "{0} 공격 지역 활성화"
 			}

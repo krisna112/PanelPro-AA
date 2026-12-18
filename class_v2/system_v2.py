@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aapanel x3
+# | Ocean Panel x3
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2016 aapanel(http://www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2016 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@bt.cn>
 # +-------------------------------------------------------------------
@@ -1725,7 +1725,7 @@ class system:
 
         if logs.find('Success: Panel updated successfully') != -1:
             return public.success_v2(
-                {"msg": public.lang("aaPanel Update Successfully!"), "data": logs}
+                {"msg": public.lang("Ocean Panel Update Successfully!"), "data": logs}
             )
 
         return public.success_v2(logs)

@@ -33,7 +33,7 @@ def update_database_config(project_root, project_type, database):
 
 
 def _backup(path):
-    backup = path + ".aapanel-import.bak"
+    backup = path + ".oceanpanel-import.bak"
     if not os.path.exists(backup):
         shutil.copy2(path, backup)
     return backup

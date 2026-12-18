@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aapanel Windows面板
+# | Ocean Panel Windows面板
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 aapanel(https://www.bt.cn) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel(https://www.bt.cn) All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: 沐落 <cjx@aapanel.com>
 # +-------------------------------------------------------------------
@@ -39,7 +39,7 @@ class site_push:
         data['ps'] = ''
         data['version'] = '1.0'
         data['date'] = '2020-08-10'
-        data['author'] = 'aaPanel'
+        data['author'] = 'Ocean Panel'
         data['help'] = 'http://www.aapanel.com'
         return data
 
@@ -527,12 +527,12 @@ class site_push:
                 public.set_cache_func(skey,user_str)
             else:
                 if user_str != tmp:
-                    s_list.append(">aaPanel login account or password changed")
+                    s_list.append(">Ocean Panel login account or password changed")
                     public.set_cache_func(skey,user_str)
 
 
         if len(s_list) > 0:
-            sdata = public.get_push_info('aaPanel security warning',s_list)
+            sdata = public.get_push_info('Ocean Panel security warning',s_list)
             for m_module in data['module'].split(','):
                 if m_module == 'sms': continue
                 result[m_module] = sdata
@@ -588,7 +588,7 @@ class site_push:
 
                         s_list.append(">Website: {} Expires: {}".format(x['name'],x['edate']))
 
-                    sdata = public.get_push_info('aaPanel Website Expiration Reminder',s_list)
+                    sdata = public.get_push_info('Ocean Panel Website Expiration Reminder',s_list)
                     result[m_module] = sdata
                 return result
 
@@ -605,7 +605,7 @@ class site_push:
                     if m_module == 'sms': continue
 
                     s_list = [">Alarm type: Login password is about to expire",">Days remaining: <font color=#ff0000>{} days</font>".format(res['expire_day'])]
-                    sdata = public.get_push_info('aaPanel password expiration reminder',s_list)
+                    sdata = public.get_push_info('Ocean Panel password expiration reminder',s_list)
                     result[m_module] = sdata
                 return result
         elif data['type'] in ['clear_bash_history']:
@@ -668,7 +668,7 @@ class site_push:
                 if m_module == 'sms': continue
 
                 s_list = [">alert type:Trojan detects alarms",">Content of notification: <font color=#ff0000> Found suspected Trojan files {}</font>".format(len(f_list)),">listed files:[{}]".format('、'.join(f_list))]
-                sdata = public.get_push_info('aaPanel trojan detects alarms',s_list)
+                sdata = public.get_push_info('Ocean Panel trojan detects alarms',s_list)
                 result[m_module] = sdata
             return result
 
@@ -799,7 +799,7 @@ class site_push:
                 sdata = self.__push.format_msg_data()
                 if m_module in ['sms']:
 
-                    sdata['sm_type'] = 'ssl_end|aaPanel SSL Expiration Reminder'
+                    sdata['sm_type'] = 'ssl_end|Ocean Panel SSL Expiration Reminder'
                     sdata['sm_args'] = public.check_sms_argv({
                         'name':public.get_push_address(),
                         'website':public.push_argv(clist[0]["siteName"]),
@@ -811,7 +811,7 @@ class site_push:
                     for x in clist:
                         s_list.append(">Website: {} Expires: {}".format(x['siteName'],x['notAfter']))
 
-                    sdata = public.get_push_info('aaPanel SSL expiration reminder',s_list)
+                    sdata = public.get_push_info('Ocean Panel SSL expiration reminder',s_list)
 
                 result[m_module] = sdata
         return result

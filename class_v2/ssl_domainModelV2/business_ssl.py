@@ -255,13 +255,13 @@ class BusinessSSL(object):
         """
         auto = [
           {
-            "domain": "testwpsite.aapanel.org",
+            "domain": "testwpsite.oceanpanel.org",
             "id": 13,
             "name": "CloudFlareDns",
             "alias": "a"
           },
           {
-            "domain": "testphp22.aapanel.org",
+            "domain": "testphp22.oceanpanel.org",
             "id": 14,
             "name": "CloudFlareDns",
             "alias": "b"
@@ -456,7 +456,7 @@ class BusinessSSL(object):
             verify_info['hosts'] = []
             if verify_info['data']['application']['status'] == 'ongoing':
                 return public.fail_v2(
-                    public.lang("In verification, please contact aaPanel if the audit still fails after 24 hours")
+                    public.lang("In verification, please contact Ocean Panel if the audit still fails after 24 hours")
                 )
 
             for dinfo in verify_info['data']['dcvList']:

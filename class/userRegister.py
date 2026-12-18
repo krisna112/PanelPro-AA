@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: lotk
 # +-------------------------------------------------------------------
@@ -54,7 +54,6 @@ class userRegister:
         try:
 
             # public.print_log("传参2   {}".format(params))
-            # sUrl = 'http://dev.aapanel.com/api/user/register_on_panel'
             # 判断 普通版 or Pro版
             if hasattr(post, 'isPro') and post.isPro:
                 sUrl = '{}/pro/api/user/register_on_panel'.format(public.OfficialApiBase())
@@ -99,7 +98,6 @@ class userRegister:
         data['password'] = get.password
         data['from_panel'] = self.en_code_rsa('1')  # 1 代表从面板登录
         try:
-            # APIURL1 = 'http://dev.aapanel.com/api/user/login'
             APIURL1 = '{}/api/user/login'.format(public.OfficialApiBase())
             rtmp = public.httpPost(APIURL1, data)
             result = json.loads(rtmp)

@@ -1,8 +1,8 @@
 #coding: utf-8
 #-------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 #-------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://aapanel.com) All rights reserved.
 #-------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 #-------------------------------------------------------------------
@@ -24,7 +24,7 @@ class crontabBase:
         self.check_column()
         self.sync_scripts()
         self.sync_types() 
-        self.check_aapanel_column()
+        self.check_oceanpanel_column()
 
     def exists_column(self, sql_pbj,table,column):
         '''
@@ -64,7 +64,7 @@ class crontabBase:
         if sql_obj.table('types').where('type_id=?',3).getField('name') != 'Alarm notification':
             sql_obj.table('types').where('type_id=?',3).update({'name':'Alarm notification','title':'Script for sending various alarm notifications'})
 
-    def check_aapanel_column(self):
+    def check_oceanpanel_column(self):
         dbfile = public.get_panel_path() + '/data/default.db'
         sql_obj = db.Sql().dbfile(dbfile)
         if not sql_obj: return

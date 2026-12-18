@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # ------------------------------
 # docker compose - 从 git 部署（Webhook：复用 webhook 插件，只做“收到推送即重建”）

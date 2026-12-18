@@ -89,7 +89,7 @@
 			"noRepository": "Connect a Git repository in {settings} to enable automatic deployment.",
 			"buildDeploy": "Build & Deployment",
 			"commandPreview": "Deployment Command Preview",
-			"commandPreviewHelp": "The preview shows commands for the aaPanel-managed deployment directory. Grant repository and script access to trusted collaborators.",
+			"commandPreviewHelp": "The preview shows commands for the Ocean Panel-managed deployment directory. Grant repository and script access to trusted collaborators.",
 			"unsaved": "Unsaved changes",
 			"saved": "Saved",
 			"saveConfig": "Save Configuration",

@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099  aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099  Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: wpl <wpl@bt.cn>
 # -------------------------------------------------------------------
@@ -1934,7 +1934,7 @@ class main(projectBase):
         '''
             @time: 2025-02-19
             @name 设置告警配置
-                - 支持告警方式:使用aapanel支持的告警方式
+                - 支持告警方式:使用Ocean Panel支持的告警方式
                 - 支持功能:木马查杀
                 - 支持频率:10分钟内,仅限告警一次
             @param get.status: 是否开启[用户可设置]
@@ -2072,7 +2072,7 @@ class main(projectBase):
                 SafeCloudTask.do_send(
                     msg_list=alert_msg,
                     wx_msg="Detected {} webshell files".format(len(file_paths)),
-                    wx_thing_type="Aapanel Cloud Security Center - Webshell Alert"
+                    wx_thing_type="Ocean Panel Cloud Security Center - Webshell Alert"
                 )
             except Exception as e:
                 pass
@@ -2108,7 +2108,7 @@ class main(projectBase):
                 SafeCloudTask.do_send(
                     msg_list=test_msg,
                     wx_msg="Security alert test message",
-                    wx_thing_type="Aapanel Cloud Security Center - Test Alert"
+                    wx_thing_type="Ocean Panel Cloud Security Center - Test Alert"
                 )
                 return public.returnMsg(True, 'Test message sent successfully')
             except Exception as e:

@@ -8,7 +8,7 @@
 				"benefitFolders": "Mencipta dan mengatur folder secara langsung di {storage}",
 				"benefitTransfer": "Memindahkan file dan folder tanpa download intermediate",
 				"demo": "{storage} pengiriman demonstrasi",
-				"description": "Melayari folder lokal dan remote satu demi satu, memindahkan item ke mana-mana arah, dan mengelola {storage} tanpa meninggalkan aaPanel.",
+				"description": "Melayari folder lokal dan remote satu demi satu, memindahkan item ke mana-mana arah, dan mengelola {storage} tanpa meninggalkan Ocean Panel.",
 				"fileName": "Nama file",
 				"highlight": "lokal dan {storage}",
 				"localFiles": "File lokal",

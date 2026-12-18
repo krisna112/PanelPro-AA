@@ -325,17 +325,17 @@
 				"hide": "숨기기",
 				"restore": "복원",
 				"confirmTitle": "힌트",
-				"confirmContent": "숨긴 후에도 aaPanel을 정상적으로 사용할 수 있습니다. 충돌이 발생할 수 있으므로 현재 생성 작업을 반복하지 마세요."
+				"confirmContent": "숨긴 후에도 Ocean Panel을 정상적으로 사용할 수 있습니다. 충돌이 발생할 수 있으므로 현재 생성 작업을 반복하지 마세요."
 			},
 			"layout": {
-				"title": "aaPanel 설정 마법사"
+				"title": "Ocean Panel 설정 마법사"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "소프트웨어 설치 항목을 사용할 수 없습니다.",
 				"projectPathUnavailable": "프로젝트 경로를 사용할 수 없습니다."
 			},
 			"welcome": {
-				"title": "aaPanel에 오신 것을 환영합니다.",
+				"title": "Ocean Panel에 오신 것을 환영합니다.",
 				"description": "몇 분 만에 첫 번째 프로젝트를 설정해 보겠습니다.",
 				"softwarePage": "소프트웨어 페이지",
 				"lastConfig": "마지막 배포: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "기존 프로젝트 가져오기",
-						"description": "프로젝트의 저장 경로를 선택하세요. aaPanel에서 확인할 프로젝트 유형을 제안합니다."
+						"description": "프로젝트의 저장 경로를 선택하세요. Ocean Panel에서 확인할 프로젝트 유형을 제안합니다."
 					},
 					"aiBuilder": {
 						"title": "AI 웹사이트 빌더",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel 프로젝트 가져오기",
+				"brand": "Ocean Panel 프로젝트 가져오기",
 				"title": "기존 프로젝트 가져오기",
-				"description": "프로젝트의 저장 경로를 선택하세요. aaPanel에서 확인할 프로젝트 유형을 제안합니다.",
+				"description": "프로젝트의 저장 경로를 선택하세요. Ocean Panel에서 확인할 프로젝트 유형을 제안합니다.",
 				"steps": {
 					"source": "소스를 선택하세요",
 					"analyzing": "프로젝트 분석 중",
@@ -412,7 +412,7 @@
 						"projectArchive": "프로젝트 아카이브",
 						"dropTitle": "여기에 아카이브를 놓거나 파일을 선택하세요",
 						"dropHint": "ZIP, TAR.GZ 또는 TGZ · 최대 5GB",
-						"localHint": "아카이브가 추출될 이 aaPanel 서버의 디렉터리입니다.",
+						"localHint": "아카이브가 추출될 이 Ocean Panel 서버의 디렉터리입니다.",
 						"cleanup": "가져오기 정리",
 						"cleanupHint": "가져온 후 임시 파일 제거"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "로컬 소스 구성",
-						"description": "이 aaPanel 서버에 저장된 프로젝트 폴더 또는 아카이브를 선택하세요.",
+						"description": "이 Ocean Panel 서버에 저장된 프로젝트 폴더 또는 아카이브를 선택하세요.",
 						"action": "소스 분석",
 						"archiveLocation": "프로젝트 소스",
 						"archiveHint": "현재 서버에서 프로젝트 폴더나 ZIP, TAR.GZ 또는 TGZ 아카이브를 선택합니다.",
@@ -557,7 +557,7 @@
 					"saveSettings": "설정 저장"
 				},
 				"directory": {
-					"currentServer": "현재 aaPanel 서버",
+					"currentServer": "현재 Ocean Panel 서버",
 					"localTitle": "로컬 디렉터리 선택",
 					"remoteTitle": "원격 디렉터리 선택",
 					"empty": "이 경로에는 하위 디렉터리가 없습니다.",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "프로젝트를 성공적으로 가져왔습니다.",
-					"description": "이제 aaPanel 웹사이트 목록에서 프로젝트를 사용할 수 있습니다.",
+					"description": "이제 Ocean Panel 웹사이트 목록에서 프로젝트를 사용할 수 있습니다.",
 					"domain": "도메인",
 					"project": "프로젝트",
 					"type": "유형",

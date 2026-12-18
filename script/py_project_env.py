@@ -1,7 +1,7 @@
 #!/www/sererv/panel/penv/bin/python3
 # coding: utf-8
 # -----------------------------
-# aapanel Python项目准备脚本
+# Ocean Panel Python项目准备脚本
 # -----------------------------
 import json
 import sys

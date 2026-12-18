@@ -89,7 +89,7 @@
 			"noRepository": "Kết nối kho mã Git trong {settings} để bật triển khai tự động.",
 			"buildDeploy": "Xây dựng và triển khai",
 			"commandPreview": "Xem trước lệnh triển khai",
-			"commandPreviewHelp": "Bản xem trước hiển thị các lệnh cho thư mục triển khai do aaPanel quản lý. Chỉ cấp quyền truy cập kho mã và tập lệnh cho cộng tác viên đáng tin cậy.",
+			"commandPreviewHelp": "Bản xem trước hiển thị các lệnh cho thư mục triển khai do Ocean Panel quản lý. Chỉ cấp quyền truy cập kho mã và tập lệnh cho cộng tác viên đáng tin cậy.",
 			"unsaved": "Thay đổi chưa lưu",
 			"saved": "Đã lưu",
 			"saveConfig": "Lưu cấu hình",

@@ -1,10 +1,10 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2014-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2014-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: aapanel
+# Author: Ocean Panel
 # -------------------------------------------------------------------
 # ------------------------------
 # task script app
@@ -1179,7 +1179,7 @@ def task_version_part():
 
             if from_version < '1.0.1':
                 sites = public.M('sites').field('id,name,path').select()
-                pattern = r'<a class="btlink" href="https://www\.aapanel\.com/new/download\.html\?invite_code=aapanele" target="_blank">(.+?)</a>'
+                pattern = r'<a class="btlink" href="https://www\.Ocean Panel\.com/new/download\.html\?invite_code=aapanele" target="_blank">(.+?)</a>'
                 for site in sites:
                     temo_dir = [
                         os.path.join(site['path'], '404.html'),

@@ -774,7 +774,7 @@ def GetConfigValue(key):
     config = GetConfig()
     if not config:
         config = {"product": "Linux panel", "setup_path": "/www/server", "openlitespeed_path": "/usr/local",
-         "language": "English", "title": "aaPanel Linux panel", "brand": "aaPanel", "root_path": "/www",
+         "language": "English", "title": "Ocean Panel Linux panel", "brand": "Ocean Panel", "root_path": "/www",
          "template": "default", "logs_path": "/www/wwwlogs", "home": "https://www.aapanel.com", "recycle_bin": True}
         writeFile('/www/server/panel/config/config.json',json.dumps(config))
     if not key in config.keys():
@@ -1169,7 +1169,6 @@ def get_url(timeout=0.5):
 
 # ================== 节点容灾切换 ==================
     # dev测试 上线前切换 改/www/server/panel/data/node_state.json
-    # 'offical_base':      ['http://dev.aapanel.com',         'http://dev.aapanel.com'],
 
 NODES_CONFIG = {
     # 要拿的url              主                                 备
@@ -1259,7 +1258,7 @@ def _switch_to_secondary(node_type):
     secondary = nodes[1] if len(nodes) > 1 else nodes[0]
     if not _set_state(node_type, secondary):
         return
-    print_log('[AAPANEL] [failover] {} primary {} down, switched to secondary {}'.format(
+    print_log('[OCEANPANEL] [failover] {} primary {} down, switched to secondary {}'.format(
         node_type, nodes[0], secondary))
     # 恢复探测由 BTTask node_failover_recovery 定时兜底(常驻跨进程), 本进程不起探测线程
 
@@ -1280,7 +1279,7 @@ def _switch_back_to_primary(node_type):
     primary = NODES_CONFIG[node_type][0]
     if not _set_state(node_type, primary):
         return
-    print_log('[AAPANEL] [failover] {} primary {} recovered, switched back from secondary'.format(node_type, primary))
+    print_log('[OCEANPANEL] [failover] {} primary {} recovered, switched back from secondary'.format(node_type, primary))
 
 
 def _try_recover_to_primary(node_type):
@@ -1685,14 +1684,14 @@ def downloadFile(url, filename):
     """下载文件;下载前 TCP 探测候选节点选可达的再下载 """
     for candidate in _download_candidates(url):
         if not _probe_node_reachable(candidate):
-            print_log('[AAPANEL] [failover] downloadFile {} unreachable, skip'.format(candidate))
+            print_log('[OCEANPANEL] [failover] downloadFile {} unreachable, skip'.format(candidate))
             _record_node_failure(candidate)
             continue
         if _download_once(candidate, filename):
             if candidate != url:
-                print_log('[AAPANEL] [failover] downloadFile {} unreachable, switched to {}'.format(url, candidate))
+                print_log('[OCEANPANEL] [failover] downloadFile {} unreachable, switched to {}'.format(url, candidate))
             return True
-        print_log('[AAPANEL] [failover] downloadFile {} reachable but download failed, try next'.format(candidate))
+        print_log('[OCEANPANEL] [failover] downloadFile {} reachable but download failed, try next'.format(candidate))
         _record_node_failure(candidate)
     return False
 
@@ -1705,7 +1704,7 @@ def get_reachable_url(url, timeout=3):
     _record_node_failure(url)
     alt = _alt_node_url(url)
     if alt and _probe_node_reachable(alt, timeout):
-        print_log('[AAPANEL] [failover] {} unreachable, use {}'.format(url, alt))
+        print_log('[OCEANPANEL] [failover] {} unreachable, use {}'.format(url, alt))
         return alt
     return url
 
@@ -2302,7 +2301,7 @@ def CheckMyCnf():
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
-# CF='node.aapanel.com'
+# CF='node.oceanpanel.com'
 # HK='download.bt.cn'
 # HK2='103.224.251.67'
 # US='128.1.164.196'
@@ -5448,7 +5447,7 @@ def check_app(check='app'):
 
 
 # #宝塔邮件报警
-# def send_mail(title,body,is_logs=False,is_type="aapanel login reminder"):
+# def send_mail(title,body,is_logs=False,is_type="Ocean Panel login reminder"):
 #     if is_logs:
 #         try:
 #             import send_mail
@@ -5481,7 +5480,7 @@ def check_app(check='app'):
 #             return False
 
 # 宝塔邮件报警
-def send_mail(title, body, is_logs=False, is_type="aapanel login reminder"):
+def send_mail(title, body, is_logs=False, is_type="Ocean Panel login reminder"):
     try:
         import panelPush
         msg_data = {
@@ -5495,7 +5494,7 @@ def send_mail(title, body, is_logs=False, is_type="aapanel login reminder"):
 
 
 # 发送钉钉告警
-def send_dingding(body, is_logs=False, is_type="aapanel login reminder"):
+def send_dingding(body, is_logs=False, is_type="Ocean Panel login reminder"):
     try:
         import panelPush
         if is_logs: WriteLog2(is_type, body)
@@ -5505,7 +5504,7 @@ def send_dingding(body, is_logs=False, is_type="aapanel login reminder"):
 
 
 # 发送微信告警
-def send_weixin(body, is_logs=False, is_type="aapanel login reminder"):
+def send_weixin(body, is_logs=False, is_type="Ocean Panel login reminder"):
     try:
         import panelPush
         if is_logs: WriteLog2(is_type, body)
@@ -5515,7 +5514,7 @@ def send_weixin(body, is_logs=False, is_type="aapanel login reminder"):
 
 
 # 发送飞书告警
-def send_feishu(body, is_logs=False, is_type="aapanel login reminder"):
+def send_feishu(body, is_logs=False, is_type="Ocean Panel login reminder"):
     try:
         import panelPush
         if is_logs: WriteLog2(is_type, body)
@@ -5887,8 +5886,8 @@ def login_send_body(is_type, username, login_ip, port):
                 login_time=time.strftime('%Y-%m-%d %X', time.localtime())
             ))
         else:
-            info = get_push_info("aaPanel login alarm", plist)
-            info["push_type"] = "aaPanel login alarm"
+            info = get_push_info("Ocean Panel login alarm", plist)
+            info["push_type"] = "Ocean Panel login alarm"
         object.push_data(info)
 
         # if send_type == "dingding":
@@ -5907,7 +5906,7 @@ def login_send_body(is_type, username, login_ip, port):
 # body= 发送的body
 # is_logs= 是否记录日志
 # is_type=发送告警的类型
-def send_to_body(title, body, is_logs=False, is_type="aaPanel email alert"):
+def send_to_body(title, body, is_logs=False, is_type="Ocean Panel email alert"):
     login_send_mail = "{}/data/login_send_mail.pl".format(get_panel_path())
     login_send_dingding = "{}/data/login_send_dingding.pl".format(get_panel_path())
     if os.path.exists(login_send_mail):
@@ -6494,7 +6493,7 @@ def error_not_login(e=None, _src=None):
             # result = {"status": False, "code": -8888, "redirect": get_admin_path(),
             #           "msg": "The current login session has been invalid, please login again!"}
 
-            # 修改为aapanel通用返回方式
+            # 修改为Ocean Panel通用返回方式
             result = {
                 "status": -1,
                 "timestamp": int(time.time()),
@@ -6511,7 +6510,7 @@ def error_not_login(e=None, _src=None):
             # result = {"status": False, "code": -8888, "redirect": "/login",
             #           "msg": "The current login session has been invalid, please login again!"}
 
-            # 修改为aapanel通用返回方式
+            # 修改为Ocean Panel通用返回方式
             result = {
                 "status": -1,
                 "timestamp": int(time.time()),
@@ -9201,7 +9200,7 @@ def redirect_to_login(default_callback_def=None):
         if x_http_token:
             # result = {"status": False, "code": -8888, "redirect": get_admin_path(),
             #           "msg": "The current login session has been invalid, please login again!"}
-            # 修改为aapanel通用返回方式
+            # 修改为Ocean Panel通用返回方式
             result = {
                 "status": -1,
                 "timestamp": int(time.time()),
@@ -9218,7 +9217,7 @@ def redirect_to_login(default_callback_def=None):
             # result = {"status": False, "code": -8888, "redirect": "/login",
             #           "msg": "The current login session has been invalid, please login again!"}
 
-            # 修改为aapanel通用返回方式
+            # 修改为Ocean Panel通用返回方式
             result = {
                 "status": -1,
                 "timestamp": int(time.time()),
@@ -9441,7 +9440,7 @@ def load_soft_list(force: bool = True, retry_count: int = 0):
         import requests
         pdata = panelAuth().create_serverid(None)
         url_headers = {
-            'user-agent': 'aaPanel/1.0',
+            'user-agent': 'OceanPanel/1.0',
         }
         if 'token' in pdata:
             url_headers = {"authorization": "bt {}".format(pdata['token'])}
@@ -9733,7 +9732,7 @@ def escape_sql_str(s: str) -> str:
 
 # 组装multipart/form-data数据
 def build_multipart(data: typing.Dict) -> aap_t_http_multipart:
-    boundary = b'----AapanelFormBoundary' + GetRandomString(16).encode('utf-8')
+    boundary = b'----OceanPanelFormBoundary' + GetRandomString(16).encode('utf-8')
     body = b''
 
     # 标准的HTTP请求报文是使用\r\n换行

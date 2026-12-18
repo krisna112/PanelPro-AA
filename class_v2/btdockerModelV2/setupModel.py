@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: wzz <wzz@aapanel.com>
 # -------------------------------------------------------------------
@@ -280,7 +280,7 @@ class main(dockerBase):
                 "journalctl -xe -u docker -n 100 --no-pager|grep libusranalyse.so")
             if jou_stdout != "":
                 return public.return_message(-1, 0, public.lang(
-                    "Docker service setup failed, please turn off aapanel anti-intrusion and try again!"))
+                    "Docker service setup failed, please turn off Ocean Panel anti-intrusion and try again!"))
 
             if "Can't operate. Failed to connect to bus" in stderr:
                 wsl_cmd = "/etc/init.d/docker {}".format(get.act)

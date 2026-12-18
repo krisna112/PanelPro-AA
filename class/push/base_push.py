@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 aapanel(https://www.bt.cn) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel(https://www.bt.cn) All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: baozi <baozi@aapanel.com>
 # | Author: baozi

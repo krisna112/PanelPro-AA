@@ -13,7 +13,7 @@
 				"customize": "귀하의 사이트를 사용자 정의",
 				"dashboard": "다시보드",
 				"demo": "비밀번호 무료 로그인 애니메이션 프리뷰",
-				"description": "활성 aaPanel 세션을 사용하여 선택한 사이트의 WordPress Dashboard를 다시 입력하지 않고 열 수 있습니다.",
+				"description": "활성 Ocean Panel 세션을 사용하여 선택한 사이트의 WordPress Dashboard를 다시 입력하지 않고 열 수 있습니다.",
 				"getStarted": "시작하라",
 				"greeting": "오신 것을 환영합니다 Admin",
 				"healthy": "귀하의 사이트는 잘 작동합니다.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "비밀번호로 로그인",
 				"plugin": {
 					"benefitAccess": "WP Admin을 입력하여 한 번의 클릭으로 플러그인을 관리합니다.",
-					"description": "aaPanel에서 WordPress Admin으로 직접 이동하여 플러그인을 관리하십시오 - 입력할 사용자 이름이나 암호가 없습니다.",
+					"description": "Ocean Panel에서 WordPress Admin으로 직접 이동하여 플러그인을 관리하십시오 - 입력할 사용자 이름이나 암호가 없습니다.",
 					"title": "비밀번호 없이 WordPress 플러그인"
 				},
 				"plugins": "플러그인",
@@ -39,7 +39,7 @@
 				"siteHealth": "사이트 건강 상태",
 				"theme": {
 					"benefitAccess": "WP Admin을 입력하여 한 번의 클릭으로 테마를 관리합니다.",
-					"description": "aaPanel에서 WordPress Admin으로 직접 이동하여 테마를 관리하십시오 - 입력할 사용자 이름이나 암호가 없습니다.",
+					"description": "Ocean Panel에서 WordPress Admin으로 직접 이동하여 테마를 관리하십시오 - 입력할 사용자 이름이나 암호가 없습니다.",
 					"title": "비밀번호 없이 WordPress 테마"
 				},
 				"title": "클릭 한 번으로",

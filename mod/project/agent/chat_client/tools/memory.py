@@ -1,10 +1,10 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
-# Author: aapanel
+# Author: Ocean Panel
 # -------------------------------------------------------------------
 
 """记忆: NoteSave DocSave"""
@@ -36,7 +36,7 @@ Call when the conversation yields durable value:
 - Resolved pitfalls (pitfall): symptom + root cause + fix
 - Milestones (milestone): "migrated to mysql 8.0"
 
-Skip if the turn yielded only ephemeral or already-known information. Resource lifecycle aaPanel already tracks (creating/deleting sites, databases, SSL, firewall rules, cron, etc.) is panel state, not durable knowledge — record the non-obvious *why* behind it, not the event itself.
+Skip if the turn yielded only ephemeral or already-known information. Resource lifecycle Ocean Panel already tracks (creating/deleting sites, databases, SSL, firewall rules, cron, etc.) is panel state, not durable knowledge — record the non-obvious *why* behind it, not the event itself.
 
 Args:
     topic: short theme label (snake_case, ≤128 chars), e.g. nginx, mysql, site_example_com,

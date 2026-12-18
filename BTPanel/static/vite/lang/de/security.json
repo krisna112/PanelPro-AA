@@ -76,7 +76,7 @@
 				"form_5": "IP angeben",
 				"form_6": "Bitte geben Sie die angegebene IP ein, mehrere IPs sollten durch \"oder Zeilenumbrüche\" getrennt werden. z.B. 192.168.1.1, 192.168.1.2",
 				"form_7": "Domäne angeben",
-				"form_8": "Bitte geben Sie die angegebene Domain ein. z.B. www.aapanel.com",
+				"form_8": "Bitte geben Sie die angegebene Domain ein. z.B. www.oceanpanel.com",
 				"form_9": "Strategie",
 				"form_10": "Richtung",
 				"form_11": "Anmerkungen",
@@ -391,7 +391,7 @@
 			"Index_10": "Betriebsprotokolle"
 		},
 		"Conf": {
-			"Index_1": "Aapanel Brute Force Protection",
+			"Index_1": "Ocean Panel Brute Force Protection",
 			"Index_2": "Ihre aktuelle IP -Adresse [{0}] ist nicht auf der Whitelist",
 			"Index_3": "Zu Whitelist geben",
 			"Index_4": "Es wird empfohlen, das Antiviolence -Merkmal einzuschalten. Es wird den Server besser sichern. Willst du weitermachen?",
@@ -614,7 +614,7 @@
 			"passwordAndKeyLogin": "Passwort und Schlüssel Anmeldung + Schlüssel",
 			"prohibitedLogin": "Anmelden verboten",
 			"rootKeySettings": "Einstellungen des Stammschlüssels",
-			"rootKeyDesc": "Aktivieren Sie die aaPanel-Taste, ansehen und herunterladen",
+			"rootKeyDesc": "Aktivieren Sie die Ocean Panel-Taste, ansehen und herunterladen",
 			"viewKey": "Schlüssel ansehen",
 			"downloadKey": "Schlüssel herunterladen",
 			"maximumRetryTimes": "Maximale Anzahl der Wiederversuche",
@@ -641,7 +641,7 @@
 				"cancelScan": "Scan abbrechen",
 				"scanNow": "Jetzt scannen",
 				"title": "Intelligente Website-Sicherheit",
-				"desc": "Kostenlose Website-Sicherheit auf robuster Engine-Basis: Risikoerkennung mit einem Klick, automatische Optimierungs-/Behebungsvorschläge von aaPanel, einfache Website-Härtung.",
+				"desc": "Kostenlose Website-Sicherheit auf robuster Engine-Basis: Risikoerkennung mit einem Klick, automatische Optimierungs-/Behebungsvorschläge von Ocean Panel, einfache Website-Härtung.",
 				"noPhpSite": "Keine PHP-Websites gefunden"
 			},
 			"Metric": {

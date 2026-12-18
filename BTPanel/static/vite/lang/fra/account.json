@@ -79,7 +79,7 @@
 			"account_533924-6": "Désactiver",
 			"account_533924-7": "Quota",
 			"account_533924-8": "Sous-utilisateurs disponibles :",
-			"account_533924-9": "L'édition aaPanel Pro permet d'ajouter jusqu'à {0} compte(s) !",
+			"account_533924-9": "L'édition Ocean Panel Pro permet d'ajouter jusqu'à {0} compte(s) !",
 			"account_533924-10": "Nombre de comptes",
 			"account_533924-11": "Si l'API n'est pas activée ou si 127.0.0.1 n'est pas ajouté à sa liste blanche, le service de messagerie du sous-panel sera inutilisable.",
 			"account_533924-12": "Ajouter à la liste blanche en un clic"
@@ -138,10 +138,10 @@
 			"disk_810348-13": "Activation du quota de disque, veuillez patienter ..."
 		},
 		"Install": {
-			"index_1": "Sous-utilisateurs aaPanel - Plusieurs utilisateurs",
+			"index_1": "Sous-utilisateurs Ocean Panel - Plusieurs utilisateurs",
 			"index_2": "Quota de ressources",
 			"index_3": "Zone d'utilisateurs séparés",
-			"index_4": "Aussi simple que aaPanel",
+			"index_4": "Aussi simple que Ocean Panel",
 			"index_5": "Journal d'installation",
 			"index_6": "Installation en cours, veuillez patienter...",
 			"index_7": "Serveur web : {0}. Veuillez utiliser {1} et sauvegarder les données concernées avant d'effectuer ce changement.",

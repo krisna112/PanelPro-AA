@@ -8,7 +8,7 @@
 				"benefitFolders": "Create and organize folders directly in {storage}",
 				"benefitTransfer": "Move files and folders without intermediate downloads",
 				"demo": "{storage} transfer demonstration",
-				"description": "Browse local and remote folders side by side, transfer items in either direction, and manage {storage} without leaving aaPanel.",
+				"description": "Browse local and remote folders side by side, transfer items in either direction, and manage {storage} without leaving Ocean Panel.",
 				"fileName": "File name",
 				"highlight": "local and {storage}",
 				"localFiles": "Local files",

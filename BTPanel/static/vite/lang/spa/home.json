@@ -325,17 +325,17 @@
 				"hide": "Ocultar",
 				"restore": "Restaurar",
 				"confirmTitle": "Aviso",
-				"confirmContent": "Después de ocultar, puede ver aaPanel y realizar otras operaciones. No repita la operación de creación actual, de lo contrario podría haber conflictos"
+				"confirmContent": "Después de ocultar, puede ver Ocean Panel y realizar otras operaciones. No repita la operación de creación actual, de lo contrario podría haber conflictos"
 			},
 			"layout": {
-				"title": "Asistente de configuración de aaPanel"
+				"title": "Asistente de configuración de Ocean Panel"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "La entrada de instalación de software no está disponible",
 				"projectPathUnavailable": "Ruta del proyecto no disponible"
 			},
 			"welcome": {
-				"title": "Bienvenido a aaPanel",
+				"title": "Bienvenido an Ocean Panel",
 				"description": "Configure su primer proyecto en minutos.",
 				"softwarePage": "Página de software",
 				"lastConfig": "Última configuración: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Importar un proyecto existente",
-						"description": "Elija dónde se almacena su proyecto. aaPanel le sugerirá un tipo de proyecto para que lo revise."
+						"description": "Elija dónde se almacena su proyecto. Ocean Panel le sugerirá un tipo de proyecto para que lo revise."
 					},
 					"aiBuilder": {
 						"title": "Creador de sitios web de IA",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "Importación de proyecto aaPanel",
+				"brand": "Importación de proyecto Ocean Panel",
 				"title": "Importar un proyecto existente",
-				"description": "Elija dónde se almacena su proyecto. aaPanel le sugerirá un tipo de proyecto para que lo revise.",
+				"description": "Elija dónde se almacena su proyecto. Ocean Panel le sugerirá un tipo de proyecto para que lo revise.",
 				"steps": {
 					"source": "Elige una fuente",
 					"analyzing": "Analizando proyecto",
@@ -412,7 +412,7 @@
 						"projectArchive": "Archivo del proyecto",
 						"dropTitle": "Coloque un archivo aquí o elija un archivo",
 						"dropHint": "ZIP, TAR.GZ o TGZ · Hasta 5 GB",
-						"localHint": "El directorio en este servidor aaPanel donde se extraerá el archivo.",
+						"localHint": "El directorio en este servidor Ocean Panel donde se extraerá el archivo.",
 						"cleanup": "Importar limpieza",
 						"cleanupHint": "Eliminar archivos temporales después de la importación"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Configurar fuente local",
-						"description": "Elija una carpeta de proyecto o un archivo almacenado en este servidor aaPanel.",
+						"description": "Elija una carpeta de proyecto o un archivo almacenado en este servidor Ocean Panel.",
 						"action": "Analizar fuente",
 						"archiveLocation": "Fuente del proyecto",
 						"archiveHint": "Seleccione una carpeta de proyecto o un archivo ZIP, TAR.GZ o TGZ del servidor actual.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Guardar configuración"
 				},
 				"directory": {
-					"currentServer": "Servidor aaPanel actual",
+					"currentServer": "Servidor Ocean Panel actual",
 					"localTitle": "Seleccionar directorio local",
 					"remoteTitle": "Seleccionar directorio remoto",
 					"empty": "No hay directorios secundarios en esta ubicación simulada",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Proyecto importado correctamente",
-					"description": "El proyecto ahora está disponible en la lista de sitios web de aaPanel.",
+					"description": "El proyecto ahora está disponible en la lista de sitios web de Ocean Panel.",
 					"domain": "Dominio",
 					"project": "Proyecto",
 					"type": "Tipo de proyecto",

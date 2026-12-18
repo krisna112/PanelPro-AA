@@ -34,7 +34,7 @@
 			"manageVersions": "管理版本",
 			"noRuntimeInstalled": "请打开 [Node版本管理器]，安装至少一个Node版本以继续",
 			"loading": "正在加载，请稍候...",
-			"panelManaged": "aaPanel 管理",
+			"panelManaged": "Ocean Panel 管理",
 			"systemNode": "系统 Node.js",
 			"scanWithSystemNode": "使用系统 Node.js 扫描",
 			"installManagerRequired": "请安装Node.js管理器",

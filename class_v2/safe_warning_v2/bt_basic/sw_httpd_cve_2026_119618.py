@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 
 import glob
@@ -114,7 +114,7 @@ def _dedupe_paths(paths):
 
 
 def _get_httpd_infos():
-    # 同时兼容标准 Apache 与 aaPanel v-apache，并聚合所有可发现实例。
+    # 同时兼容标准 Apache 与 Ocean Panel v-apache，并聚合所有可发现实例。
     candidates = []
     if os.path.isfile(BT_HTTPD):
         candidates.append(BT_HTTPD)

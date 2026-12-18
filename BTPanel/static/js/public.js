@@ -4291,14 +4291,14 @@ function loginActivity() {
 		content:
 			'<div style="display:flex">' +
 			'<div style="width:450px;background: linear-gradient(0deg, #d8efdb, #edf7ef);padding:50px 30px;">' +
-			'<p style="font-size:30px;margin-bottom:40px;font-weight: bold;">Log in to aaPanel account</p>' +
+			'<p style="font-size:30px;margin-bottom:40px;font-weight: bold;">Log in to Ocean Panel account</p>' +
 			'<p style="font-size:14px;margin-bottom:15px">SSL certificate synchronization (coming soon)</p>' +
 			'<p style="font-size:14px;margin-bottom:15px">Receive service exception information (coming soon)</p>' +
 			'<p style="font-size:14px;margin-bottom:15px;margin-left:5px;">·Website application firewall (WAF)</p>' +
 			'<p style="font-size:14px;margin-bottom:15px;margin-left:5px;">·Website tamper-proof</p>' +
 			'<p style="font-size:14px;margin-bottom:15px;margin-left:5px;">·File synchronization tool</p>' +
 			'<p style="font-size:14px;margin-bottom:15px;margin-left:5px;">·Website analysis</p>' +
-			'<p style="font-size:14px;margin-bottom:15px;">·aaPanel Mobile (APP)</p>' +
+			'<p style="font-size:14px;margin-bottom:15px;">·Ocean Panel Mobile (APP)</p>' +
 			'</div>' +
 			'<div style="width:500px;padding:60px 30px; position: relative;">' +
 			'<span id="signupPagBtn" style="font-size: 16px; cursor: pointer; border-bottom: 2px solid #20A53A; padding: 10px 0; color:#20A53A;">Sign up</span>' +
@@ -5922,7 +5922,7 @@ function show_ssh_login(is_config) {
                             <div class="line " style="margin-left: -40px;"><span class="tname">Method</span><div class="info-r "><button class="ssh_check_s2" id="pass_check" onclick="pass_check()">Password</button><button id="rsa_check" class="ssh_check_s1" onclick="rsa_check()">Key</button></div></div>\
                             <div class="line ssh_passwd" style="margin-left: -40px;"><span class="tname">Password</span><div class="info-r "><input name="ssh_passwd" readonly="readonly" class="bt-input-text mr5" type="password" style="width:330px" value="" autocomplete="off"></div></div>\
                             <div class="line ssh_pkey" style="display:none;margin-left: -40px;"><span class="tname">Key</span><div class="info-r "><textarea name="ssh_pkey" class="bt-input-text mr5" style="width:330px;height:80px;" ></textarea></div></div>\
-                            <div class="line " style="margin-left: -40px;"><span class="tname"></span><div class="info-r "><input style="margin-top: 1px;width: 16px;" name="ssh_is_save" id="ssh_is_save" class="bt-input-text mr5" type="checkbox" ><label style="position: absolute;margin-left: 5px;" for="ssh_is_save">Remember password, the next time you use the aaPanel terminal will automatically log in</label></div></div>\
+                            <div class="line " style="margin-left: -40px;"><span class="tname"></span><div class="info-r "><input style="margin-top: 1px;width: 16px;" name="ssh_is_save" id="ssh_is_save" class="bt-input-text mr5" type="checkbox" ><label style="position: absolute;margin-left: 5px;" for="ssh_is_save">Remember password, the next time you use the Ocean Panel terminal will automatically log in</label></div></div>\
                             <p style="color: red;margin-top: 10px;text-align: center;margin-left: -62px;">Only support login to this server</p>\
                             <div class="bt-form-submit-btn"><button type="button" class="btn btn-sm btn-danger" onclick="' +
 		(is_config ? 'layer.close(ssh_login)' : 'layer.closeAll()') +

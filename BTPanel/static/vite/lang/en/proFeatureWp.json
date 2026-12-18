@@ -13,7 +13,7 @@
 				"customize": "Customize your site",
 				"dashboard": "Dashboard",
 				"demo": "Password-free login animation preview",
-				"description": "Use your active aaPanel session to open the selected site’s WordPress Dashboard without re-entering WordPress credentials.",
+				"description": "Use your active Ocean Panel session to open the selected site’s WordPress Dashboard without re-entering WordPress credentials.",
 				"getStarted": "Get Started",
 				"greeting": "Welcome, Admin",
 				"healthy": "Your site is running well.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Log in with password",
 				"plugin": {
 					"benefitAccess": "Enter WP Admin to manage plugins in one click",
-					"description": "Go straight from aaPanel to WordPress Admin to manage your plugins—no username or password to enter.",
+					"description": "Go straight from Ocean Panel to WordPress Admin to manage your plugins—no username or password to enter.",
 					"title": "Manage WP plugins"
 				},
 				"plugins": "Plugins",
@@ -39,7 +39,7 @@
 				"siteHealth": "Site Health Status",
 				"theme": {
 					"benefitAccess": "Enter WP Admin to manage themes in one click",
-					"description": "Go straight from aaPanel to WordPress Admin to manage your themes—no username or password to enter.",
+					"description": "Go straight from Ocean Panel to WordPress Admin to manage your themes—no username or password to enter.",
 					"title": "Manage WP themes"
 				},
 				"title": "Open WP Admin",

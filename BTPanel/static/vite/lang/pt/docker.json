@@ -89,7 +89,7 @@
 			"noRepository": "Conecte um repositório Git em {settings} para ativar a implantação automática.",
 			"buildDeploy": "Compilação e implantação",
 			"commandPreview": "Prévia dos comandos de implantação",
-			"commandPreviewHelp": "A prévia mostra os comandos do diretório de implantação gerenciado pelo aaPanel. Conceda acesso ao repositório e aos scripts a colaboradores de confiança.",
+			"commandPreviewHelp": "A prévia mostra os comandos do diretório de implantação gerenciado pelo Ocean Panel. Conceda acesso ao repositório e aos scripts a colaboradores de confiança.",
 			"unsaved": "Alterações não salvas",
 			"saved": "Salvo",
 			"saveConfig": "Salvar configuração",

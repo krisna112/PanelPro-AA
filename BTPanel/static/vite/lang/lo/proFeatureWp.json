@@ -13,7 +13,7 @@
 				"customize": "ການຕິດຕັ້ງເວັບໄຊທ໌ຂອງທ່ານ",
 				"dashboard": "ຊື່ຫຍໍ້ຂອງ : Dashboard",
 				"demo": "ທີ່ຜ່ານມາ: Password-free login animation preview",
-				"description": "ການນໍາໃຊ້ session aaPanel ທີ່ເຮັດວຽກເພື່ອເປີດ WordPress Dashboard ຂອງເວັບໄຊທ໌ທີ່ຖືກເລືອກໂດຍບໍ່ໄດ້ກວດສອບການອະນຸຍາດຂອງ WordPress.",
+				"description": "ການນໍາໃຊ້ session Ocean Panel ທີ່ເຮັດວຽກເພື່ອເປີດ WordPress Dashboard ຂອງເວັບໄຊທ໌ທີ່ຖືກເລືອກໂດຍບໍ່ໄດ້ກວດສອບການອະນຸຍາດຂອງ WordPress.",
 				"getStarted": "ຫນ້າທໍາອິດ",
 				"greeting": "ສະພາບອາກາດ, Admin",
 				"healthy": "ຫນ້າທໍາອິດ / ການເດີນທາງ",
@@ -29,7 +29,7 @@
 				"passwordLogin": "ເຂົ້າລະບົບດ້ວຍລະຫັດຜ່ານ",
 				"plugin": {
 					"benefitAccess": "ດາວນ໌ໂຫລດ WP Admin ເພື່ອເຮັດວຽກກັບ plugins ໃນ 1 click",
-					"description": "ດາວນ໌ໂຫລດໂດຍຜ່ານການບໍລິຫານ WordPress ໂດຍທົ່ວໄປຈາກ aaPanel - ບໍ່ມີຊື່ຂອງຜູ້ໃຊ້ຫຼື password ທີ່ຈະໄດ້ຮັບການເຂົ້າເຖິງ.",
+					"description": "ດາວນ໌ໂຫລດໂດຍຜ່ານການບໍລິຫານ WordPress ໂດຍທົ່ວໄປຈາກ Ocean Panel - ບໍ່ມີຊື່ຂອງຜູ້ໃຊ້ຫຼື password ທີ່ຈະໄດ້ຮັບການເຂົ້າເຖິງ.",
 					"title": "ຈັດການປລັກອິນ WordPress"
 				},
 				"plugins": "ປລັກອິນ",

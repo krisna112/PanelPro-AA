@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 # -------------------------------------------------------------------
@@ -1788,7 +1788,7 @@ export PATH
         if port == 443:
             return self._nodejs_error(public.lang('Do not use system ports 443.'))
         if port and self.check_port_is_used(port, True):
-            return self._nodejs_error('This port is already occupied by an aaPanel Node project, port: {}'.format(port))
+            return self._nodejs_error('This port is already occupied by an Ocean Panel Node project, port: {}'.format(port))
         existing_paths, existing_names = self._get_existing_node_scan_targets()
         if project_cwd in existing_paths:
             return self._nodejs_error('The project directory has already been imported: {}'.format(project_cwd))
@@ -1924,7 +1924,7 @@ export PATH
         if port == 443:
             return self._nodejs_error(public.lang('Do not use system ports 443.'))
         if port and self.check_port_is_used(port, True):
-            return self._nodejs_error('This port is already occupied by an aaPanel Node project, port: {}'.format(port))
+            return self._nodejs_error('This port is already occupied by an Ocean Panel Node project, port: {}'.format(port))
         # 已导入检查（PM2 关联双通道：instance_id|pm2_name + 面板创建项目 run_user|pm2_name）
         _, existing_names = self._get_existing_node_scan_targets()
         existing_pm2_keys = self._get_existing_pm2_keys()

@@ -1,8 +1,8 @@
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2019 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2019 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -101,7 +101,7 @@ class wxapp():
             import config
             config.config().reload_session()
             public.writeFile(login_type,'True')
-            public.login_send_body("aaPanel Mobile",userInfo['username'],public.GetClientIp(),str(request.environ.get('REMOTE_PORT')))
+            public.login_send_body("Ocean Panel Mobile",userInfo['username'],public.GetClientIp(),str(request.environ.get('REMOTE_PORT')))
             return public.returnMsg(True, public.lang("login successful!"))
         except:
             return public.returnMsg(False, public.lang("Login failed 2"))

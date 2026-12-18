@@ -1,6 +1,6 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel full backup cron adapter
+# Ocean Panel full backup cron adapter
 # -------------------------------------------------------------------
 # 全量备份 计划任务
 import datetime
@@ -279,14 +279,14 @@ class CronFullBackup:
         try:
             from script.notify_cli import send_notify
             channels = [i.strip() for i in notice_channel.split(",") if i.strip()] or None
-            title = "aaPanel full backup task failed reminder"
+            title = "Ocean Panel full backup task failed reminder"
             now = time.strftime("%Y-%m-%d %H:%M:%S")
             body = (
-                "*aaPanel reminds you that the cron failed to execute*\n"
+                "*Ocean Panel reminds you that the cron failed to execute*\n"
                 "* Time*: {now}\n"
                 "* Task name*: {name}\n"
                 "* error message*:\n{message}\n"
-                "--Notification by aaPanel"
+                "--Notification by Ocean Panel"
             ).format(now=now, name=self.cron_info.get("name", "Full Backup"), message=message)
             send_notify(title, body, channels)
             self._log("Failure notice sent: channels={}".format(channels))

@@ -24,7 +24,7 @@ def get_installed_php_versions(php_root=None):
     them later. Optional arguments and environment variables make the
     filesystem scan testable without changing production paths.
     """
-    php_root = php_root or os.environ.get("AAPANEL_PHP_ROOT", PHP_ROOT)
+    php_root = php_root or os.environ.get("OCEANPANEL_PHP_ROOT", PHP_ROOT)
     installed = set()
     if os.path.isdir(php_root):
         for version in os.listdir(php_root):

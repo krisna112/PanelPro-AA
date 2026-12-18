@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: 沐落 <cjx@aapanel.com>
 # | Author: lx
@@ -47,7 +47,7 @@ class weixin_msg:
         data['ps'] = 'Wecom used to receive panel message push'
         data['version'] = '1.2'
         data['date'] = '2022-08-10'
-        data['author'] = 'aaPanel'
+        data['author'] = 'Ocean Panel'
         data['title'] = 'Wecom'
         data['help'] = 'http://www.aapanel.com'
         return data
@@ -132,7 +132,7 @@ class weixin_msg:
             info = public.get_push_info('Message channel configuration reminder',['>configuration status: <font color=#20a53a>Success</font>\n\n'])
             ret = self.send_msg(info['msg'])
         except:
-            ret = self.send_msg('aaPanel alarm test')
+            ret = self.send_msg('Ocean Panel alarm test')
 
         if ret['status']:
 
@@ -153,7 +153,7 @@ class weixin_msg:
         @name 处理md格式
         """
         try:
-            title = 'aaPanel warning notification'
+            title = 'Ocean Panel warning notification'
             if msg.find("####") >= 0:
                 msg = msg.replace("\n\n","""
                 """).strip()

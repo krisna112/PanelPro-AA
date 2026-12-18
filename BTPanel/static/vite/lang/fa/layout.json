@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "به ما کمک کنید aaPanel را بهتر کنیم",
+			"title": "به ما کمک کنید Ocean Panel را بهتر کنیم",
 			"progress": "پیشرفت پرسش‌نامه",
 			"other": "قابلیت دیگر",
 			"noNeed": "در حال حاضر نیازی نیست",
@@ -163,8 +163,8 @@
 			"wap_13": "Protection Screen"
 		},
 		"Footer": {
-			"index_1": "پنل لینوکس aaPanel ©2014-{0} aaPanel",
-			"index_2": "برای پیشنهادات پشتیبانی، لطفا از انجمن aaPanel دیدن کنید",
+			"index_1": "پنل لینوکس Ocean Panel ©2014-{0} Ocean Panel",
+			"index_2": "برای پیشنهادات پشتیبانی، لطفا از انجمن Ocean Panel دیدن کنید",
 			"index_3": "مستندات"
 		},
 		"MessageBox": {

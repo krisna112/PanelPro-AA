@@ -185,15 +185,15 @@ def execute_import(task_id):
             ledger.record("destination", project_path)
         reporter.finish("commit_files", "Project files committed")
 
-        reporter.start("create_project", "Creating aaPanel project")
+        reporter.start("create_project", "Creating Ocean Panel project")
         creator = get_creator(project_type, config=project_config, project_path=project_path)
         project_result = creator.create()
         ledger.record("site_id", int(project_result.get("site_id", 0) or 0))
         for warning in project_result.get("warnings", []):
             store.add_warning(task_id, warning)
-        create_message = "aaPanel project created"
+        create_message = "Ocean Panel project created"
         if project_result.get("warnings"):
-            create_message = "aaPanel project created with startup warnings"
+            create_message = "Ocean Panel project created with startup warnings"
         reporter.finish("create_project", create_message)
 
         git_bind = session.get("internal", {}).get("git_bind")
@@ -442,7 +442,7 @@ def _wait_dependency_install(guide, name, version, display, progress, cancelled,
         for row in statuses
     ) if isinstance(statuses, list) and statuses else "no task record"
     raise ProjectImportError(
-        "{} installation failed or timed out ({}); install it in the aaPanel app store and retry".format(display, detail),
+        "{} installation failed or timed out ({}); install it in the Ocean Panel app store and retry".format(display, detail),
         "DEPENDENCY_INSTALL_FAILED",
     )
 
@@ -471,13 +471,13 @@ def _preflight(session, project_config):
             raise ProjectImportError("Destination directory already exists", "DESTINATION_EXISTS")
         if _panel_site_id("path", destination):
             raise ProjectImportError(
-                "The destination is already registered by an aaPanel project",
+                "The destination is already registered by an Ocean Panel project",
                 "PROJECT_PATH_EXISTS",
             )
         project_name = _project_record_name(project_type, project_config)
         if project_name and _panel_site_id("name", project_name):
             raise ProjectImportError(
-                "The aaPanel project name already exists: {}".format(project_name),
+                "The Ocean Panel project name already exists: {}".format(project_name),
                 "PROJECT_NAME_EXISTS",
             )
     if project_type in ("php", "static") and not str(project_config.get("domain", "")).strip():

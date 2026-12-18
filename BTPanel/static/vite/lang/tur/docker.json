@@ -89,7 +89,7 @@
 			"noRepository": "Otomatik dağıtımı etkinleştirmek için {settings} bölümünde bir Git deposu bağlayın.",
 			"buildDeploy": "Derleme ve dağıtım",
 			"commandPreview": "Dağıtım komutları önizlemesi",
-			"commandPreviewHelp": "Önizleme, aaPanel tarafından yönetilen dağıtım dizininin komutlarını gösterir. Depoya ve betiklere yalnızca güvenilir çalışma arkadaşlarına erişim verin.",
+			"commandPreviewHelp": "Önizleme, Ocean Panel tarafından yönetilen dağıtım dizininin komutlarını gösterir. Depoya ve betiklere yalnızca güvenilir çalışma arkadaşlarına erişim verin.",
 			"unsaved": "Kaydedilmemiş değişiklikler",
 			"saved": "Kaydedildi",
 			"saveConfig": "Yapılandırmayı kaydet",

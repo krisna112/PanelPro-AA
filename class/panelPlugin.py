@@ -1,8 +1,8 @@
 #coding: utf-8
 #-------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 #-------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 #-------------------------------------------------------------------
@@ -270,7 +270,7 @@ class panelPlugin:
         try:
             token = panelAuth.panelAuth().create_serverid(None)['token']
         except:
-            # return public.returnMsg(False, public.lang("Please log in as aaPanel account first"))
+            # return public.returnMsg(False, public.lang("Please log in as Ocean Panel account first"))
             token = None
         if 'download' in pluginInfo['versions'][0]:
             tmp_path = '/www/server/panel/temp'
@@ -439,7 +439,7 @@ class panelPlugin:
         if force > 0:
             public.ExecShell('rm -f /tmp/bmac_*')
             public.run_thread(self.getCloudPHPExt)
-            # 专业版和企业版到期提醒，aaPanel目前没有先注释
+            # 专业版和企业版到期提醒，Ocean Panel目前没有先注释
             # self.expire_msg(softList)
 
         try:
@@ -2667,7 +2667,7 @@ class panelPlugin:
 
             plugin_data_info['size'] = public.get_path_size(s_tmp_path)
             if not 'author' in plugin_data_info:
-                plugin_data_info['author'] = 'aapanel'
+                plugin_data_info['author'] = 'Ocean Panel'
             if not 'home' in plugin_data_info:
                 plugin_data_info['home'] = '{}'.format(public.OfficialApiBase())
 

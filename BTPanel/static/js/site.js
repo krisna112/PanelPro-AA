@@ -2271,7 +2271,7 @@ var site = {
                       <li>Analyzed log data contains intercepted requests</li>\
                       <li>By default, the last scan data is displayed (if not, please click log scan)</li>\
                       <li>If the log file is too large, scanning may take a long time, please be patient</li>\
-                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">aaPanel WAF</a> can effectively block such attacks</li>\
+                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
                       </ul>';
 					$('#bt_site_table table thead th:eq(9)>span').css({ width: '42px', display: 'initial' }); //设置扫描th大小
 					//追加tips并设置样式
@@ -2644,7 +2644,7 @@ var site = {
 				</div>\
 				<ul class="bt_select_list"></ul>\
 			</div>\
-			<span style="display:inline-block; margin-left:10px;vertical-align: bottom;" class="feedback-btn"><span class="flex" style="align-items: center;margin-right:16px;width:100px;"><i class="icon-demand"></i><a class="btlink" onClick="javascript:bt.openFeedback({title:\'aaPanel demand feedback collection\',placeholder:\'<span>If you encounter any problems or imperfect functions during use, please describe <br> your problems or needs to us in detail, we will try our best to solve or improve for <br> you</span>\',recover:\'We pay special attention to your requirements feedback, and we conduct regular weekly requirements reviews. I hope I can help you better\',key:993,proType:2});" style="margin-left: 5px;">Feedback</a></span></span>'
+			<span style="display:inline-block; margin-left:10px;vertical-align: bottom;" class="feedback-btn"><span class="flex" style="align-items: center;margin-right:16px;width:100px;"><i class="icon-demand"></i><a class="btlink" onClick="javascript:bt.openFeedback({title:\'Ocean Panel demand feedback collection\',placeholder:\'<span>If you encounter any problems or imperfect functions during use, please describe <br> your problems or needs to us in detail, we will try our best to solve or improve for <br> you</span>\',recover:\'We pay special attention to your requirements feedback, and we conduct regular weekly requirements reviews. I hope I can help you better\',key:993,proType:2});" style="margin-left: 5px;">Feedback</a></span></span>'
 		);
 		bt.site.get_type(function (res) {
 			site.reader_site_type(res);
@@ -8047,7 +8047,7 @@ var site = {
                       <li>Analyzed log data contains intercepted requests</li>\
                       <li>By default, the last scan data is displayed (if not, please click log scan)</li>\
                       <li>If the log file is too large, scanning may take a long time, please be patient</li>\
-                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">aaPanel WAF</a> can effectively block such attacks</li>\
+                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
                       </ul>';
 
 							robj.append(analyes_log_btn + '<div class="analyse_log_table"></div>' + analyse_help);
@@ -11416,7 +11416,7 @@ var site = {
 													ssl_service_tips.html(
 														index
 															? index === 1
-																? 'aaPanel provides manual deployment certificate deployment services from China time 9:00 -18:30 to help customers troubleshoot deployment certificate validity problems and quickly go online'
+																? 'Ocean Panel provides manual deployment certificate deployment services from China time 9:00 -18:30 to help customers troubleshoot deployment certificate validity problems and quickly go online'
 																: '宝塔提供9:00 - 24:00的人工部署国密算法证书部署服务，帮助客户排查部署证书部署生效问题，快速上线'
 															: ''
 													);

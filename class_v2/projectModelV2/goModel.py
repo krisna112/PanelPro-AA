@@ -1,6 +1,6 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2099 宝塔软件(http://bt.cn) All rights reserved.
 # -------------------------------------------------------------------
@@ -21,7 +21,7 @@ import public, firewalls, panelSite
 
 try:
     from BTPanel import cache
-    from projectModelV2.aapanelpygvm import pygvm
+    from projectModelV2.oceanpanelpygvm import pygvm
 except:
     pass
 
@@ -2130,8 +2130,10 @@ echo $! > {pid_file}'''.format(
     def _init_gvm(self) -> None:
         gvm_path = "/usr/bin/pygvm"
         try:
+            if os.path.islink(gvm_path) and not os.path.exists(gvm_path):
+                os.unlink(gvm_path)
             if not os.path.exists(gvm_path):
-                os.symlink('{}/class_v2/projectModelV2/aapanelpygvm.py'.format(self._panel_path), gvm_path)
+                os.symlink('{}/class_v2/projectModelV2/oceanpanelpygvm.py'.format(self._panel_path), gvm_path)
             os.chmod(gvm_path, mode=0o755)
         except Exception:
             pass
@@ -2250,7 +2252,7 @@ echo $! > {pid_file}'''.format(
             return self.return_result(get,-1, "Version parameter information error")
 
         python_bin = "{}/pyenv/bin/python3".format(public.get_panel_path())
-        shell_str = "{} {}/class_v2/projectModelV2/aapanelpygvm.py install {}".format(
+        shell_str = "{} {}/class_v2/projectModelV2/oceanpanelpygvm.py install {}".format(
             python_bin, public.get_panel_path(), version
         )
 

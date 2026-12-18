@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2017 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 # -------------------------------------------------------------------
@@ -1627,8 +1627,8 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
 
     # WP添加站点
     def add_sites(self, get, app=None, multiple=None):
-        task_status = os.path.join('/tmp', 'wp_aapanel_deploy.log')
-        lock_file = os.path.join('/tmp', 'wp_aapanel_deploy.lock')
+        task_status = os.path.join('/tmp', 'wp_oceanpanel_deploy.log')
+        lock_file = os.path.join('/tmp', 'wp_oceanpanel_deploy.lock')
 
         try:
             progress_site_name = json.loads(get.get('webname', '{}')).get('domain', '')
@@ -2141,8 +2141,8 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
         将已存在的 parent_id = '-1' 的空主站转化为正式 WordPress 站点
         site_tmp: 数据库中查到的现有站点记录
         """
-        task_status = os.path.join('/tmp', 'wp_aapanel_deploy.log')
-        lock_file = os.path.join('/tmp', 'wp_aapanel_deploy.lock')
+        task_status = os.path.join('/tmp', 'wp_oceanpanel_deploy.log')
+        lock_file = os.path.join('/tmp', 'wp_oceanpanel_deploy.lock')
         site_id = get.id
         site_name = get.name
 
@@ -2253,7 +2253,7 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
             public.writeFile(task_status, json.dumps(progress_log))
 
             # 释放锁
-            lock_file = os.path.join('/tmp', 'wp_aapanel_deploy.lock')
+            lock_file = os.path.join('/tmp', 'wp_oceanpanel_deploy.lock')
             public.progress_release_lock(lock_file)
             return data
         except Exception as e:
@@ -2267,8 +2267,8 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
 
     # 处理批量创建wp站点
     def batch_add_wp(self,get: public.dict_obj, app = None):
-        task_status = os.path.join('/tmp', 'wp_batch_aapanel_deploy.log')
-        lock_file = os.path.join('/tmp',  "wp_batch_aapanel_deploy.lock" )
+        task_status = os.path.join('/tmp', 'wp_batch_oceanpanel_deploy.log')
+        lock_file = os.path.join('/tmp',  "wp_batch_oceanpanel_deploy.lock" )
         import threading
         thread_id = threading.get_ident()
         public.writeFile(lock_file, str(thread_id))
@@ -2398,7 +2398,7 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
                 },
             }
             public.writeFile(task_status, json.dumps(progress_log))
-            public.writeFile("/tmp/wp_aapanel_deploy.log", json.dumps(progress_log))  # 写入双份
+            public.writeFile("/tmp/wp_oceanpanel_deploy.log", json.dumps(progress_log))  # 写入双份
             public.progress_release_lock(lock_file)
 
             return public.return_message(0,0, "Completed creation")
@@ -2413,7 +2413,7 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
                 },
             }
             public.writeFile(task_status, progress_log)
-            public.writeFile("/tmp/wp_aapanel_deploy.log", json.dumps(progress_log))
+            public.writeFile("/tmp/wp_oceanpanel_deploy.log", json.dumps(progress_log))
             public.progress_release_lock(lock_file)
             return progress_log
 
@@ -2422,7 +2422,7 @@ include /www/server/panel/vhost/openlitespeed/proxy/BTSITENAME/*.conf
         from flask import Flask
         app = Flask(__name__)
 
-        lock_file = os.path.join('/tmp', 'wp_aapanel_deploy.lock')
+        lock_file = os.path.join('/tmp', 'wp_oceanpanel_deploy.lock')
 
         if not public.progress_acquire_lock(lock_file):
             return public.return_message(-1, 0, public.lang(
@@ -6980,7 +6980,7 @@ RewriteRule ^%s(.*)$ http://%s/$1 [P,E=Proxy-Host:%s]
                 return ret
 
         if not get.proxysite.split('//')[-1]:
-            return public.return_message(-1, 0, public.lang("The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://aapanel.com"))
+            return public.return_message(-1, 0, public.lang("The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://oceanpanel.com"))
         # project_type = public.M('sites').where('name=?', (get.sitename,)).field('project_type').find()['project_type']
         # if project_type == 'WP':
         #     return public.return_msg_gettext(False, public.lang("Reverse proxies are not currently available for Wordpress sites that use one-click deployment"))
@@ -11538,7 +11538,7 @@ RewriteRule \.(BTPFILE)$    /404.html   [R,NC]
             return public.fail_v2(msg)
         return public.success_v2(msg)
 
-    # 从aapanel WP备份中创建WP站点
+    # 从Ocean Panel WP备份中创建WP站点
     def wp_create_with_aap_bak(self, args: public.dict_obj):
         from wp_toolkit import wpbackup
 
@@ -11561,7 +11561,7 @@ RewriteRule \.(BTPFILE)$    /404.html   [R,NC]
 
         return public.success_v2(msg)
 
-    # 批量备份创建 aapanel/cpanel
+    # 批量备份创建 Ocean Panel/cpanel
     def wp_batch_create_bar(self, args: public.dict_obj):
         from wp_toolkit import wpbackup
         args.batch = True
@@ -12331,12 +12331,12 @@ RewriteRule \.(BTPFILE)$    /404.html   [R,NC]
             # 进度类型区分
             if args.get('progress_type', '') == 'backup_deploy':
                 # 如果正在进行批量创建，则优先获取批量创建
-                if os.path.exists(Path("/tmp") / "wp_batch_aapanel_deploy.lock") and internal is None:
-                    task_status = Path("/tmp") / "wp_batch_aapanel_deploy.log"
-                    lock_file = Path("/tmp") / "wp_batch_aapanel_deploy.lock"
+                if os.path.exists(Path("/tmp") / "wp_batch_oceanpanel_deploy.lock") and internal is None:
+                    task_status = Path("/tmp") / "wp_batch_oceanpanel_deploy.log"
+                    lock_file = Path("/tmp") / "wp_batch_oceanpanel_deploy.lock"
                 else:
-                    task_status = Path('/tmp') / 'wp_aapanel_deploy.log'
-                    lock_file = Path('/tmp') / 'wp_aapanel_deploy.lock'
+                    task_status = Path('/tmp') / 'wp_oceanpanel_deploy.log'
+                    lock_file = Path('/tmp') / 'wp_oceanpanel_deploy.lock'
             elif args.get('progress_type', '') == 'wp_copy':
                 task_status = Path("/tmp") / "wp_copy_status.log"  # 进度文件
                 lock_file = Path("/tmp") / "wp_copy_lock.lock"  # 锁文件

@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # ------------------------------
 # docker compose - 从 git 部署（git 能力层，复用网站 Git 管理器实现）
@@ -104,7 +104,7 @@ class ComposeGitOps(ComposeGitBase):
                 return (mirror, oid) if with_oid else mirror
 
         os.makedirs(os.path.dirname(mirror), mode=0o700, exist_ok=True)
-        lock_file = self.lock_path("aapanel_compose_git_cache_{}.lock".format(
+        lock_file = self.lock_path("oceanpanel_compose_git_cache_{}.lock".format(
             public.md5("{}_{}".format(project_key, branch))))
 
         if interactive:

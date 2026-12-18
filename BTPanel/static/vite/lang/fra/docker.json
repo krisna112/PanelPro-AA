@@ -89,7 +89,7 @@
 			"noRepository": "Connectez un dépôt Git dans {settings} pour activer le déploiement automatique.",
 			"buildDeploy": "Compilation et déploiement",
 			"commandPreview": "Aperçu des commandes de déploiement",
-			"commandPreviewHelp": "L’aperçu affiche les commandes du répertoire de déploiement géré par aaPanel. Accordez l’accès au dépôt et aux scripts à des collaborateurs de confiance.",
+			"commandPreviewHelp": "L’aperçu affiche les commandes du répertoire de déploiement géré par Ocean Panel. Accordez l’accès au dépôt et aux scripts à des collaborateurs de confiance.",
 			"unsaved": "Modifications non enregistrées",
 			"saved": "Enregistré",
 			"saveConfig": "Enregistrer la configuration",

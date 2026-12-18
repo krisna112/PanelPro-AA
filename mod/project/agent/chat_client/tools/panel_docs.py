@@ -1,6 +1,6 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel Agent — PanelDocsLookup tool
+# Ocean Panel Agent — PanelDocsLookup tool
 # Official docs lookup: route topic keyword -> fetch -> markdown
 # -------------------------------------------------------------------
 import re
@@ -114,10 +114,10 @@ def _inject_keyword_doc(func):
 @_inject_keyword_doc
 def PanelDocsLookup(topic: str = "", module: str = "") -> str:
     """
-    Look up aaPanel's official documentation for a feature and return it as markdown.
+    Look up Ocean Panel's official documentation for a feature and return it as markdown.
 
     When to use:
-    - The user asks HOW TO USE or CONFIGURE an aaPanel feature (e.g. "how to set up SSL",
+    - The user asks HOW TO USE or CONFIGURE an Ocean Panel feature (e.g. "how to set up SSL",
       "where is cron", "what does the WAF do", "how to add a website").
     - You need accurate panel instructions instead of answering from memory.
 

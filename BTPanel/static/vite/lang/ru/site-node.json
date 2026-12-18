@@ -34,7 +34,7 @@
 			"manageVersions": "Управление версиями",
 			"noRuntimeInstalled": "Откройте [Менеджер версий Node] и установите хотя бы 1 версию Node для продолжения",
 			"loading": "Загрузка, подождите...",
-			"panelManaged": "Управляется aaPanel",
+			"panelManaged": "Управляется Ocean Panel",
 			"systemNode": "Системный Node.js",
 			"scanWithSystemNode": "Сканировать с системным Node.js",
 			"installManagerRequired": "Установите менеджер Node.js",

@@ -1,6 +1,6 @@
 #coding: utf-8
 # -------------------------------------------------------------------
-# aapanel - agent notification CLI
+# Ocean Panel - agent notification CLI
 # Standalone entry that sends a notification via mod/base/push_mod channels.
 # Call directly for an immediate notify, or from a cron task for scheduled ones:
 #   btpython /www/server/panel/script/notify_cli.py --title "..." --message "..." --channels mail,discord

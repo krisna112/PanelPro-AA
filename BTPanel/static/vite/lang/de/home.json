@@ -325,17 +325,17 @@
 				"hide": "Ausblenden",
 				"restore": "Wiederherstellen",
 				"confirmTitle": "Hinweis",
-				"confirmContent": "Nach dem Ausblenden können Sie aaPanel anzeigen und andere Vorgange ausführen. Bitte wiederholen Sie den aktuellen Erstellungsvorgang nicht, da es sonst zu Konflikten kommen kann."
+				"confirmContent": "Nach dem Ausblenden können Sie Ocean Panel anzeigen und andere Vorgange ausführen. Bitte wiederholen Sie den aktuellen Erstellungsvorgang nicht, da es sonst zu Konflikten kommen kann."
 			},
 			"layout": {
-				"title": "aaPanel Einrichtungsassistent"
+				"title": "Ocean Panel Einrichtungsassistent"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "Software-Installationseintrag nicht verfügbar",
 				"projectPathUnavailable": "Projektpfad nicht verfügbar"
 			},
 			"welcome": {
-				"title": "Willkommen bei aaPanel",
+				"title": "Willkommen bei Ocean Panel",
 				"description": "Richten Sie Ihr erstes Projekt in wenigen Minuten ein.",
 				"softwarePage": "Software-Seite",
 				"lastConfig": "Letzte Konfiguration: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Ein vorhandenes Projekt importieren",
-						"description": "Wählen Sie aus, wo Ihr Projekt gespeichert wird. aaPanel schlägt Ihnen einen Projekttyp zur Überprüfung vor."
+						"description": "Wählen Sie aus, wo Ihr Projekt gespeichert wird. Ocean Panel schlägt Ihnen einen Projekttyp zur Überprüfung vor."
 					},
 					"aiBuilder": {
 						"title": "KI-Website-Builder",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel-Projektimport",
+				"brand": "Ocean Panel-Projektimport",
 				"title": "Ein vorhandenes Projekt importieren",
-				"description": "Wählen Sie, wo Ihr Projekt gespeichert wird. aaPanel schlägt Ihnen einen Projekttyp zur Überprüfung vor.",
+				"description": "Wählen Sie, wo Ihr Projekt gespeichert wird. Ocean Panel schlägt Ihnen einen Projekttyp zur Überprüfung vor.",
 				"steps": {
 					"source": "Wählen Sie eine Quelle",
 					"analyzing": "Projekt analysieren",
@@ -412,7 +412,7 @@
 						"projectArchive": "Projektarchiv",
 						"dropTitle": "Legen Sie hier ein Archiv ab oder wählen Sie eine Datei aus",
 						"dropHint": "ZIP, TAR.GZ oder TGZ · Bis zu 5 GB",
-						"localHint": "Das Verzeichnis auf diesem aaPanel-Server, in das das Archiv extrahiert wird.",
+						"localHint": "Das Verzeichnis auf diesem Ocean Panel-Server, in das das Archiv extrahiert wird.",
 						"cleanup": "Bereinigung importieren",
 						"cleanupHint": "Temporäre Dateien nach dem Import entfernen"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Lokale Quelle konfigurieren",
-						"description": "Wählen Sie einen Projektordner oder ein Archiv, das auf diesem aaPanel-Server gespeichert ist.",
+						"description": "Wählen Sie einen Projektordner oder ein Archiv, das auf diesem Ocean Panel-Server gespeichert ist.",
 						"action": "Quelle analysieren",
 						"archiveLocation": "Projektquelle",
 						"archiveHint": "Wählen Sie einen Projektordner oder ein ZIP-, TAR.GZ- oder TGZ-Archiv vom aktuellen Server aus.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Einstellungen speichern"
 				},
 				"directory": {
-					"currentServer": "Aktueller aaPanel-Server",
+					"currentServer": "Aktueller Ocean Panel-Server",
 					"localTitle": "Lokales Verzeichnis auswählen",
 					"remoteTitle": "Remote-Verzeichnis auswählen",
 					"empty": "Keine untergeordneten Verzeichnisse an diesem simulierten Standort",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Projekt erfolgreich importiert",
-					"description": "Das Projekt ist jetzt in der Liste Ihrer aaPanel-Website verfügbar.",
+					"description": "Das Projekt ist jetzt in der Liste Ihrer Ocean Panel-Website verfügbar.",
 					"domain": "Domäne",
 					"project": "Projekt",
 					"type": "Projekttyp",

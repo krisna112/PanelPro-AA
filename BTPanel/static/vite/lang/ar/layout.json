@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "ساعدنا في تحسين aaPanel",
+			"title": "ساعدنا في تحسين Ocean Panel",
 			"progress": "تقدم الاستبيان",
 			"other": "ميزة أخرى",
 			"noNeed": "لا حاجة في الوقت الحالي",
@@ -163,8 +163,8 @@
 			"menuSettingsComingSoon": "Menu settings will be available later"
 		},
 		"Footer": {
-			"index_1": "لوحة تحكم aaPanel لـ Linux ©2014-{0} aaPanel",
-			"index_2": "للحصول على الدعم والمقترحات، يرجى زيارة منتدى aaPanel",
+			"index_1": "لوحة تحكم Ocean Panel لـ Linux ©2014-{0} Ocean Panel",
+			"index_2": "للحصول على الدعم والمقترحات، يرجى زيارة منتدى Ocean Panel",
 			"index_3": "الوثائق/المستندات"
 		},
 		"MessageBox": {

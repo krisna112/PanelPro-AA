@@ -76,7 +76,7 @@
 				"form_5": "IP 지정",
 				"form_6": "지정된 IP를 입력하세요. 여러 IP는 \",\" 또는 줄바꿈으로 구분해야 합니다. 예를 들어 192.168.1.1, 192.168.1.2",
 				"form_7": "도메인 지정",
-				"form_8": "지정된 도메인을 입력하세요. 예를 들어 www.aapanel.com",
+				"form_8": "지정된 도메인을 입력하세요. 예를 들어 www.oceanpanel.com",
 				"form_9": "정책",
 				"form_10": "방향",
 				"form_11": "비고",
@@ -391,7 +391,7 @@
 			"Index_10": "작업 로그"
 		},
 		"Conf": {
-			"Index_1": "aaPanel 무차별 대입 보호",
+			"Index_1": "Ocean Panel 무차별 대입 보호",
 			"Index_2": "현재 IP 주소 [{0}]는 허용 목록에 없습니다",
 			"Index_3": "허용 목록에 추가",
 			"Index_4": "서버 보안을 강화하려면 무차별 대입 공격 방지 기능을 활성화하는 것이 좋습니다. 계속하시겠습니까?",
@@ -614,7 +614,7 @@
 			"passwordAndKeyLogin": "비밀번호 및 키 로그인 + 키",
 			"prohibitedLogin": "로그인 금지",
 			"rootKeySettings": "루트 키 설정",
-			"rootKeyDesc": "aaPanel 키 활성화, 보기 및 다운로드",
+			"rootKeyDesc": "Ocean Panel 키 활성화, 보기 및 다운로드",
 			"viewKey": "키 보기",
 			"downloadKey": "키 다운로드",
 			"maximumRetryTimes": "최대 재시도 시간",
@@ -641,7 +641,7 @@
 				"cancelScan": "스캔 취소",
 				"scanNow": "지금 스캔",
 				"title": "지능형 웹사이트 보안",
-				"desc": "무료로 제공되는 강력한 엔진 기반 웹사이트 보안: 원클릭 위험 감지, aaPanel 자동 최적화/교정 제안, 손쉬운 웹사이트 강화.",
+				"desc": "무료로 제공되는 강력한 엔진 기반 웹사이트 보안: 원클릭 위험 감지, Ocean Panel 자동 최적화/교정 제안, 손쉬운 웹사이트 강화.",
 				"noPhpSite": "PHP 웹사이트를 찾을 수 없습니다"
 			},
 			"Metric": {

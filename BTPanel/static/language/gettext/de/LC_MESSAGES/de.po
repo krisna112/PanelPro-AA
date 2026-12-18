@@ -590,8 +590,8 @@ msgstr "Systemkritisches Verzeichnis kann nicht als Site-Verzeichnis verwendet w
 msgid "GET/POST exploitable vulnerabilities"
 msgstr "Mit GET/POST ausnutzbare Schwachstellen"
 
-msgid "aaPanel Alert Test Email"
-msgstr "aaPanel-Alarmtest-E-Mail"
+msgid "Ocean Panel Alert Test Email"
+msgstr "Ocean Panel-Alarmtest-E-Mail"
 
 msgid "How many dirty pages are written in one cycle"
 msgstr "Wie viele schmutzige Seiten werden in einem Zyklus geschrieben?"
@@ -1726,8 +1726,8 @@ msgstr "Sonntag"
 msgid "Get worker TotalAccesses False"
 msgstr "Arbeiter-Totalzugriffe nicht erhalten"
 
-msgid "For Support|Suggestions, please visit the aaPanel Forum"
-msgstr "Für Unterstützung|Vorschläge besuchen Sie bitte das aaPanel-Forum"
+msgid "For Support|Suggestions, please visit the Ocean Panel Forum"
+msgstr "Für Unterstützung|Vorschläge besuchen Sie bitte das Ocean Panel-Forum"
 
 msgid "Task has been executed!"
 msgstr "Aufgabe wurde ausgeführt!"
@@ -2503,8 +2503,8 @@ msgstr "Eintrittslimit aufheben"
 msgid "Succeeded, please test JSP program!"
 msgstr "Erfolgreich, bitte testen Sie das JSP-Programm!"
 
-msgid "aaPanel alarm test"
-msgstr "aaPanel-Alarmtest"
+msgid "Ocean Panel alarm test"
+msgstr "Ocean Panel-Alarmtest"
 
 msgid "Mapping site for Python project [{}]"
 msgstr "Zuordnungswebsite für Python-Projekt [{}]"
@@ -3259,8 +3259,8 @@ msgstr "| -IP-Zugriffsbeschränkung aufgehoben"
 msgid "|-The user abandons the application and exits the program!"
 msgstr "|-Der Benutzer verlässt die Anwendung und beendet das Programm!"
 
-msgid "aaPanel CLI"
-msgstr "aaPanel CLI"
+msgid "Ocean Panel CLI"
+msgstr "Ocean Panel CLI"
 
 msgid "Start backup"
 msgstr "Sicherung starten"
@@ -3526,8 +3526,8 @@ msgstr "Fehlerstufe"
 msgid "Successfully uninstalled software [{}]"
 msgstr "Software [{}] erfolgreich deinstalliert"
 
-msgid "aaPanel terminal"
-msgstr "aaPanel-Terminal"
+msgid "Ocean Panel terminal"
+msgstr "Ocean Panel-Terminal"
 
 msgid "Number of saving days is illegal!"
 msgstr "Anzahl der Speichertage ist ungültig!"
@@ -3676,8 +3676,8 @@ msgstr "Die Erneuerung ist fehlgeschlagen und das Zertifikatsverzeichnis existie
 msgid "Please enter an integer for the max memory number"
 msgstr "Bitte geben Sie eine Ganzzahl für die maximale Speicheranzahl ein"
 
-msgid "aaPanel"
-msgstr "aaPanel"
+msgid "Ocean Panel"
+msgstr "Ocean Panel"
 
 msgid "Failed to modify, database user does not exist!"
 msgstr "Änderung fehlgeschlagen, Datenbankbenutzer existiert nicht!"
@@ -4531,8 +4531,8 @@ msgstr "Zertifikatserwerb fehlgeschlagen, bitte versuchen Sie es später erneut.
 msgid "If you want to use the worker process, how many worker processes allowed to fork at most"
 msgstr "Wenn Sie den Worker-Prozess verwenden möchten, wie viele Worker-Prozesse dürfen maximal verzweigt werden?"
 
-msgid "Customized edition with aaPanel"
-msgstr "Angepasste Edition mit aaPanel"
+msgid "Customized edition with Ocean Panel"
+msgstr "Angepasste Edition mit Ocean Panel"
 
 msgid "The mailbox does not exist, please add it to the mailbox list"
 msgstr "Das Postfach existiert nicht, bitte fügen Sie es hinzu die Mailbox-Liste"
@@ -4780,8 +4780,8 @@ msgstr "{} System-Firewall!"
 msgid "The system firewall is not open"
 msgstr "Die System-Firewall ist nicht geöffnet"
 
-msgid "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://aapanel.com"
-msgstr "Die Ziel-URL kann nicht [http:// oder https://] sein, bitte geben Sie die vollständige URL ein, z. B.: https://aapanel.com"
+msgid "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://oceanpanel.com"
+msgstr "Die Ziel-URL kann nicht [http:// oder https://] sein, bitte geben Sie die vollständige URL ein, z. B.: https://oceanpanel.com"
 
 msgid "Please turn on the hotlink first!"
 msgstr "Bitte schalten Sie zuerst den Hotlink ein!"
@@ -5605,8 +5605,8 @@ msgstr "Erfolgreich eingerichtet!"
 msgid "There's no way to do that"
 msgstr "Das geht nicht"
 
-msgid "Docker service setup failed, please turn off aapanel anti-intrusion and try again!"
-msgstr "Einrichtung des Docker-Dienstes fehlgeschlagen. Bitte deaktivieren Sie den Aapanel-Eindringschutz und versuchen Sie es erneut!"
+msgid "Docker service setup failed, please turn off Ocean Panel anti-intrusion and try again!"
+msgstr "Einrichtung des Docker-Dienstes fehlgeschlagen. Bitte deaktivieren Sie den Ocean Panel-Eindringschutz und versuchen Sie es erneut!"
 
 msgid "Setup failed! Reason for failure:{}"
 msgstr "Einrichtung fehlgeschlagen! Grund für Fehler: {}"

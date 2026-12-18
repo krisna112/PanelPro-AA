@@ -13,7 +13,7 @@
 				"customize": "تخصيص موقعك",
 				"dashboard": "لوحة Dashboard",
 				"demo": "كلمات مفتوحة تسجيل الدخول الرسوم المتحركة",
-				"description": "استخدم جلسة aaPanel النشطة الخاصة بك لفتح لوحة المفاتيح WordPress للموقع المحدد دون إعادة إدخال مصداقية WordPress.",
+				"description": "استخدم جلسة Ocean Panel النشطة الخاصة بك لفتح لوحة المفاتيح WordPress للموقع المحدد دون إعادة إدخال مصداقية WordPress.",
 				"getStarted": "احصل على بدء",
 				"greeting": "مرحبا بكم admin",
 				"healthy": "موقعك يعمل بشكل جيد.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "تسجيل الدخول بكلمة المرور",
 				"plugin": {
 					"benefitAccess": "أدخل WP Admin لإدارة المكونات الإضافية في نقرة واحدة",
-					"description": "اذهب مباشرة من aaPanel إلى WordPress Admin لإدارة المكونات الإضافية الخاصة بك – لا اسم المستخدم أو كلمة المرور للدخول.",
+					"description": "اذهب مباشرة من Ocean Panel إلى WordPress Admin لإدارة المكونات الإضافية الخاصة بك – لا اسم المستخدم أو كلمة المرور للدخول.",
 					"title": "أدر إضافات WordPress"
 				},
 				"plugins": "الإضافات",
@@ -39,7 +39,7 @@
 				"siteHealth": "موقع الصحة",
 				"theme": {
 					"benefitAccess": "أدخل WP Admin لإدارة المواضيع في نقرة واحدة",
-					"description": "اذهب مباشرة من aaPanel إلى WordPress Admin لإدارة الموضوعات الخاصة بك – لا اسم المستخدم أو كلمة المرور لدخول.",
+					"description": "اذهب مباشرة من Ocean Panel إلى WordPress Admin لإدارة الموضوعات الخاصة بك – لا اسم المستخدم أو كلمة المرور لدخول.",
 					"title": "أدر قوالب WordPress"
 				},
 				"title": "افتح لوحة تحكم WordPress",

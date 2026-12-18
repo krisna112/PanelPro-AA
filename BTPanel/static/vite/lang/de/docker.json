@@ -89,7 +89,7 @@
 			"noRepository": "Verbinden Sie unter {settings} ein Git-Repository, um die automatische Bereitstellung zu aktivieren.",
 			"buildDeploy": "Build und Bereitstellung",
 			"commandPreview": "Vorschau der Bereitstellungsbefehle",
-			"commandPreviewHelp": "Die Vorschau zeigt Befehle für das von aaPanel verwaltete Bereitstellungsverzeichnis. Gewähren Sie nur vertrauenswürdigen Mitwirkenden Zugriff auf Repository und Skripte.",
+			"commandPreviewHelp": "Die Vorschau zeigt Befehle für das von Ocean Panel verwaltete Bereitstellungsverzeichnis. Gewähren Sie nur vertrauenswürdigen Mitwirkenden Zugriff auf Repository und Skripte.",
 			"unsaved": "Ungespeicherte Änderungen",
 			"saved": "Gespeichert",
 			"saveConfig": "Konfiguration speichern",

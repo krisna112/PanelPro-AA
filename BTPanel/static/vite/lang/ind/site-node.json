@@ -34,7 +34,7 @@
 			"manageVersions": "Manajemen Versi",
 			"noRuntimeInstalled": "Harap buka [Node Version Manager], instal setidaknya 1 versi node untuk melanjutkan",
 			"loading": "Memuat, tolong tunggu ...",
-			"panelManaged": "Dikelola oleh aaPanel",
+			"panelManaged": "Dikelola oleh Ocean Panel",
 			"systemNode": "Node.js sistem",
 			"scanWithSystemNode": "Pindai dengan Node.js sistem",
 			"installManagerRequired": "Silakan instal pengelola Node.js",

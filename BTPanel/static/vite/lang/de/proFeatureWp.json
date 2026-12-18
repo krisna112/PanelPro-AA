@@ -13,7 +13,7 @@
 				"customize": "Customize Ihre Website",
 				"dashboard": "Das Dashboard",
 				"demo": "Passwort-freie Login Animation Preview",
-				"description": "Verwenden Sie Ihre aktive aaPanel-Sitzung, um das ausgewählte WordPress-Dashboard der Website zu öffnen, ohne die WordPress-Kreditials neu einzuführen.",
+				"description": "Verwenden Sie Ihre aktive Ocean Panel-Sitzung, um das ausgewählte WordPress-Dashboard der Website zu öffnen, ohne die WordPress-Kreditials neu einzuführen.",
 				"getStarted": "Beginnen Sie",
 				"greeting": "Willkommen, Admin",
 				"healthy": "Ihre Website läuft gut.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Mit Passwort anmelden",
 				"plugin": {
 					"benefitAccess": "Geben Sie WP Admin ein, um Plugins in einem Klick zu verwalten",
-					"description": "Gehen Sie direkt von aaPanel zu WordPress Admin, um Ihre Plugins zu verwalten – keine Benutzername oder Passwort zum Eingeben.",
+					"description": "Gehen Sie direkt von Ocean Panel zu WordPress Admin, um Ihre Plugins zu verwalten – keine Benutzername oder Passwort zum Eingeben.",
 					"title": "WordPress-Plugins verwalten"
 				},
 				"plugins": "Plugins",
@@ -39,7 +39,7 @@
 				"siteHealth": "Gesundheitsstatus Website",
 				"theme": {
 					"benefitAccess": "WP Admin eingeben, um Themen in einem Klick zu verwalten",
-					"description": "Gehen Sie direkt von aaPanel zu WordPress Admin, um Ihre Themen zu verwalten – keine Benutzername oder Passwort zum Eingeben.",
+					"description": "Gehen Sie direkt von Ocean Panel zu WordPress Admin, um Ihre Themen zu verwalten – keine Benutzername oder Passwort zum Eingeben.",
 					"title": "WordPress-Themes verwalten"
 				},
 				"title": "WordPress-Admin öffnen",

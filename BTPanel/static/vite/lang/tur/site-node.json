@@ -34,7 +34,7 @@
 			"manageVersions": "Sürüm Yönetimi",
 			"noRuntimeInstalled": "Devam etmek için lütfen [Node Sürüm Yöneticisi]'ni açın ve en az 1 Node sürümü yükleyin",
 			"loading": "Yükleniyor, lütfen bekleyin...",
-			"panelManaged": "aaPanel tarafından yönetiliyor",
+			"panelManaged": "Ocean Panel tarafından yönetiliyor",
 			"systemNode": "Sistem Node.js",
 			"scanWithSystemNode": "Sistem Node.js ile tara",
 			"installManagerRequired": "Lütfen Node.js yöneticisini kurun",

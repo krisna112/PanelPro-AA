@@ -13,7 +13,7 @@
 				"customize": "Customize seu site",
 				"dashboard": "Dashboard em",
 				"demo": "Password-free login animação preview",
-				"description": "Use sua sessão ativa da aaPanel para abrir o WordPress Dashboard do site selecionado sem reentrar as credenciais do WordPress.",
+				"description": "Use sua sessão ativa da Ocean Panel para abrir o WordPress Dashboard do site selecionado sem reentrar as credenciais do WordPress.",
 				"getStarted": "Começando",
 				"greeting": "Bem-vindo ao Admin",
 				"healthy": "Seu site está funcionando bem.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Entrar com senha",
 				"plugin": {
 					"benefitAccess": "Entre WP Admin para gerenciar plugins em um clique",
-					"description": "Vai diretamente da aaPanel para o WordPress Admin para gerenciar os seus plugins – sem nome de usuário ou senha para entrar.",
+					"description": "Vai diretamente da Ocean Panel para o WordPress Admin para gerenciar os seus plugins – sem nome de usuário ou senha para entrar.",
 					"title": "Gerencie plugins do WordPress"
 				},
 				"plugins": "Plugins",
@@ -39,7 +39,7 @@
 				"siteHealth": "Situação de saúde",
 				"theme": {
 					"benefitAccess": "Introduza o WP Admin para gerenciar tópicos em um clique",
-					"description": "Vai diretamente da aaPanel para o WordPress Admin para gerenciar seus temas – sem nome de usuário ou senha para entrar.",
+					"description": "Vai diretamente da Ocean Panel para o WordPress Admin para gerenciar seus temas – sem nome de usuário ou senha para entrar.",
 					"title": "Gerencie temas do WordPress"
 				},
 				"title": "Abra o painel do WordPress",

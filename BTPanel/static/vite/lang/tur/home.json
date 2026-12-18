@@ -325,17 +325,17 @@
 				"hide": "Gizle",
 				"restore": "Geri yükle",
 				"confirmTitle": "İpucu",
-				"confirmContent": "Gizledikten sonra aaPanel'i görüntüleyebilir ve diğer işlemleri gerçekleştirebilirsiniz. Lütfen mevcut oluşturma işlemini tekrarlamayın, aksi takdirde çakışmalar olabilir"
+				"confirmContent": "Gizledikten sonra Ocean Panel'i görüntüleyebilir ve diğer işlemleri gerçekleştirebilirsiniz. Lütfen mevcut oluşturma işlemini tekrarlamayın, aksi takdirde çakışmalar olabilir"
 			},
 			"layout": {
-				"title": "aaPanel Kurulum Sihirbazı"
+				"title": "Ocean Panel Kurulum Sihirbazı"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "Yazılım kurulum girişi kullanılamıyor",
 				"projectPathUnavailable": "Proje yolu kullanılamıyor"
 			},
 			"welcome": {
-				"title": "aaPanel'e Hoş Geldiniz",
+				"title": "Ocean Panel'e Hoş Geldiniz",
 				"description": "Dakikalar içinde ilk projenizi kurun.",
 				"softwarePage": "Yazılım sayfası",
 				"lastConfig": "Last config: ",
@@ -359,7 +359,7 @@
 					},
 					"importProject": {
 						"title": "Mevcut bir projeyi içe aktarın",
-						"description": "Projenizin nerede saklanacağını seçin. aaPanel incelemeniz için bir proje türü önerecektir."
+						"description": "Projenizin nerede saklanacağını seçin. Ocean Panel incelemeniz için bir proje türü önerecektir."
 					},
 					"aiBuilder": {
 						"title": "AI Web Sitesi Oluşturucu",
@@ -377,9 +377,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel Projesini İçe Aktarma",
+				"brand": "Ocean Panel Projesini İçe Aktarma",
 				"title": "Mevcut bir projeyi içe aktarın",
-				"description": "Projenizin nerede saklanacağını seçin. aaPanel incelemeniz için bir proje türü önerecektir.",
+				"description": "Projenizin nerede saklanacağını seçin. Ocean Panel incelemeniz için bir proje türü önerecektir.",
 				"steps": {
 					"source": "Bir kaynak seçin",
 					"analyzing": "Proje analiz ediliyor",
@@ -412,7 +412,7 @@
 						"projectArchive": "Proje arşivi",
 						"dropTitle": "Buraya bir arşiv bırakın veya bir dosya seçin",
 						"dropHint": "ZIP, TAR.GZ veya TGZ · 5 GB'a kadar",
-						"localHint": "Bu aaPanel sunucusunda arşivin çıkarılacağı dizin.",
+						"localHint": "Bu Ocean Panel sunucusunda arşivin çıkarılacağı dizin.",
 						"cleanup": "İçe aktarma temizliği",
 						"cleanupHint": "İçe aktarma işleminden sonra geçici dosyaları kaldırın"
 					},
@@ -459,7 +459,7 @@
 					},
 					"localArchive": {
 						"title": "Yerel kaynağı yapılandırın",
-						"description": "Bu aaPanel sunucusunda depolanan bir proje klasörünü veya arşivi seçin.",
+						"description": "Bu Ocean Panel sunucusunda depolanan bir proje klasörünü veya arşivi seçin.",
 						"action": "Kaynağı analiz edin",
 						"archiveLocation": "Proje kaynağı",
 						"archiveHint": "Geçerli sunucudan bir proje klasörü veya ZIP, TAR.GZ veya TGZ arşivi seçin.",
@@ -557,7 +557,7 @@
 					"saveSettings": "Ayarları kaydet"
 				},
 				"directory": {
-					"currentServer": "Mevcut aaPanel sunucusu",
+					"currentServer": "Mevcut Ocean Panel sunucusu",
 					"localTitle": "Yerel dizini seçin",
 					"remoteTitle": "Uzak dizini seç",
 					"empty": "Bu simüle edilmiş konumda alt dizin yok",
@@ -585,7 +585,7 @@
 				},
 				"success": {
 					"title": "Proje başarıyla içe aktarıldı",
-					"description": "Proje artık aaPanel web sitesi listenizde mevcut.",
+					"description": "Proje artık Ocean Panel web sitesi listenizde mevcut.",
 					"domain": "Etki alanı",
 					"project": "Proje",
 					"type": "Proje türü",

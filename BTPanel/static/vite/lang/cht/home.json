@@ -361,17 +361,17 @@
 				"hide": "隱藏",
 				"restore": "恢復",
 				"confirmTitle": "提示",
-				"confirmContent": "隱藏後可查看aaPanel並進行其他操作，當前執行的建立操作請勿重複操作，否則可能會產生衝突"
+				"confirmContent": "隱藏後可查看Ocean Panel並進行其他操作，當前執行的建立操作請勿重複操作，否則可能會產生衝突"
 			},
 			"layout": {
-				"title": "aaPanel 設定引導"
+				"title": "Ocean Panel 設定引導"
 			},
 			"message": {
 				"softwareInstallEntryUnavailable": "軟體安裝入口不可用",
 				"projectPathUnavailable": "專案路徑不可用"
 			},
 			"welcome": {
-				"title": "歡迎使用 aaPanel",
+				"title": "歡迎使用 Ocean Panel",
 				"description": "只需幾分鐘，即可完成第一個專案的設定。",
 				"softwarePage": "軟體頁面",
 				"lastConfig": "上次配置: ",
@@ -395,7 +395,7 @@
 					},
 					"importProject": {
 						"title": "導入現有項目",
-						"description": "選擇項目的儲存位置。 aaPanel 將建議一個項目類型供您查看。"
+						"description": "選擇項目的儲存位置。 Ocean Panel 將建議一個項目類型供您查看。"
 					},
 					"aiBuilder": {
 						"title": "AI 網站產生器",
@@ -413,9 +413,9 @@
 				}
 			},
 			"importProject": {
-				"brand": "aaPanel 專案導入",
+				"brand": "Ocean Panel 專案導入",
 				"title": "導入現有項目",
-				"description": "選擇項目的儲存位置。 aaPanel 將建議一個項目類型供您查看。",
+				"description": "選擇項目的儲存位置。 Ocean Panel 將建議一個項目類型供您查看。",
 				"steps": {
 					"source": "選擇來源",
 					"analyzing": "分析項目",
@@ -448,7 +448,7 @@
 						"projectArchive": "專案存檔",
 						"dropTitle": "將檔案拖曳到此處或選擇一個檔案",
 						"dropHint": "ZIP、TAR.GZ 或 TGZ · 最大 5 GB",
-						"localHint": "此 aaPanel 伺服器上將在其中提取已存檔的目錄。",
+						"localHint": "此 Ocean Panel 伺服器上將在其中提取已存檔的目錄。",
 						"cleanup": "導入清理",
 						"cleanupHint": "匯入後刪除暫存檔案"
 					},
@@ -495,7 +495,7 @@
 					},
 					"localArchive": {
 						"title": "設定本地來源",
-						"description": "選擇儲存在此 aaPanel 伺服器上的項目資料夾或存檔。",
+						"description": "選擇儲存在此 Ocean Panel 伺服器上的項目資料夾或存檔。",
 						"action": "分析來源",
 						"archiveLocation": "專案來源",
 						"archiveHint": "從目前伺服器中選擇專案資料夾或 ZIP、TAR.GZ 或 TGZ 存檔。",
@@ -593,7 +593,7 @@
 					"saveSettings": "儲存設定"
 				},
 				"directory": {
-					"currentServer": "目前 aaPanel 伺服器",
+					"currentServer": "目前 Ocean Panel 伺服器",
 					"localTitle": "選擇本地目錄",
 					"remoteTitle": "選擇遠端目錄",
 					"empty": "此模擬位置中沒有子目錄",
@@ -621,7 +621,7 @@
 				},
 				"success": {
 					"title": "專案導入成功",
-					"description": "該項目現已出現在您的 aaPanel 網站清單中。",
+					"description": "該項目現已出現在您的 Ocean Panel 網站清單中。",
 					"domain": "域",
 					"project": "項目",
 					"type": "項目類型",

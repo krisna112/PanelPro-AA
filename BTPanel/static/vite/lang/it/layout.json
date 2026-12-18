@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "Aiutaci a migliorare aaPanel",
+			"title": "Aiutaci a migliorare Ocean Panel",
 			"progress": "Avanzamento del questionario",
 			"other": "Altra funzionalità",
 			"noNeed": "Nessuna necessità al momento",
@@ -142,7 +142,7 @@
 			"config_6": "Ripristino di backup",
 			"config_7": "Migrare",
 			"config_8": "Pagina",
-			"logout_1": "Esci da aapanel",
+			"logout_1": "Esci da Ocean Panel",
 			"logout_2": "Il Logot",
 			"logout_3": "Sei sicuro di uscire?",
 			"collapse": "Collapse sidebar",
@@ -163,8 +163,8 @@
 			"wap_13": "Protection Screen"
 		},
 		"Footer": {
-			"index_1": "Pannello Aapanel Linux © 2014 • {0} Aapanel",
-			"index_2": "Per suggerimenti di supporto, visitare il forum Aapanel",
+			"index_1": "Pannello Ocean Panel Linux © 2014 • {0} Ocean Panel",
+			"index_2": "Per suggerimenti di supporto, visitare il forum Ocean Panel",
 			"index_3": "Documentazione"
 		},
 		"MessageBox": {

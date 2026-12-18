@@ -1,9 +1,9 @@
 #!/usr/bin/python
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@bt.cn> a
 # -------------------------------------------------------------------
@@ -1324,7 +1324,7 @@ root_cert.csr   Root certificate
 cert.csr        Domain name certificate
 fullchain.pfx   Certificate format for IIS
 
-How to use in the aaPanel:
+How to use in the Ocean Panel:
 privkey.pem         Paste into the key entry box
 fullchain.pem       Paste into certificate input box
 '''
@@ -2376,7 +2376,7 @@ fullchain.pem       Paste into certificate input box
                     try:
                         one = public.M("dns_domain_ssl").field("info").find()
                         one_info = json.loads(one["info"])
-                        if one_info.get("issuer") == "aapanel.com" and one_info.get("issuer_O") == "aapanel.com":
+                        if one_info.get("issuer") in ("aapanel.com", "oceanpanel.com") and one_info.get("issuer_O") in ("aapanel.com", "oceanpanel.com"):
                             return
                     except:
                         pass

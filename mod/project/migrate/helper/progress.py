@@ -1,10 +1,10 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2014-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2014-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: aapanel
+# Author: Ocean Panel
 # -------------------------------------------------------------------
 
 # MigrateProgress - 迁移进度追踪器

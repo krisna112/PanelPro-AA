@@ -13,7 +13,7 @@
 				"customize": "personalizzare il tuo sito",
 				"dashboard": "Il Dashboard",
 				"demo": "Password-free login animazione preview",
-				"description": "Utilizzare la sessione attiva di aaPanel per aprire il dashboard WordPress del sito selezionato senza rientrare le credenziali di WordPress.",
+				"description": "Utilizzare la sessione attiva di Ocean Panel per aprire il dashboard WordPress del sito selezionato senza rientrare le credenziali di WordPress.",
 				"getStarted": "Fai iniziare",
 				"greeting": "Benvenuti ad admin",
 				"healthy": "Il tuo sito funziona bene.",
@@ -39,7 +39,7 @@
 				"siteHealth": "Sito di salute",
 				"theme": {
 					"benefitAccess": "Inserisci WP Admin per gestire i temi in un clic",
-					"description": "Vai direttamente da aaPanel a WordPress Admin per gestire i tuoi temi – nessun nome utente o password da inserire.",
+					"description": "Vai direttamente da Ocean Panel a WordPress Admin per gestire i tuoi temi – nessun nome utente o password da inserire.",
 					"title": "Gestisci i temi di WordPress"
 				},
 				"title": "Apri l’area di amministrazione di WordPress",

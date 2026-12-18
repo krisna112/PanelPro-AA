@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "aaPanel 개선에 도움을 주세요",
+			"title": "Ocean Panel 개선에 도움을 주세요",
 			"progress": "설문 진행률",
 			"other": "다른 기능",
 			"noNeed": "현재는 필요하지 않음",
@@ -163,8 +163,8 @@
 			"wap_13": "보호 화면"
 		},
 		"Footer": {
-			"index_1": "aaPanel Linux 패널 ©2014-{0} aaPanel",
-			"index_2": "지원 제안이 필요하시면 aaPanel 포럼을 방문하세요.",
+			"index_1": "Ocean Panel Linux 패널 ©2014-{0} Ocean Panel",
+			"index_2": "지원 제안이 필요하시면 Ocean Panel 포럼을 방문하세요.",
 			"index_3": "문서"
 		},
 		"MessageBox": {

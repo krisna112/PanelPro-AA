@@ -8,7 +8,7 @@
 				"benefitFolders": "直接在 {storage} 中創建和整理目錄",
 				"benefitTransfer": "直接傳輸檔案和目錄，無需中轉下載",
 				"demo": "{storage}檔案傳輸演示",
-				"description": "并排瀏覽本地和遠程目錄，雙向傳輸檔案，無需離開 aaPanel 即可管理 {storage}。",
+				"description": "并排瀏覽本地和遠程目錄，雙向傳輸檔案，無需離開 Ocean Panel 即可管理 {storage}。",
 				"fileName": "檔案名",
 				"highlight": "本地與 {storage}",
 				"localFiles": "本地檔案",

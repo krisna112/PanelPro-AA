@@ -13,7 +13,7 @@
 				"customize": "自定義站點",
 				"dashboard": "儀表盤",
 				"demo": "免密碼登入動畫預覽",
-				"description": "從 aaPanel 直接進入 WordPress 儀表盤，無需輸入使用者名或密碼。",
+				"description": "從 Ocean Panel 直接進入 WordPress 儀表盤，無需輸入使用者名或密碼。",
 				"getStarted": "開始使用",
 				"greeting": "歡迎，Admin",
 				"healthy": "站點執行良好。",
@@ -29,7 +29,7 @@
 				"passwordLogin": "使用密碼登入",
 				"plugin": {
 					"benefitAccess": "一鍵進入 WP 后臺管理外掛",
-					"description": "從 aaPanel 直接進入 WordPress 后臺管理外掛，無需輸入使用者名或密碼。",
+					"description": "從 Ocean Panel 直接進入 WordPress 后臺管理外掛，無需輸入使用者名或密碼。",
 					"title": "管理 WordPress 外掛"
 				},
 				"plugins": "外掛",
@@ -39,7 +39,7 @@
 				"siteHealth": "站點健康狀態",
 				"theme": {
 					"benefitAccess": "一鍵進入 WP 后臺管理主題",
-					"description": "從 aaPanel 直接進入 WordPress 后臺管理主題，無需輸入使用者名或密碼。",
+					"description": "從 Ocean Panel 直接進入 WordPress 后臺管理主題，無需輸入使用者名或密碼。",
 					"title": "管理 WordPress 佈景主題"
 				},
 				"title": "開啟 WordPress 管理後台",

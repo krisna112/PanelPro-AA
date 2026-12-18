@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # ------------------------------
 # docker compose - 从 git 部署（部署流水线 / 启停 / 日志 / 回滚）
@@ -231,7 +231,7 @@ class ComposeGitDeploy(ComposeGitOps, ComposeGitWebhook):
             content = str(binding.get("panel_compose_content") or "")
             if not content.strip():
                 raise ValueError("Panel-managed compose content is empty")
-            compose_file = os.path.join(repo_path, "docker-compose.aapanel.yaml")
+            compose_file = os.path.join(repo_path, "docker-compose.oceanpanel.yaml")
             public.writeFile(compose_file, content)
             env_path = os.path.join(repo_path, ".env")
             env_source = binding.get("env_source") or "git"
@@ -577,7 +577,7 @@ class ComposeGitDeploy(ComposeGitOps, ComposeGitWebhook):
         # 先抢项目锁：抢不到说明同项目已有 worker 在跑，本条保持排队状态，
         # 不能把记录标成失败（否则排队任务会丢失）。
         import fcntl
-        lock_file = self.lock_path("aapanel_compose_git_{}.lock".format(int(project_id)))
+        lock_file = self.lock_path("oceanpanel_compose_git_{}.lock".format(int(project_id)))
         lock_handle = open(lock_file, "a+")
         try:
             fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)

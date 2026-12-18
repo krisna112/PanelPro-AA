@@ -171,7 +171,7 @@ class SSLCertificateTask(BaseTask):
 
     def to_sms_msg(self, push_data: dict, push_public_data: dict) -> Tuple[str, dict]:
         # 构造sms特殊消息体
-        return 'ssl_end|aaPanel SSL Expiration Reminder', {
+        return 'ssl_end|Ocean Panel SSL Expiration Reminder', {
             "name": push_public_data["ip"],
             "domain": self.domains[0],
             # 'time': self.ssl_list[0]["notAfter"],
@@ -183,7 +183,7 @@ class SSLCertificateTask(BaseTask):
         msg = WxAccountMsg.new_msg()
         msg.thing_type = "SSL expiration reminder"
         msg.msg = "There are {} domains whose certificates will expire, affecting access".format(len(self.domains))
-        msg.next_msg = "Please login to the aaPanel and renew in the certificates"
+        msg.next_msg = "Please login to the Ocean Panel and renew in the certificates"
         return msg
 
     # 不需要额外hook
@@ -269,7 +269,7 @@ class SiteEndTimeTask(BaseTask):
         msg = WxAccountMsg.new_msg()
         msg.thing_type = "Website expiration reminders"
         msg.msg = "There are {} sites that are about to expire and may affect site visits".format(len(self.push_keys))
-        msg.next_msg = "Please log in to the aaPanel and check the details on the website"
+        msg.next_msg = "Please log in to the Ocean Panel and check the details on the website"
         return msg
 
     def task_run_end_hook(self, res) -> None:
@@ -297,8 +297,8 @@ class PanelPwdEndTimeTask(BaseTask):
     def __init__(self):
         super().__init__()
         self.source_name = "panel_pwd_end_time"
-        self.template_name = "aaPanel password expiration date"
-        self.title = "aaPanel password expiration date"
+        self.template_name = "Ocean Panel password expiration date"
+        self.title = "Ocean Panel password expiration date"
 
         self.limit_days = 0
 
@@ -337,7 +337,7 @@ class PanelPwdEndTimeTask(BaseTask):
 
     def to_wx_account_msg(self, push_data: dict, push_public_data: dict) -> WxAccountMsg:
         msg = WxAccountMsg.new_msg()
-        msg.thing_type = "aaPanel password expiration reminder"
+        msg.thing_type = "Ocean Panel password expiration reminder"
         msg.msg = "The login password will expire after {} days".format(self.limit_days)
         msg.next_msg = "Log in to the panel and change your password in Settings"
         return msg
@@ -351,8 +351,8 @@ class PanelLoginTask(BaseTask):
         # public.print_log("panel_login")
         super().__init__()
         self.source_name = "panel_login"
-        self.template_name = "aaPanel login alarm"
-        self.title = "aaPanel login alarm"
+        self.template_name = "Ocean Panel login alarm"
+        self.title = "Ocean Panel login alarm"
 
     def check_task_data(self, task_data: dict) -> Union[dict, str]:
         return {}
@@ -367,7 +367,7 @@ class PanelLoginTask(BaseTask):
         return template
 
     def to_sms_msg(self, push_data: dict, push_public_data: dict) -> Tuple[str, dict]:
-        return "login_panel|aaPanel login reminders", {
+        return "login_panel|Ocean Panel login reminders", {
             'name': '[' + push_data.get("ip") + ']',
             'time': time.strftime('%Y-%m-%d %X', time.localtime()),
             'type': '[' + push_data.get("is_type") + ']',
@@ -376,7 +376,7 @@ class PanelLoginTask(BaseTask):
 
     def to_wx_account_msg(self, push_data: dict, push_public_data: dict) -> WxAccountMsg:
         msg = WxAccountLoginMsg.new_msg()
-        msg.thing_type = "aaPanel login reminders"
+        msg.thing_type = "Ocean Panel login reminders"
         msg.login_name = push_data.get("username")
         msg.login_ip = push_data.get("login_ip")
         msg.login_type = push_data.get("is_type")
@@ -630,8 +630,8 @@ class PanelSafePushTask(BaseTask):
     def __init__(self):
         super().__init__()
         self.source_name = "panel_safe_push"
-        self.template_name = "aaPanel safety alarm"
-        self.title = "aaPanel safety alarm"
+        self.template_name = "Ocean Panel safety alarm"
+        self.title = "Ocean Panel safety alarm"
 
         self.msg_list = []
 
@@ -764,7 +764,7 @@ class PanelSafePushTask(BaseTask):
 
     def to_wx_account_msg(self, push_data: dict, push_public_data: dict) -> WxAccountMsg:
         msg = WxAccountMsg.new_msg()
-        msg.thing_type = "aaPanel security alarms"
+        msg.thing_type = "Ocean Panel security alarms"
         the_msg = []
         for d in self.msg_list:
             if d.find("Change of logged-in user"):
@@ -961,8 +961,8 @@ class PanelUpdateTask(BaseTask):
     def __init__(self):
         super().__init__()
         self.source_name = "panel_update"
-        self.template_name = "aaPanel update reminders"
-        self.title = "aaPanel update reminders"
+        self.template_name = "Ocean Panel update reminders"
+        self.title = "Ocean Panel update reminders"
         self.new_ver = ''
 
     def _get_no_user_tip(self) -> str:
@@ -1046,7 +1046,7 @@ class PanelUpdateTask(BaseTask):
 
     def to_wx_account_msg(self, push_data: dict, push_public_data: dict) -> WxAccountMsg:
         msg = WxAccountMsg.new_msg()
-        msg.thing_type = "aaPanel update reminders"
+        msg.thing_type = "Ocean Panel update reminders"
         msg.msg = "最新版:{}已发布".format(self.new_ver)
         msg.next_msg = "您可以登录面板，执行更新"
         return msg

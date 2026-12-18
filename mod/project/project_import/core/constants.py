@@ -34,19 +34,19 @@ def _panel_path():
         import public
         return public.get_panel_path()
     except Exception:
-        return os.environ.get("AAPANEL_PANEL_PATH", "/www/server/panel")
+        return os.environ.get("OCEANPANEL_PANEL_PATH", "/www/server/panel")
 
 
 def data_root():
     return os.environ.get(
-        "AAPANEL_PROJECT_IMPORT_DATA",
+        "OCEANPANEL_PROJECT_IMPORT_DATA",
         os.path.join(_panel_path(), "data", "project_import"),
     )
 
 
 def work_root():
     return os.environ.get(
-        "AAPANEL_PROJECT_IMPORT_WORK",
+        "OCEANPANEL_PROJECT_IMPORT_WORK",
         "/www/backup/project_import",
     )
 
@@ -56,7 +56,7 @@ def upload_root():
     清理逻辑删除（见 executor / session_store.cleanup_upload_root）。
     """
     return os.environ.get(
-        "AAPANEL_PROJECT_IMPORT_UPLOAD",
+        "OCEANPANEL_PROJECT_IMPORT_UPLOAD",
         "/www/backup/project_import_upload",
     )
 

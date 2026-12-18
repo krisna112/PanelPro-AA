@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aapanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 aapanel(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
 # Author: miku <wzz@bt.cn>
 # -------------------------------------------------------------------
@@ -679,7 +679,7 @@ class main(DataManager):
                 if migrate_config['run_type'] == "COMPLETED":
                     migrate_config['migrate_progress'] = 100
                     migrate_config['migrate_err_msg'] = None
-                    migrate_config['migrate_msg'] = public.lang("aapanel installation completed!")
+                    migrate_config['migrate_msg'] = public.lang("Ocean Panel installation completed!")
                     try:
                         migrate_config['panel_addr'] = migrate_config['task_info']['panel_info']['panel_url']
                         migrate_config['panel_user'] = migrate_config['task_info']['panel_info']['username']
@@ -698,7 +698,7 @@ class main(DataManager):
                 run_name = public.lang("Migration Task")
                 err_info = []
                 if migrate_config['run_type'] == "PANEL_INSTALL":
-                    run_name = public.lang("aapanel Installation")
+                    run_name = public.lang("Ocean Panel Installation")
                 elif migrate_config['run_type'] == "LOCAL_BACKUP":
                     run_name = public.lang("Local Backup")
                 elif migrate_config['run_type'] == "UPLOAD_FILE":

@@ -1,9 +1,9 @@
 
 # coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +---
@@ -2366,7 +2366,7 @@ def login():
         _breaking_through_obj = breaking_through.main()
         limit_login = _breaking_through_obj.get_login_limit()
         if limit_login:
-            return public.return_msg_gettext(False, 'Aapanel explosion-proof limit, cancel command: bt 33'), json_header
+            return public.return_msg_gettext(False, 'Ocean Panel explosion-proof limit, cancel command: bt 33'), json_header
 
         if is_auth_path:
             g.auth_error = True
@@ -7183,10 +7183,10 @@ def breaking_through_v2(pdata=None):
 
 
 @app.route(route_v2 + '/virtual/<def_name>', methods=method_all)
-@app.route(route_v2 + '/aapanelsub/<def_name>', methods=method_all)
-@app.route('/aapanelsub/<def_name>', methods=method_all)
+@app.route(route_v2 + '/oceanpanelsub/<def_name>', methods=method_all)
+@app.route('/oceanpanelsub/<def_name>', methods=method_all)
 def virtualModel_v2(def_name):
-    if request.method in ['GET'] and request.path.startswith('/aapanelsub'):
+    if request.method in ['GET'] and request.path.startswith('/oceanpanelsub'):
         return index_new(request.path)
     path_split = request.path.split("/")
     if len(path_split) < 3: return

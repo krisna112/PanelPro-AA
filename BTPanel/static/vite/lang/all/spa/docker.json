@@ -814,7 +814,7 @@
 	"d2327f790356d9faef6705f692de6165": "Conecte un repositorio Git en {settings} para activar el despliegue automático.",
 	"37b42e073a5bd496b4d56b6472d69c31": "Compilación y despliegue",
 	"ebc412a356eb4661a6e1a7a441440dd2": "Vista previa de comandos de despliegue",
-	"651dd659d73d47f2693348c6daac7d04": "La vista previa muestra los comandos del directorio de despliegue gestionado por aaPanel. Conceda acceso al repositorio y a los scripts a colaboradores de confianza.",
+	"651dd659d73d47f2693348c6daac7d04": "La vista previa muestra los comandos del directorio de despliegue gestionado por Ocean Panel. Conceda acceso al repositorio y a los scripts a colaboradores de confianza.",
 	"c227ad77f168e7fd3e21583b324eddf4": "Cambios sin guardar",
 	"248336101b461380a4b2391a7625493d": "Guardado",
 	"08580e93520802cb11555ba3d1a7b842": "Guardar configuración",

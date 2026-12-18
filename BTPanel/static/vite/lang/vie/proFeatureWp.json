@@ -13,7 +13,7 @@
 				"customize": "Customize trang web của bạn",
 				"dashboard": "Dashboard Đánh giá",
 				"demo": "Password-free login animation preview",
-				"description": "Sử dụng phiên aaPanel hoạt động của bạn để mở bảng điều khiển WordPress của trang web đã chọn mà không cần đăng nhập lại các bản xác nhận WordPress.",
+				"description": "Sử dụng phiên Ocean Panel hoạt động của bạn để mở bảng điều khiển WordPress của trang web đã chọn mà không cần đăng nhập lại các bản xác nhận WordPress.",
 				"getStarted": "bắt đầu",
 				"greeting": "Chào mừng admin",
 				"healthy": "Trang web của bạn đang hoạt động tốt.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Đăng nhập bằng mật khẩu",
 				"plugin": {
 					"benefitAccess": "Nhập WP Admin để quản lý plugins trong một cú nhấp chuột",
-					"description": "Đi trực tiếp từ aaPanel đến WordPress Admin để quản lý plugin của bạn – không có tên người dùng hoặc mật khẩu để nhập.",
+					"description": "Đi trực tiếp từ Ocean Panel đến WordPress Admin để quản lý plugin của bạn – không có tên người dùng hoặc mật khẩu để nhập.",
 					"title": "Quản lý plugin WordPress"
 				},
 				"plugins": "Plugin",
@@ -39,7 +39,7 @@
 				"siteHealth": "Website Tình trạng sức khỏe",
 				"theme": {
 					"benefitAccess": "Nhập WP Admin để quản lý các chủ đề trong một cú nhấp chuột",
-					"description": "Đi trực tiếp từ aaPanel đến WordPress Admin để quản lý chủ đề của bạn – không có tên người dùng hoặc mật khẩu để nhập.",
+					"description": "Đi trực tiếp từ Ocean Panel đến WordPress Admin để quản lý chủ đề của bạn – không có tên người dùng hoặc mật khẩu để nhập.",
 					"title": "Quản lý giao diện WordPress"
 				},
 				"title": "Mở trang quản trị WordPress",

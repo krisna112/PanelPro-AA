@@ -1,7 +1,7 @@
 {
 	"Layout": {
 		"UserSurvey": {
-			"title": "Помогите нам улучшить aaPanel",
+			"title": "Помогите нам улучшить Ocean Panel",
 			"progress": "Ход опроса",
 			"other": "Другая функция",
 			"noNeed": "Пока не нужно",
@@ -163,8 +163,8 @@
 			"wap_13": "Protection Screen"
 		},
 		"Footer": {
-			"index_1": "Aapanel Linux Panel © 2014- {0} Aapanel",
-			"index_2": "для поддержки, посетите форум aaPanel",
+			"index_1": "Ocean Panel Linux Panel © 2014- {0} Ocean Panel",
+			"index_2": "для поддержки, посетите форум Ocean Panel",
 			"index_3": "Документация"
 		},
 		"MessageBox": {

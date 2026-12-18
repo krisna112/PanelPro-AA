@@ -1,8 +1,8 @@
 #coding: utf-8
 #-------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 #-------------------------------------------------------------------
-# Copyright (c) 2015-2017 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
 # Author: FAN <fan@aapanel.com>
 #-------------------------------------------------------------------
@@ -390,7 +390,7 @@ class GuidePage:
         """
         一键部署 WordPress（后台异步运行）
         """
-        task_status = os.path.join('/tmp', 'wp_aapanel_deploy.log')
+        task_status = os.path.join('/tmp', 'wp_oceanpanel_deploy.log')
         step_index = 0
         progress = 0
         service_count = self._init_log_structure('wp', param)

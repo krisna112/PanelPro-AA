@@ -26,12 +26,12 @@ def get_installed_nodejs_versions(nodejs_root=None, manager_main=None, default_n
     later. Optional arguments and environment variables make the filesystem
     scan testable without changing production paths.
     """
-    nodejs_root = nodejs_root or os.environ.get("AAPANEL_NODEJS_ROOT", NODEJS_ROOT)
+    nodejs_root = nodejs_root or os.environ.get("OCEANPANEL_NODEJS_ROOT", NODEJS_ROOT)
     manager_main = manager_main or os.environ.get(
-        "AAPANEL_NODEJS_MANAGER_MAIN",
+        "OCEANPANEL_NODEJS_MANAGER_MAIN",
         NODEJS_MANAGER_MAIN,
     )
-    default_node = default_node or os.environ.get("AAPANEL_DEFAULT_NODE", "/usr/bin/node")
+    default_node = default_node or os.environ.get("OCEANPANEL_DEFAULT_NODE", "/usr/bin/node")
     manager_installed = os.path.isfile(manager_main)
     options = []
 

@@ -1,10 +1,10 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2014-2099 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2014-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: aapanel
+# Author: Ocean Panel
 # -------------------------------------------------------------------
 # ------------------------------
 # python virtual environment manager
@@ -521,7 +521,7 @@ export LD_LIBRARY_PATH=$(echo $LD_LIBRARY_PATH | tr ':' '\\n' | grep -v 'conda' 
                     " please execute conda remove -n {} in the command line").format(self.venv_name)
         elif not self.bin_path.startswith(python_manager_path()) and \
                 not self.bin_path.startswith(pyenv_path()):
-            return public.lang("Python environments not installed or created by the aaPanel are not supported,"
+            return public.lang("Python environments not installed or created by the Ocean Panel are not supported,"
                     " please handle them manually")
         try:
             home = os.path.dirname(os.path.dirname(self.bin_path))
@@ -1288,7 +1288,7 @@ class EnvironmentManager:
                     not p.bin_path.startswith(pyenv_path()):
                 res_map[p.bin_path].update(
                     status=False,
-                    msg="This Python environment wasn't installed/created by the aaPanel and can't be managed here. "
+                    msg="This Python environment wasn't installed/created by the Ocean Panel and can't be managed here. "
                         "Please handle it manually."
                 )
                 saved.append(p)

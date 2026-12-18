@@ -1,8 +1,8 @@
 # coding: utf-8
 # -------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2016 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 # -------------------------------------------------------------------
@@ -29,18 +29,15 @@ except:
 class panelSSL:
     # __APIURL = public.GetConfigValue('home') + '/api/Auth'
     # __APIURL2 = public.GetConfigValue('home') + '/api/Cert'
-    # __BINDURL = 'https://wafapi.aapanel.com/Auth/GetAuthToken'   # 获取token 获取官网token
 
 
 
 
     __BINDURL = '{}/api/user'.format(public.OfficialApiBase())  # 获取token 获取官网token
-    # __BINDURL = 'http://dev.aapanel.com/api/user'  # 获取token 获取官网token
 
     __CODEURL = f'{public.OfficialWafBase()}/Auth/GetBindCode'  # 获取绑定验证码
     __UPATH = 'data/userInfo.json'
 
-    # __APIURL = 'http://dev.aapanel.com/api'
     __APIURL = '{}/api'.format(public.OfficialApiBase())
 
     __PUBKEY = 'data/public.key'
@@ -139,7 +136,6 @@ class panelSSL:
         data['environment_info'] = json.dumps(public.fetch_env_info())
 
         try:
-            # https://www.aapanel.com
             isPro = False
             if hasattr(get, 'isPro') and get.isPro:
                 isPro = True
@@ -543,7 +539,7 @@ class panelSSL:
         verify_info['paths'] = []
         verify_info['hosts'] = []
         if verify_info['data']['application']['status'] == 'ongoing':
-            return public.return_message(-1, 0, public.lang("In verification, please contact aaPanel if the audit still fails after 24 hours"))
+            return public.return_message(-1, 0, public.lang("In verification, please contact Ocean Panel if the audit still fails after 24 hours"))
 
         for dinfo in verify_info['data']['dcvList']:
             is_https = dinfo['dcvMethod'] == 'HTTPS_CSR_HASH'

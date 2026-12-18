@@ -1,8 +1,8 @@
 #coding: utf-8
 # +-------------------------------------------------------------------
-# | aaPanel
+# | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 aaPanel(www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
 # | Author: hwliang <hwl@aapanel.com>
 # +-------------------------------------------------------------------
@@ -494,7 +494,7 @@ def setup_idc():
         titleNew = (pInfo['brand'] + public.GetMsg("PANEL")).encode('utf-8')
         if os.path.exists(tFile):
             title = public.GetConfigValue('title')
-            if title == 'aaPanel' or title == '':
+            if title in ('Ocean Panel', 'Ocean Panel', ''):
                 public.writeFile(tFile,titleNew)
                 public.SetConfigValue('title',titleNew)
         else:
@@ -540,7 +540,7 @@ def bt_cli(u_input = 0):
         print("(24) Turn off Google Authenticator          (17) Set log cutting on/off compression")
         print("(25) Save copy when modify file in panel    (18) Set whether to back up the panel automatically")
         # if not os.path.exists('/www/server/panel/data/panel_pro.pl'):
-        #     print("                                            (19) Update to aapanel pro version")
+        #     print("                                            (19) Update to Ocean Panel pro version")
         print("(26) Keep/Remove local backup when backing up to cloud storage")
         print("(27) Turn on/off panel SSL                  (28) Modify panel security entrance")
         print("(33) lift the explosion-proof limit on the panel")
@@ -765,7 +765,7 @@ def bt_cli(u_input = 0):
     elif u_input == 16:
         pro_path = '/www/server/panel/data/panel_pro.pl'
         if os.path.exists(pro_path):
-            print("|-Updating aapanel version to pro version...")
+            print("|-Updating Ocean Panel version to pro version...")
             os.system(f"curl -k {public.OfficialDownloadBase()}/install/update_pro_en.sh|bash")
         else:
             # os.system("/www/server/panel/pyenv/bin/pip install cachelib")
@@ -794,7 +794,7 @@ def bt_cli(u_input = 0):
             print("|-Panel auto-backup function turned off")
     elif u_input == 19:
         if os.path.exists('/tmp/update_to7.pl'):os.remove('/tmp/update_to7.pl')
-        print("|-Updating aapanel version to pro version...")
+        print("|-Updating Ocean Panel version to pro version...")
         os.system(f"curl -k {public.OfficialDownloadBase()}/install/update_pro_en.sh|bash")
     elif u_input == 22:
         os.system('tail -100 /www/server/panel/logs/error.log')
@@ -836,7 +836,7 @@ def bt_cli(u_input = 0):
         _config['username_status']=False
         public.writeFile(_config_file,json.dumps(_config))
         public.ExecShell('rm -f /www/server/panel/data/limit_login.pl')
-        print("|-Aapanel explosion-proof has been turned off")
+        print("|-Ocean Panel explosion-proof has been turned off")
 
 # 旧的插件系统升级到新的插件系统
 def upgrade_plugins():

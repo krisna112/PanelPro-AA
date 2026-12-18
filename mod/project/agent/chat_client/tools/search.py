@@ -3,7 +3,7 @@ import re
 import os
 from typing import List
 
-# aaPanel 运行时依赖
+# Ocean Panel 运行时依赖
 os.chdir('/www/server/panel/')
 import sys
 sys.path.insert(0, 'class/')

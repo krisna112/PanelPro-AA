@@ -76,7 +76,7 @@
 				"form_5": "Especificar IP",
 				"form_6": "Por favor, insira o IP especificado, Múltiplos IPs devem ser separados por \",\" ou quebras de linha. ex. 192.168.1.1, 192.168.1.2",
 				"form_7": "Especificar domínio",
-				"form_8": "Por favor, insira o domínio especificado. ex. www.aapanel.com",
+				"form_8": "Por favor, insira o domínio especificado. ex. www.oceanpanel.com",
 				"form_9": "Estratégia",
 				"form_10": "Direção",
 				"form_11": "Observações",
@@ -391,7 +391,7 @@
 			"Index_10": "Logs de operação"
 		},
 		"Conf": {
-			"Index_1": "Proteção contra Força Bruta aaPanel",
+			"Index_1": "Proteção contra Força Bruta Ocean Panel",
 			"Index_2": "Seu endereço IP atual [{0}] não está na lista branca",
 			"Index_3": "Adicionar à Lista Branca",
 			"Index_4": "Recomenda-se ativar o recurso antiviolência. Isso protegerá melhor o servidor. Deseja continuar?",
@@ -614,7 +614,7 @@
 			"passwordAndKeyLogin": "Senha e chave Login + chave",
 			"prohibitedLogin": "Proibir login",
 			"rootKeySettings": "Configuração da chave raiz",
-			"rootKeyDesc": "Ativar a chave aaPanel, visualizar e baixar",
+			"rootKeyDesc": "Ativar a chave Ocean Panel, visualizar e baixar",
 			"viewKey": "Ver chave",
 			"downloadKey": "Baixar chave",
 			"maximumRetryTimes": "Número máximo de tentativas",
@@ -641,7 +641,7 @@
 				"cancelScan": "Cancelar o escaneamento",
 				"scanNow": "Escanear Agora",
 				"title": "Segurança inteligente de sites",
-				"desc": "Segurança de site gratuita e robusta baseada em mecanismo: detecção de risco com um clique, sugestões automáticas de otimização/remediação aaPanel, fácil proteção de site.",
+				"desc": "Segurança de site gratuita e robusta baseada em mecanismo: detecção de risco com um clique, sugestões automáticas de otimização/remediação Ocean Panel, fácil proteção de site.",
 				"noPhpSite": "Nenhum site PHP encontrado"
 			},
 			"Metric": {

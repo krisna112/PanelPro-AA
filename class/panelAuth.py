@@ -1,8 +1,8 @@
 #coding: utf-8
 #-------------------------------------------------------------------
-# aaPanel
+# Ocean Panel
 #-------------------------------------------------------------------
-# Copyright (c) 2015-2019 aaPanel(www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2019 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
 # Author: hwliang <hwl@aapanel.com>
 #-------------------------------------------------------------------
@@ -22,7 +22,6 @@ class panelAuth:
     __product_bay_path = 'data/product_bay.pl'
     __product_id = '100000011'
     __official_url = '{}'.format(public.OfficialApiBase())
-    # __official_url = 'http://dev.aapanel.com'
 
     def create_serverid(self, get):
         try:
@@ -64,7 +63,7 @@ class panelAuth:
                 params['product_id'] = get.product_id
             data = self.send_cloud('{}/api/product/pricesV3'.format(self.__official_url), params)
             if not data:
-                return public.return_msg_gettext(False, public.lang("Please log in to your aaPanel account on the panel first!"))
+                return public.return_msg_gettext(False, public.lang("Please log in to your Ocean Panel account on the panel first!"))
             if not data['success']:
                 return public.return_msg_gettext(False,data['msg'])
             # if len(data['res']) == 6:

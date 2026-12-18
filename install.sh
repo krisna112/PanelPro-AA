@@ -4,21 +4,21 @@ export PATH
 LANG=en_US.UTF-8
 
 if [ $(whoami) != "root" ]; then
-    # echo "Please use the [root] user to execute the aapanel installation script!"
+    # echo "Please use the [root] user to execute the Ocean Panel installation script!"
     echo -e "Non-root install, please try the following solutions: \n   1.Please switch to [root] user install \n   2.Try executing the following install commands: \n     sudo bash $0 $@"
     exit 1
 fi
 
 is64bit=$(getconf LONG_BIT)
 if [ "${is64bit}" != '64' ]; then
-    Red_Error "Sorry, aaPanel does not support 32-bit systems"
+    Red_Error "Sorry, Ocean Panel does not support 32-bit systems"
 fi
 
 HOSTNAME_CHECK=$(cat /etc/hostname)
 if [ -z "${HOSTNAME_CHECK}" ];then
-    echo "hostname is empty. Already set as aaPanel"
-    echo "aaPanel" > /etc/hostname
-    hostnamectl set-hostname aaPanel
+    echo "hostname is empty. Already set as Ocean Panel"
+    echo "OceanPanel" > /etc/hostname
+    hostnamectl set-hostname OceanPanel
 fi
 
 if [ -f "/etc/SUSE-brand" ];then
@@ -124,7 +124,7 @@ Red_Error() {
     GetSysInfo
 
     if [[ "$@" == "" ]]; then
-        url_err_msg="aaPanel_install_failed"
+        url_err_msg="OceanPanel_install_failed"
     else
         text="$@"
         Replace_symbol
@@ -140,7 +140,7 @@ Red_Error() {
 if [ -f "/etc/redhat-release" ]; then
     Centos6Check=$(cat /etc/redhat-release | grep ' 6.' | grep -iE 'centos|Red Hat')
     if [ "${Centos6Check}" ]; then
-        Red_Error "Sorry, Centos6 does not support installing aaPanel"
+        Red_Error "Sorry, Centos6 does not support installing Ocean Panel"
     fi
     Centos7Check=$(cat /etc/redhat-release | grep ' 7.' | grep -iE 'centos|Red Hat')
     Centos8Check=$(cat /etc/redhat-release | grep ' 8.' | grep -iE 'centos|Red Hat')
@@ -155,12 +155,12 @@ fi
 if [ -f "/etc/issue" ]; then
     UbuntuCheck=$(cat /etc/issue | grep Ubuntu | awk '{print $2}' | cut -f 1 -d '.')
     if [[ ! -z "${UbuntuCheck}" ]] && [[ "${UbuntuCheck}" =~ ^[0-9]+$ ]] && [[ "${UbuntuCheck}" -lt "18" ]]; then
-        Red_Error "Ubuntu ${UbuntuCheck} is not supported to the aaPanel, it is recommended to replace the Ubuntu 20/22/24 to install"
+        Red_Error "Ubuntu ${UbuntuCheck} is not supported to the Ocean Panel, it is recommended to replace the Ubuntu 20/22/24 to install"
     fi
 
     DebianCheck=$(cat /etc/issue | grep Debian | awk '{print $3}' | cut -f 1 -d '.')
     if [[ ! -z "${DebianCheck}" ]] && [[ "${DebianCheck}" =~ ^[0-9]+$ ]]  && [[ "${DebianCheck}" -lt "10" ]]; then
-        Red_Error "Debian ${DebianCheck} is not supported to the aaPanel, it is recommended to replace the Debian 11/12 to install"
+        Red_Error "Debian ${DebianCheck} is not supported to the Ocean Panel, it is recommended to replace the Debian 11/12 to install"
     fi
 fi
 
@@ -199,7 +199,7 @@ Install_Check() {
         return
     fi
     echo -e "----------------------------------------------------"
-    echo -e "Web service is already installed,installing aaPanel may affect existing sites."
+    echo -e "Web service is already installed,installing Ocean Panel may affect existing sites."
     echo -e "----------------------------------------------------"
     echo -e "Enter [yes] to force installation"
     read -p "Enter yes to force installation: " yes
@@ -486,7 +486,6 @@ get_node_url() {
     
     # echo '---------------------------------------------';
     # echo "Selected download node...";
-    # nodes=(https://node.aapanel.com);
 
     # if [ "$1" ];then
     #     nodes=($(echo ${nodes[*]}|sed "s#${1}##"))
@@ -530,7 +529,6 @@ get_node_url() {
     # if [ -z "$NODE_URL" ]; then
     #     NODE_URL=$(cat $tmp_file2 | sort -g -t " " -k 1 | head -n 1 | awk '{print $2}')
     #     if [ -z "$NODE_URL" ]; then
-    #         NODE_URL='https://node.aapanel.com'
     #     fi
     # fi
 
@@ -584,7 +582,6 @@ Install_RPM_Pack() {
     #yumBaseUrl=$(cat /etc/yum.repos.d/CentOS-Base.repo|grep baseurl=http|cut -d '=' -f 2|cut -d '$' -f 1|head -n 1)
     #[ "${yumBaseUrl}" ] && checkYumRepo=$(curl --connect-timeout 5 --head -s -o /dev/null -w %{http_code} ${yumBaseUrl})
     #if [ "${checkYumRepo}" != "200" ];then
-    #	curl -Ss --connect-timeout 3 -m 60 http://node.aapanel.com/install/yumRepo_select.sh|bash
     #fi
 
     #尝试同步时间(从bt.cn)
@@ -969,8 +966,8 @@ Check_Change_official_sources () {
             if [ "$yes2" = "yes" ]; then
 
                 Backup_sources_time=$(date +%Y_%m_%d_%H_%M_%S)
-                cp -arpf /etc/apt/sources.list /etc/apt/sources.list_aapanel_${Backup_sources_time}
-                echo -e "The sources.list file has been backup. The backup file name is:\033[31m /etc/apt/sources.list_aapanel_${Backup_sources_time} \033[0m"
+                cp -arpf /etc/apt/sources.list /etc/apt/sources.list_oceanpanel_${Backup_sources_time}
+                echo -e "The sources.list file has been backup. The backup file name is:\033[31m /etc/apt/sources.list_oceanpanel_${Backup_sources_time} \033[0m"
 
                 Change_sources
 
@@ -1885,8 +1882,6 @@ Set_Firewall() {
 }
 Get_Ip_Address() {
     getIpAddress=""
-    # 	getIpAddress=$(curl -sS --connect-timeout 10 -m 60 https://brandnew.aapanel.com/api/common/getClientIP)
-    # getIpAddress=$(curl -sSk --connect-timeout 10 -m 60 https://www.aapanel.com/api/common/getClientIP)
 
 
     ipv4_address=""
@@ -1941,7 +1936,6 @@ Get_Ip_Address() {
 }
 Setup_Count() {
     curl -sSk --connect-timeout 10 -m 60 https://www.aapanel.com/api/setupCount/setupPanel?o=$1 >/dev/null 2>&1
-    # curl -sS --connect-timeout 10 -m 60 https://console.aapanel.com/Api/SetupCount?type=Linux > /dev/null 2>&1
     if [ "$1" != "" ]; then
         echo $1 >/www/server/panel/data/o.pl
         cd /www/server/panel
@@ -1986,7 +1980,7 @@ Install_Main() {
 
 echo "
 +----------------------------------------------------------------------
-| aaPanel FOR CentOS/Ubuntu/Debian
+| Ocean Panel FOR CentOS/Ubuntu/Debian
 +----------------------------------------------------------------------
 | Copyright © 2015-2099 BT-SOFT(https://www.aapanel.com) All rights reserved.
 +----------------------------------------------------------------------
@@ -1999,10 +1993,10 @@ while [ ${#} -gt 0 ]; do
         -h|--help)
             echo "Usage:  [options]"
             echo "Options:"
-            echo "  -u, --user                  Set aaPanel user name"
-            echo "  -p, --password              Set aaPanel password"
-            echo "  -P, --port                  Set aaPanel port"
-            echo "  --safe-path                 Set aaPanel safe path"
+            echo "  -u, --user                  Set Ocean Panel user name"
+            echo "  -p, --password              Set Ocean Panel password"
+            echo "  -P, --port                  Set Ocean Panel port"
+            echo "  --safe-path                 Set Ocean Panel safe path"
             exit 0
             ;;
         -u|--user)
@@ -2034,7 +2028,7 @@ while [ ${#} -gt 0 ]; do
     shift 1
 done
 while [ "$go" != 'y' ] && [ "$go" != 'n' ]; do
-    read -p "Do you want to install aaPanel to the $setup_path directory now?(y/n): " go
+    read -p "Do you want to install Ocean Panel to the $setup_path directory now?(y/n): " go
 done
 
 if [ "$go" == 'n' ]; then
@@ -2052,8 +2046,8 @@ if [[ "$SET_SSL" == "true" ]]; then
 else
     HTTP_S="http"
 fi
-echo "aaPanel Internet Address: ${HTTP_S}://${getIpAddress}:${panelPort}$auth_path"
-echo "aaPanel Internal Address: ${HTTP_S}://${intenal_ip}:${panelPort}$auth_path"
+echo "Ocean Panel Internet Address: ${HTTP_S}://${getIpAddress}:${panelPort}$auth_path"
+echo "Ocean Panel Internal Address: ${HTTP_S}://${intenal_ip}:${panelPort}$auth_path"
 echo -e "username: $username"
 echo -e "password: $password"
 echo -e "\033[33mWarning:\033[0m"

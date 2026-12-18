@@ -9,7 +9,7 @@
 - 配置字段的验证和默认值处理
 - 配置文件状态检查和初始化
 
-Author: aaPanel
+Author: Ocean Panel
 Version: 2.0.0 (optimized)
 Created: 2025-09-15
 """
@@ -601,7 +601,7 @@ class ThemeConfigManager:
         if self._is_legacy_format(config_data):
             convert_result = self.convert_legacy_config(config_data)
             if convert_result['status']:
-                public.print_log("Update aaPanel asset config successfully!")
+                public.print_log("Update Ocean Panel asset config successfully!")
                 config_data = convert_result['data']
                 # 保存转换后的配置
                 self.save_config(config_data, skip_validation=True)

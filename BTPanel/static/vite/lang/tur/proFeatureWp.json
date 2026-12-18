@@ -13,7 +13,7 @@
 				"customize": "Web sitenizi özelleştirin",
 				"dashboard": "Dashboard için",
 				"demo": "Password-free login animation önizlemesi",
-				"description": "Aktif aaPanel oturumunu kullanarak, WordPress kimlik doğrulamalarını yeniden girmeden seçilen web sitesinin WordPress Dashboard'ını açın.",
+				"description": "Aktif Ocean Panel oturumunu kullanarak, WordPress kimlik doğrulamalarını yeniden girmeden seçilen web sitesinin WordPress Dashboard'ını açın.",
 				"getStarted": "başlatın",
 				"greeting": "Hoşgeldiniz admin",
 				"healthy": "Site iyi çalışıyor.",
@@ -29,7 +29,7 @@
 				"passwordLogin": "Parolayla giriş yap",
 				"plugin": {
 					"benefitAccess": "WP Admin'i girin ve tek bir tıklama ile eklentileri yönetin",
-					"description": "Pluginlerinizi yönetmek için doğrudan aaPanel'den WordPress Admin'e gidin - giriş yapacak kullanıcı adı veya şifre yok.",
+					"description": "Pluginlerinizi yönetmek için doğrudan Ocean Panel'den WordPress Admin'e gidin - giriş yapacak kullanıcı adı veya şifre yok.",
 					"title": "WordPress eklentilerini"
 				},
 				"plugins": "Eklentiler",
@@ -39,7 +39,7 @@
 				"siteHealth": "Site Sağlık Durumu",
 				"theme": {
 					"benefitAccess": "WP Admin'e girin, temaları tek bir tıklama ile yönetmek için",
-					"description": "Temalarınızı yönetmek için doğrudan aaPanel'den WordPress Admin'e gidin - giriş yapmak için kullanıcı adı veya şifre yok.",
+					"description": "Temalarınızı yönetmek için doğrudan Ocean Panel'den WordPress Admin'e gidin - giriş yapmak için kullanıcı adı veya şifre yok.",
 					"title": "WordPress temalarını"
 				},
 				"title": "Tek tıklamayla",
