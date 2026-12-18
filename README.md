@@ -9,8 +9,8 @@
 <br/>
 <div align="center">
 
-[![BTWAF](https://img.shields.io/badge/aaPanel-aaPanel-blue)](https://github.com/aaPanel/aaPanel)
-[![social](https://img.shields.io/github/stars/aaPanel/aaPanel?style=social)](https://github.com/aaPanel/aaPanel)
+[![PanelPro-AA](https://img.shields.io/badge/PanelPro-AA-original-blue)](https://github.com/krisna112/PanelPro-AA)
+[![social](https://img.shields.io/github/stars/krisna112/PanelPro-AA?style=social)](https://github.com/krisna112/PanelPro-AA)
 
 </div>
 <p align="center">
@@ -25,6 +25,10 @@
 
 * **one-click function:** such as one-click install LNMP/LAMP developing environment and software.
 * **save the time:** Our main goal is helping users to save the time of deploying, thus users just focus on their own project that is fine.
+
+## License
+
+This project is an original work by Krisna (krisna112), released under the MIT License. See [LICENSE](LICENSE).
 
 ## Demo
 
@@ -64,7 +68,7 @@ It can easily manage the server through the Web terminal, improving the operatio
 
 > The docker image is officially released by aaPanel
 
-Maintained by: [aaPanel](https://www.aapanel.com)
+Maintained by: [krisna112](https://github.com/krisna112)
 
 
 
