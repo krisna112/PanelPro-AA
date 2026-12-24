@@ -3478,6 +3478,16 @@ class panelPlugin:
             try:
                 headers_total_size = int(download_res.headers['File-size'])
             except:
+                # Ocean Panel: the cloud plugin API can refuse this panel
+                # (local Pro install without cloud-side authorization returns
+                # HTTP 400 "You not have authorization ..."). Before giving up,
+                # fall back to the official node mirror which serves the stock
+                # plugin package without authentication.
+                source_file = self.__download_plugin_from_source(
+                    upgrade_plugin_name)
+                if source_file and os.path.exists(source_file):
+                    cache.set(pkey, '1/1/1', 3600)
+                    return source_file
                 try:
                     if json.loads(download_res.text):
                         return download_res.json()
@@ -3537,6 +3547,89 @@ class panelPlugin:
                 if not cache.get(pkey): break
             return ''
         return filename
+
+    # Ocean Panel: source mirror fallback download
+    def __download_plugin_from_source(self, upgrade_plugin_name):
+        '''
+            @name Download the plugin package from the official node mirror
+                when the cloud plugin API refuses it (local Pro panel without
+                cloud-side authorization). The mirror serves the stock package
+                openly at install/plugin/{name}/{name}.zip plus info.json and
+                install.sh; the v2 installer needs both metadata files inside
+                the archive, so they are injected when missing.
+            @param upgrade_plugin_name<string> plugin name
+            @return string saved zip path, or False on failure
+        '''
+        import zipfile
+        import io
+
+        filename = '{}/{}.zip'.format(self.__tmp_path, upgrade_plugin_name)
+        if not os.path.exists(self.__tmp_path):
+            os.makedirs(self.__tmp_path, 384)
+
+        node_list = getattr(public, 'NODES_CONFIG', {}).get(
+            'download_base', [])
+        if not node_list:
+            node_list = ['https://node.aapanel.com']
+
+        for node_base in node_list:
+            try:
+                zip_url = '{}/install/plugin/{}/{}.zip'.format(
+                    node_base, upgrade_plugin_name, upgrade_plugin_name)
+                zip_res = requests.get(zip_url, timeout=(30, 600))
+                if zip_res.status_code != 200 or not zip_res.content:
+                    continue
+                if zip_res.content[:2] != b'PK':
+                    continue
+
+                extra_files = {}
+                for extra_name in ['info.json', 'install.sh']:
+                    try:
+                        extra_res = requests.get(
+                            '{}/install/plugin/{}/{}'.format(
+                                node_base, upgrade_plugin_name, extra_name),
+                            timeout=60)
+                        if extra_res.status_code == 200 and extra_res.content:
+                            extra_files[extra_name] = extra_res.content
+                    except Exception:
+                        pass
+
+                if not extra_files:
+                    with open(filename, 'wb') as zip_f:
+                        zip_f.write(zip_res.content)
+                else:
+                    src_zip = zipfile.ZipFile(io.BytesIO(zip_res.content))
+                    top_dir = upgrade_plugin_name
+                    for entry_name in src_zip.namelist():
+                        if '/' in entry_name:
+                            top_dir = entry_name.split('/')[0]
+                            break
+                    out_buf = io.BytesIO()
+                    dst_zip = zipfile.ZipFile(
+                        out_buf, 'w', zipfile.ZIP_DEFLATED)
+                    for item in src_zip.infolist():
+                        if item.filename in (
+                                'info.json', 'install.sh',
+                                top_dir + '/info.json',
+                                top_dir + '/install.sh'):
+                            continue
+                        dst_zip.writestr(item, src_zip.read(item.filename))
+                    for extra_name, extra_body in extra_files.items():
+                        dst_zip.writestr(top_dir + '/' + extra_name,
+                                         extra_body)
+                    dst_zip.close()
+                    src_zip.close()
+                    with open(filename, 'wb') as zip_f:
+                        zip_f.write(out_buf.getvalue())
+
+                public.print_log(
+                    '[OCEANPANEL] plugin [{}] package downloaded from source '
+                    'mirror {}'.format(upgrade_plugin_name, node_base))
+                return filename
+            except Exception:
+                continue
+
+        return False
 
     # 获取插件安装包下载进度
     def __get_download_speed(self, upgrade_plugin_name):
