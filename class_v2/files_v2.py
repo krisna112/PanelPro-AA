@@ -5,7 +5,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import pathlib
 from base64 import b64encode
@@ -4969,7 +4969,7 @@ CREATE TABLE index_tb(
     def restore_website(self, args):
         """
             @name 恢复站点文件
-            @author zhwen<zhw@aapanel.com>
+            @author krisna112
             @parma file_name 备份得文件名
             @parma site_id 网站id
         """
@@ -4980,7 +4980,7 @@ CREATE TABLE index_tb(
     def get_progress(self, args):
         """
             @name 获取进度日志
-            @author zhwen<zhw@aapanel.com>
+            @author krisna112
         """
         import panel_restore_v2 as panel_restore
         pr = panel_restore.panel_restore()

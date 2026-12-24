@@ -5,7 +5,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 
 # -------------------------------------------------------------------
@@ -22,7 +22,7 @@ _level = 1                                  # 风险级别： 1.提示(低)  2.�
 _date = '2020-08-05'                        # 最后更新时间
 _ignore = os.path.exists("data/warning/ignore/sw_waf_install.pl")
 _tips = [
-    "It is recommended to install a WAF firewall, such as: Pagoda Nginx Firewall, Pagoda Apache Firewall, Nginx Free Firewall, etc.",
+    "It is recommended to install a WAF firewall, such as: Ocean Panel Nginx Firewall, Ocean Panel Apache Firewall, Nginx Free Firewall, etc.",
     "Note: Only one type of WAF firewall can be installed. Installing too many WAF firewalls may cause your website to be abnormal and increase unnecessary server overhead"
     ]
 

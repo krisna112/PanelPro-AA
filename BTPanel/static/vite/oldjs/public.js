@@ -2692,7 +2692,7 @@ function ajaxSetup() {
 				error_key = 'We need to make sure this has a favicon so that the debugger does';
 				error_find = jqXHR.responseText.indexOf(error_key);
 				if (jqXHR.status == 500 && (jqXHR.responseText.indexOf('An error occurred while the panel was running') != -1 || error_find != -1)) {
-					// if(jqXHR.responseText.indexOf('请先绑定宝塔帐号!') != -1){
+					// if(jqXHR.responseText.indexOf('请先绑定Ocean Panel!') != -1){
 					// 	bt.pub.bind_btname(function(){
 					// 		window.location.reload();
 					// 	});
@@ -2711,7 +2711,7 @@ function ajaxSetup() {
 						<ul class="help-info-text">\
 							<li style="list-style: none;"><b>很抱歉，面板运行时意外发生错误，请尝试按以下顺序尝试解除此错误：</b></li>\
 							<li style="list-style: none;">1、在[首页]右上角点击修复面板，并退出面板重新登录。</li>\
-							<li style="list-style: none;">2、如上述尝试未能解除此错误，请截图此窗口到宝塔论坛发贴寻求帮助, 论坛地址：<a class="btlink" href="https://www.bt.cn/bbs" target="_blank">https://www.bt.cn/bbs</a></li>\
+							<li style="list-style: none;">2、如上述尝试未能解除此错误，请截图此窗口到Ocean Panel论坛发贴寻求帮助, 论坛地址：<a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">https://github.com/krisna112/PanelPro-AA</a></li>\
 						</ul>\
 					</div>';
 					} else {
@@ -4334,7 +4334,7 @@ function loginActivity() {
 			// 验证邮件发送成功页面
 			'<div id="mailboxPag" style="display:none">' +
 			'<p style="font-size:25px; margin: 0 0 20px 0; font-weight: bold; word-break: break-all;">The verification email has been <br />sent to: <span class="email" style="text-decoration: underline; text-underline-offset: 7px;">aaaaaaaaaaaaaaaaaaaaaaaaaaaa@aaaaaaaaaaaaaa.com</span></p>' +
-			'<p style="font-size:16px; margin: 20px 0 50px 0;">If you cannot receive the verification email, please use your registered email to contact: <span style="text-decoration: underline;">support@aapanel.com</span></p>' +
+			'<p style="font-size:16px; margin: 20px 0 50px 0;">If you cannot receive the verification email, please use your registered email to contact: <span style="text-decoration: underline;">https://github.com/krisna112/PanelPro-AA/issues</span></p>' +
 			'<div>' +
 			'<button id="verified" style="width:200px; font-size:14px; background-color: #20a53a; border-color: transparent; height: 40px; cursor: pointer; color: #fff; border: none; border-radius: 2px;">I have verified</button>' +
 			'<button id="resend" style="width:100px; font-size:14px; background-color: #ffffff; border: 1px solid #20a53a; height: 40px; cursor: pointer; color: #20a53a; border-radius: 2px; margin-left:20px;">Resend</button>' +
@@ -6311,7 +6311,7 @@ function MessageChannelSettings() {
                                 <ul class="help-info-text c7" style="margin-top: 315px;">\
                                     <li>ID: Your telegram user ID</li>\
                                     <li>Token: Your telegram bot token </li>\
-                                    <li>e.g: [ 12345677:AAAAAAAAA_a0VUo2jjr__CCCCDDD ] <a class="btlink" href="https://www.aapanel.com/forum/d/5115-how-to-add-telegram-to-panel-notifications" target="_blank" rel="noopener"> Help</a></li>\
+                                    <li>e.g: [ 12345677:AAAAAAAAA_a0VUo2jjr__CCCCDDD ] <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank" rel="noopener"> Help</a></li>\
                                 </ul>\
 							</div>\
 						</div>\
@@ -7006,7 +7006,7 @@ function renderTelegramConfigView(data) {
 					<ul class="help-info-text c7" style="position: absolute; left: 40px; bottom: 20px;">\
 						<li>ID: Your telegram user ID</li>\
 						<li>Token: Your telegram bot token</li>\
-						<li>e.g: [ 12345677:AAAAAAAAA_a0VUo2jjr__CCCCDDD ] <a class="btlink" href="https://www.aapanel.com/forum/d/5115-how-to-add-telegram-to-panel-notifications" target="_blank" rel="noopener">Help</a></li>\
+						<li>e.g: [ 12345677:AAAAAAAAA_a0VUo2jjr__CCCCDDD ] <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank" rel="noopener">Help</a></li>\
 					</ul>\
 				</div>\
 			</div>',

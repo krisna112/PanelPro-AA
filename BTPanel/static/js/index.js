@@ -1272,7 +1272,7 @@ var index = {
 			} else {
 				$('.bind-weixin a').attr('href', 'javascript:;');
 				$('.bind-weixin a').click(function () {
-					bt.msg({ msg: '请先绑定宝塔账号!', icon: 2 });
+					bt.msg({ msg: '请先绑定Ocean Panel!', icon: 2 });
 				});
 			}
 		});
@@ -1302,7 +1302,7 @@ var index = {
 				}
 				// if (rdata.msg.is_beta === 1) {
 				//     $('#btversion').prepend('<span style="margin-right:5px;">Beta</span>');
-				//     $('#btversion').append('<a class="btlink" href="https://www.bt.cn/bbs/forum-39-1.html" target="_blank">  ['+lan.index.find_bug_reward+']</a>');
+				//     $('#btversion').append('<a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">  ['+lan.index.find_bug_reward+']</a>');
 				// }
 			}, false);
 		}, 70);
@@ -1873,7 +1873,7 @@ var index = {
 					'</div>\
 								<div class="sub_title">' +
 					lan.index.last_version +
-					'<a href="https://www.aapanel.com/forum/d/9-aapanel-linux-panel-6-1-5-installation-tutorial/36" target="_blank" class="btlink" title="' +
+					'<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="btlink" title="' +
 					lan.index.check_version_log +
 					'">' +
 					lan.index.bt_linux +
@@ -1927,7 +1927,7 @@ var index = {
 							<div class="update_version">\
 								<span>' +
 					lan.index.this_version +
-					'<a href="https://www.aapanel.com/forum/d/9-aapanel-linux-panel-6-1-5-installation-tutorial/36" target="_blank" class="btlink" title="' +
+					'<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="btlink" title="' +
 					lan.index.check_this_version_log +
 					'">' +
 					lan.index.bt_linux +

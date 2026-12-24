@@ -114,7 +114,7 @@
 			"index_2": "Deskripsi format:",
 			"index_3": "Format batch: Domain {'|'} Judul Situs Web {'|'} Akun Admin {'|'} Kata Sandi Admin {'|'} Awalan",
 			"index_4": "Format domain: Mendukung banyak domain, dipisahkan dengan koma (misalnya: a.com,b.com)",
-			"index_7": "misalnya oceanpanel.com{'|'}blog saya{'|'}admin{'|'}pass123456{'|'}wp_",
+			"index_7": "misalnya example.com{'|'}blog saya{'|'}admin{'|'}pass123456{'|'}wp_",
 			"index_5": "Satu situs per baris. Jika kata sandi kosong, sistem secara otomatis akan menghasilkan kata sandi yang kuat.",
 			"index_6": "Jika Anda menyetel awalan wp_, sistem akan secara otomatis menghasilkan akhiran acak.",
 			"index_8": "Silakan masukkan data kumpulan",

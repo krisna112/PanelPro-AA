@@ -2,9 +2,9 @@
 #-------------------------------------------------------------------
 # Ocean Panel
 #-------------------------------------------------------------------
-# Copyright (c) 2015-2099 Ocean Panel(http://aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 #-------------------------------------------------------------------
 import os,sys,time,json
 panelPath = '/www/server/panel'

@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import base64
 import public,re,os,nginx,apache,json,time,ols

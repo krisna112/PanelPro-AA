@@ -2,9 +2,9 @@
 # +-------------------------------------------------------------------
 # | Ocean Panel Windows面板
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 Ocean Panel(https://www.bt.cn) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import sys, os, time, json, re, psutil
 

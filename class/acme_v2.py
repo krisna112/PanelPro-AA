@@ -68,7 +68,7 @@ class acme_v2:
     _bits = 2048
     _acme_timeout = 30
     _dns_class = None
-    _user_agent = "BaoTa/1.0 (+https://www.aapanel.com)"
+    _user_agent = "OceanPanel/1.0"
     _replay_nonce = None
     _verify = False
     _digest = "sha256"

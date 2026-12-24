@@ -7,7 +7,7 @@
 # Author: wpl <wpl@bt.cn>
 # -------------------------------------------------------------------
 
-# 堡塔面板云安全检测-检测项：
+# Ocean Panel面板云安全检测-检测项：
 # 1. 恶意文件检测[支持]
 # 2. 首页风险[支持]
 # 3. 网站漏洞扫描[支持]
@@ -4143,7 +4143,7 @@ class main(projectBase):
             # public.print_log("获取安全动态失败: {}".format(str(e)))
             return public.return_message(-1,0,{'events': []})
 
-    # 此处重构原宝塔忽略文件：取消误报上传，支持批量忽略
+    # 此处重构原Ocean Panel忽略文件：取消误报上传，支持批量忽略
     def ignore_file(self, get):
         """
         * @description: 从检测日志中删除文件条目，并将其当前MD5添加到忽略列表以供后续扫描跳过。

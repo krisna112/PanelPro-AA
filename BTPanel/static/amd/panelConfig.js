@@ -449,7 +449,7 @@ define(['require', 'exports', './snabbdom', './configMixin'], function (require,
 										},
 										template: function () {
 											var lineWidth = '125px',
-												helpHref = 'https://www.aapanel.com/forum/d/482-api-interface-tutorial';
+												helpHref = 'https://github.com/krisna112/PanelPro-AA';
 											return (0, snabbdom_1.jsx)(
 												'div',
 												{ class: this.$class('bt-form'), style: this.$style('padding: 15px 25px;') },

@@ -3,9 +3,9 @@
 # +-------------------------------------------------------------------
 # | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2099 宝塔(http://www.aapanel.com) All rights reserved.
+# | Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 
 import random, math

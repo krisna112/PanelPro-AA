@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # | Author: lx
 # | 消息通道邮箱模块
 # +-------------------------------------------------------------------
@@ -125,7 +125,7 @@ class mail_msg:
                 self.__mail_config['receive'] = []
             self.__mail_config['receive'].append(mail_address)
 
-        ret = self.send_msg("宝塔测试邮件")
+        ret = self.send_msg("Ocean Panel测试邮件")
         if ret['status']:
 
             if ret['success'] <= 0:

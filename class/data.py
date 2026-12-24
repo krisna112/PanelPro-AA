@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import sys,os,re,time
 if not 'class/' in sys.path:

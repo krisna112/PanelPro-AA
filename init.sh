@@ -360,19 +360,16 @@ case "$1" in
                 ipv6_address=""
                 if [ "$address" = "" ];then
                        
-                    ipv4_address=$(curl -4 -sS --connect-timeout 6 -m 8 https://www.aapanel.com/api/common/getClientIP 2>/dev/null)
+                    ipv4_address=$(curl -4 -sS --connect-timeout 6 -m 8 https://ifconfig.me 2>/dev/null)
                     if [ -z "${ipv4_address}" ];then
-                        ipv4_address=$(curl -4 -sS --connect-timeout 6 -m 8 https://ifconfig.me 2>/dev/null)
-                        if [ -z "${ipv4_address}" ];then
-                            ipv4_address=$(curl -4 -sS --connect-timeout 6 -m 8 https://www.bt.cn/Api/getIpAddress 2>/dev/null)
-                        fi
+                        ipv4_address=$(curl -4 -sS --connect-timeout 6 -m 8 https://api.ipify.org 2>/dev/null)
                     fi
                     IPV4_REGEX="^([0-9]{1,3}\.){3}[0-9]{1,3}$"
                     if ! [[ $ipv4_address =~ $IPV4_REGEX ]]; then
                             ipv4_address=""
                     fi
                     
-                    ipv6_address=$(curl -6 -sS --connect-timeout 6 -m 8 https://www.aapanel.com/api/common/getClientIP 2>/dev/null)
+                    ipv6_address=$(curl -6 -sS --connect-timeout 6 -m 8 https://ifconfig.me 2>/dev/null)
                     # IPV6_REGEX="^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$"
                     IPV6_REGEX="^([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}$"
                     if ! [[ $ipv6_address =~ $IPV6_REGEX ]]; then

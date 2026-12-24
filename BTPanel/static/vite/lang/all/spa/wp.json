@@ -251,7 +251,7 @@
 	"4c9c0eb283eda5aa5c4a8c8c86df15eb": "Descripción del formato:",
 	"d36103913ac2fe791d17be0fa8d69d49": "Formato por lotes: Dominio {'|'} Título del sitio web {'|'} Cuenta de administrador {'|'} Contraseña de administrador {'|'} Prefijo",
 	"9ffd4c6ccbafc6c32a32ff354808e4bb": "Formato de dominio: admite múltiples dominios, separados por comas (por ejemplo: a.com,b.com)",
-	"94ba5b2e80d63c99f45adfba8485afe8": "por ej. oceanpanel.com{'|'}mi blog{'|'}admin{'|'}contraseña123456{'|'}wp_",
+	"94ba5b2e80d63c99f45adfba8485afe8": "por ej. example.com{'|'}mi blog{'|'}admin{'|'}contraseña123456{'|'}wp_",
 	"decac45ddce192fc04d7a8143151b5b5": "Un sitio por línea. Si la contraseña está vacía, el sistema generará automáticamente una contraseña segura.",
 	"7d334a13bf3e93e8eff7d4c344b79ac9": "Si configura el prefijo wp_, el sistema generará automáticamente un sufijo aleatorio.",
 	"8329ddd883c86d197cd5c890ed4b379a": "Por favor ingrese los datos del lote",

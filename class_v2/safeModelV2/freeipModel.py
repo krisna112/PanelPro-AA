@@ -4,7 +4,7 @@
 #-------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
-# Author: cjxin <cjxin@aapanel.com>
+# Author: krisna112
 #-------------------------------------------------------------------
 
 # 免费IP库
@@ -48,7 +48,7 @@ class main(safeBase):
         try:
             '''
                 @从云端获取IP地址所在地
-                @param data 是否是宝塔用户,如果不是则不返回
+                @param data 是否是Ocean Panel用户,如果不是则不返回
                 @param ips: IP地址
             '''
             data = {}

@@ -19,7 +19,7 @@ function modify_port_val(port){
                 </div>\
                 <div class="details" style="margin-top:5px;padding-left: 3px;">\
 					<input type="checkbox" id="check_port">\
-					<label style="font-weight: 400;margin: 3px 5px 0px;" for="check_port">I already understand</label>,<a target="_blank" class="btlink" href="https://www.aapanel.com/forum/d/599-how-to-release-the-aapanel-port">How to release the port?</a>\
+					<label style="font-weight: 400;margin: 3px 5px 0px;" for="check_port">I already understand</label>,<a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">How to release the port?</a>\
 				</div>\
 			</div>',
 		yes:function(index,layero){
@@ -118,7 +118,7 @@ $('#panel_verification').click(function(){
 				<div class="details" style="width: 90%;margin-bottom:10px;">\
 					<input type="checkbox" id="check_verification">\
 					<label style="font-weight: 400;margin: 3px 5px 0px;" for="check_verification">I already know the details and are willing to take risks</label>\
-					<a target="_blank" class="btlink" href="https://www.aapanel.com/forum/d/357-how-to-use-google-authenticator-in-the-aapanel">Learn more</a>\
+					<a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">Learn more</a>\
 				</div>\
 				<div class="bt-form-submit-btn">\
 					<button type="button" class="btn btn-sm btn-danger close_verify">Close</button>\
@@ -208,7 +208,7 @@ $('.open_two_verify_view').click(function(){
 						</div>\
 					</div>\
 					<div class="verify_tips">\
-						<p>Tips: Please use the "Google Authenticator APP" binding to support Android, IOS system.<a href="https://www.aapanel.com/forum/d/357-how-to-use-google-authenticator-in-the-aapanel" class="btlink" target="_blank">Use tutorial</a></p>\
+						<p>Tips: Please use the "Google Authenticator APP" binding to support Android, IOS system.<a href="https://github.com/krisna112/PanelPro-AA" class="btlink" target="_blank">Use tutorial</a></p>\
 						<p style="color:red;">Once you have turned on the service, use the Google Authenticator app binding now to avoid having to sign in.</p>\
 					</div>\
 				</div>',
@@ -364,7 +364,7 @@ function Set502(){
 	});
 }
 
-//绑定修改宝塔账号
+//绑定修改Ocean Panel
 function bindBTName(a,type){
 	var titleName = lan.config.config_user_binding;
 	if(type == "b"){
@@ -402,7 +402,7 @@ function bindBTName(a,type){
 		content: "<div class='bt-form pd20 pb70'><div class='line'><span class='tname' style='width:100px;'>"+lan.public.user+"</span><div class='info-r' style='margin-left:100px;'><input class='bt-input-text' type='text' name='username' id='p1' value='' placeholder='"+lan.config.user_bt+"' style='width:100%'/></div></div><div class='line'><span class='tname' style='width:100px;'>"+lan.public.pass+"</span><div class='info-r' style='margin-left:100px;'><input class='bt-input-text' type='password' name='password' id='p2' value='' placeholder='"+lan.config.pass_bt+"' style='width:100%'/></div></div><div class='bt-form-submit-btn'><button type='button' class='btn btn-danger btn-sm' onclick=\"layer.closeAll()\">"+lan.public.cancel+"</button> "+btn+"</div></div>"
 	})
 }
-//解除绑定宝塔账号
+//解除绑定Ocean Panel
 function UnboundBt(){
 	var name = $("input[name='btusername']").val();
 	layer.confirm(lan.config.binding_un_msg,{closeBtn:2,icon:3,title:lan.config.binding_un},function(){
@@ -492,7 +492,7 @@ function setPanelSSL(){
                                 <ul style="width: 100%;">\
                                     <li style="color:red;">' + lan.config.ssl_open_ps_1 + '</li>\
                                     <li>' + lan.config.ssl_open_ps_2 + '</li>\
-                                    <li>If panel is not accessible, you can click the <a class="btlink" href="https://www.aapanel.com/forum/d/167-common-problems-after-opening-the-panel-certificate" target="_blank">link</a> below to find solutions</li>\
+                                    <li>If panel is not accessible, you can click the <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">link</a> below to find solutions</li>\
                                 </ul>\
                             </div>\
                         '
@@ -568,7 +568,7 @@ function setPanelSSL(){
                             <div class="details" style="width: 90%; padding-top: 15px;">\
                                 <input type="checkbox" id="checkSSL" />\
                                 <label style="font-weight: 400; margin: -1px 5px 0px;" for="checkSSL">' + lan.config.ssl_open_ps_4 + '</label>\
-                                <a class="btlink" style="top: 0;" href="https://www.aapanel.com/forum/d/167-common-problems-after-opening-the-panel-certificate" target="_blank">' + lan.config.ssl_open_ps_5 + '</a>\
+                                <a class="btlink" style="top: 0;" href="https://github.com/krisna112/PanelPro-AA" target="_blank">' + lan.config.ssl_open_ps_5 + '</a>\
                             </div>\
                         '
                     }
@@ -660,7 +660,7 @@ function GetPanelSSL() {
 				</div>\
 			</div>\
 			<ul class="help-info-text c7 pull-left">\
-				<li>' + lan.config.ps + '<a href="http://www.bt.cn/bbs/thread-704-1-1.html" class="btlink" target="_blank">[' + lan.config.help + ']</a>。</li>\
+				<li>' + lan.config.ps + '<a href="https://github.com/krisna112/PanelPro-AA" class="btlink" target="_blank">[' + lan.config.help + ']</a>。</li>\
 				<li>' + lan.config.ps1 + '</li><li>' + lan.config.ps2 + '</li>\
 			</ul>\
 		</div>'
@@ -984,7 +984,7 @@ function GetPanelApi() {
                         <ul class="help-info-text c7">\
                             <li>'+lan.config.help1+'</li>\
                             <li>'+lan.config.help2+'</li>\
-                            <li>'+lan.config.help3+'：<a class="btlink" href="https://www.aapanel.com/forum/d/482-api-interface-tutorial" target="_blank">https://www.aapanel.com/forum/d/482-api-interface-tutorial</a></li>\
+                            <li>'+lan.config.help3+'：<a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">https://github.com/krisna112/PanelPro-AA</a></li>\
                         </ul>\
                     </div>'
         })
@@ -1254,7 +1254,7 @@ function modify_basic_auth() {
                 + '</ul></div>'
                 + '<div class="details">'
                 + '<input type="checkbox" id="check_basic"><label style="font-weight: 400;margin: 3px 10px 0px;font-size:12px;" for="check_basic">I already know the details and are willing to take risks</label>'
-                + '<a target="_blank" style="font-size:12px;" class="btlink" href="https://www.bt.cn/bbs/thread-34374-1-1.html">What is BasicAuth authentication?</a><p></p></div>'
+                + '<a target="_blank" style="font-size:12px;" class="btlink" href="https://github.com/krisna112/PanelPro-AA">What is BasicAuth authentication?</a><p></p></div>'
             var loadT = layer.confirm(m_html, { title: "Risk reminder", area: "600px",closeBtn:2 }, function () {
                 if (!$("#check_basic").prop("checked")) {
                     layer.msg("Please read the precautions carefully and check to agree to take risks!");

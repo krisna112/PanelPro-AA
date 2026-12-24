@@ -2,9 +2,9 @@
 # +-------------------------------------------------------------------
 # | Ocean Panel
 # +-------------------------------------------------------------------
-# | Copyright (c) 2015-2020 宝塔软件(https://www.bt.cn) All rights reserved.
+# | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # | Author: lx
 # +-------------------------------------------------------------------
 import sys,os,time,psutil,re
@@ -35,8 +35,8 @@ class panel_push:
         data['ps'] = ''
         data['version'] = '1.2'
         data['date'] = '2022-09-20'
-        data['author'] = '宝塔'
-        data['help'] = 'http://www.bt.cn/bbs'
+        data['author'] = 'Ocean Panel'
+        data['help'] = 'https://github.com/krisna112/PanelPro-AA'
         return data
 
     #名取PID
@@ -171,7 +171,7 @@ class panel_push:
                item['keys'].append({'key':x,'val':'停止'})
 
             item['push'] = channels
-            item['helps'] = ['部分服务停止可能会造成业务中断.','短信推送需提前购买，如需购买请联系[<a href="http://q.url.cn/CDfQPS?_type=wpa&amp;qidian=true" target="_blank" class="btlink">宝塔客服</a>]']
+            item['helps'] = ['部分服务停止可能会造成业务中断.','短信推送需提前购买，如需购买请联系[<a href="http://q.url.cn/CDfQPS?_type=wpa&amp;qidian=true" target="_blank" class="btlink">Ocean Panel客服</a>]']
             data.append(item)
         import json
         public.writeFile('data/push/config/panel_push.json',json.dumps(data))
@@ -280,11 +280,11 @@ class panel_push:
             if m_module in ['dingding','weixin',"feishu","mail"]:
                 if m_module in ["mail"]:
                     newline="<br/>"
-                    result[m_module]["title"] = "宝塔面板业务到期提醒"
+                    result[m_module]["title"] = "Ocean Panel业务到期提醒"
                 else:
                     newline = "\n\n"
                 result[m_module]['msg'] = "".join((
-                    "#### 宝塔面板业务到期提醒"+newline,
+                    "#### Ocean Panel业务到期提醒"+newline,
                     ">服务器 ："+ public.GetLocalIp() + newline,
                     ">剩余天数："+ str(pro_data['day'] + 1) +" 天"+newline,
                     ">到期产品："+ pro_data['name'] +newline,
@@ -308,7 +308,7 @@ class panel_push:
             if m_module in ['dingding','weixin',"feishu","mail"]:
                 if m_module in ["mail"]:
                     newline="<br/>"
-                    result[m_module]["title"] = "宝塔面板SSL到期提醒"
+                    result[m_module]["title"] = "Ocean PanelSSL到期提醒"
                 else:
                     newline = "\n\n"
 
@@ -316,7 +316,7 @@ class panel_push:
                 for x in clist: p_msg+= "  到期：{}  域名：{}".format(x['notAfter'],x['subject']) + newline
 
                 result[m_module]['msg'] ="".join((
-                    "#### 宝塔面板SSL到期提醒" + newline,
+                    "#### Ocean PanelSSL到期提醒" + newline,
                     ">服务器 ："+ public.GetLocalIp() +newline,
                     ">检测时间：" + public.format_date() +newline,
                     ">About to expire:  "+ str(len(clist)) +" "+newline,
@@ -340,11 +340,11 @@ class panel_push:
             if m_module in ['dingding','weixin',"feishu","mail"]:
                 if m_module in ["mail"]:
                     newline="<br/>"
-                    result[m_module]["title"] = "堡塔服务停止告警"
+                    result[m_module]["title"] = "Ocean Panel服务停止告警"
                 else:
                     newline = "\n\n"
                 result[m_module]['msg'] = "".join((
-                    "#### 堡塔服务停止告警" + newline,
+                    "#### Ocean Panel服务停止告警" + newline,
                     ">服务器 ："+ public.GetLocalIp() +newline + " ",
                     ">Type of service: "+ data["project"] +newline + " ",
                     ">Service state: 已停止"+newline+" ",

@@ -4,7 +4,7 @@
 #-------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 #-------------------------------------------------------------------
 import public
 import os
@@ -2320,7 +2320,7 @@ class panelPlugin:
                 data = json.loads(public.ReadFile(p_info).decode('utf-8-sig'))
             data['size'] = public.get_path_size(tmp_path)
             if not 'author' in data: data['author'] = public.lang("Unknown")
-            if not 'home' in data: data['home'] = 'https://www.bt.cn/bbs/forum-40-1.html'
+            if not 'home' in data: data['home'] = 'https://github.com/krisna112/PanelPro-AA'
 
             plugin_path = '/www/server/panel/plugin/' + data['name'] + '/info.json'
             data['old_version'] = '0'

@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import time,public,db,os,sys,json,re,shutil
 os.chdir('/www/server/panel')

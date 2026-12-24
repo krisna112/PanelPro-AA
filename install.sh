@@ -60,7 +60,7 @@ GetSysInfo() {
     echo -e ${SYS_VERSION}
     echo -e Bit:${SYS_BIT} Mem:${MEM_TOTAL}M Core:${CPU_INFO}
     echo -e ${SYS_INFO}
-    echo -e "Please screenshot above error message and post forum forum.aapanel.com or send email: support@aapanel.com for help"
+    echo -e "Please screenshot the error above and open an issue: https://github.com/krisna112/PanelPro-AA/issues"
 }
 
 
@@ -114,8 +114,7 @@ Little_tail() {
     # echo "$text"
     system="$text"
 
-    curl -o /dev/null -fsSLk --connect-time 10 "https://www.aapanel.com/api/setupCount/setupPanelFailed?type=Linux&os=${system}&errmsg=${url_err_msg}" >/dev/null 2>&1
-
+    return
 }
 
 Red_Error() {
@@ -1688,7 +1687,7 @@ Use_self_signed_certificate() {
 
     # Create a self-signed root certificate
     openssl req -x509 -new -nodes -key ${SSL_path}/privateKey.pem -sha256 -days 3650 -out ${SSL_path}/certificate.pem \
-    -subj "/C=US/ST=State/L=City/O=aapanel.com/OU=aapanel.com/CN=*.aapanel.com" -nodes
+    -subj "/C=US/ST=State/L=City/O=Ocean Panel/OU=Panel/CN=localhost" -nodes
     
     # Use random password
     # SSL_password=$(cat /dev/urandom | head -n 16 | md5sum | head -c 16)
@@ -1886,19 +1885,16 @@ Get_Ip_Address() {
 
     ipv4_address=""
     ipv6_address=""
-    ipv4_address=$(curl -4 -sS --connect-timeout 10 -m 15 https://www.aapanel.com/api/common/getClientIP 2>&1)
+    ipv4_address=$(curl -4 -sS --connect-timeout 10 -m 15 https://ifconfig.me 2>&1)
     if [ -z "${ipv4_address}" ];then
-            ipv4_address=$(curl -4 -sS --connect-timeout 10 -m 15 https://ifconfig.me 2>&1)
-            if [ -z "${ipv4_address}" ];then
-                ipv4_address=$(curl -4 -sS --connect-timeout 10 -m 15 https://www.bt.cn/Api/getIpAddress 2>&1)
-            fi
+            ipv4_address=$(curl -4 -sS --connect-timeout 10 -m 15 https://api.ipify.org 2>&1)
     fi
     IPV4_REGEX="^([0-9]{1,3}\.){3}[0-9]{1,3}$"
     if ! [[ $ipv4_address =~ $IPV4_REGEX ]]; then
             ipv4_address=""
     fi
     
-    ipv6_address=$(curl -6 -sS --connect-timeout 10 -m 15 https://www.aapanel.com/api/common/getClientIP 2>&1)
+    ipv6_address=$(curl -6 -sS --connect-timeout 10 -m 15 https://ifconfig.me 2>&1)
     # IPV6_REGEX="^([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$"
     IPV6_REGEX="^([0-9a-fA-F]{0,4}:){1,7}[0-9a-fA-F]{0,4}$"
     if ! [[ $ipv6_address =~ $IPV6_REGEX ]]; then
@@ -1935,7 +1931,6 @@ Get_Ip_Address() {
     fi
 }
 Setup_Count() {
-    curl -sSk --connect-timeout 10 -m 60 https://www.aapanel.com/api/setupCount/setupPanel?o=$1 >/dev/null 2>&1
     if [ "$1" != "" ]; then
         echo $1 >/www/server/panel/data/o.pl
         cd /www/server/panel
@@ -1982,7 +1977,7 @@ echo "
 +----------------------------------------------------------------------
 | Ocean Panel FOR CentOS/Ubuntu/Debian
 +----------------------------------------------------------------------
-| Copyright © 2015-2099 BT-SOFT(https://www.aapanel.com) All rights reserved.
+| Copyright © 2015-2099 Ocean Panel All rights reserved.
 +----------------------------------------------------------------------
 | The WebPanel URL will be https://SERVER_IP:$panelPort when installed.
 +----------------------------------------------------------------------

@@ -2271,7 +2271,7 @@ var site = {
                       <li>Analyzed log data contains intercepted requests</li>\
                       <li>By default, the last scan data is displayed (if not, please click log scan)</li>\
                       <li>If the log file is too large, scanning may take a long time, please be patient</li>\
-                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
+                      <li><a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
                       </ul>';
 					$('#bt_site_table table thead th:eq(9)>span').css({ width: '42px', display: 'initial' }); //设置扫描th大小
 					//追加tips并设置样式
@@ -4990,7 +4990,7 @@ var site = {
 							bt.render_help([
 								'It takes some time to resolve the domain name to take effect. After completing all the resolution operations, please wait 1 minute before clicking the verification button.',
 								'You can manually verify whether the domain name resolution is effective through CMD commands: nslookup -q=txt ' + acme_txt + res.auths[0].domain.replace('*.', ''),
-								'If you are using Pagoda Cloud Resolution Plugin, Alibaba Cloud DNS, DnsPod as DNS, you can use the DNS interface to automatically resolve',
+								'If you are using Ocean Panel Cloud Resolution Plugin, Alibaba Cloud DNS, DnsPod as DNS, you can use the DNS interface to automatically resolve',
 							])
 						);
 					});
@@ -5544,7 +5544,7 @@ var site = {
 														var _form_data = bt.render_form_line(datas[i]);
 														_html.append(_form_data.html);
 														var _other =
-															bt.os == 'Linux' && i == 0 ? '<span>Rewrite rule converter：<a href="https://www.bt.cn/Tools" target="_blank" style="color:#20a53a">Apache to Nginx</a></span>' : '';
+															bt.os == 'Linux' && i == 0 ? '<span>Rewrite rule converter：<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" style="color:#20a53a">Apache to Nginx</a></span>' : '';
 														_html.find('.info-r').append(_other);
 														clicks = clicks.concat(_form_data.clicks);
 													}
@@ -6342,7 +6342,7 @@ var site = {
 					_html.append(_form_data.html);
 					var _other =
 						bt.os == 'Linux' && i == 0
-							? '<span>' + lan.site.rewrite_change_tools + '：<a href="https://www.bt.cn/Tools" target="_blank" style="color:#20a53a">' + lan.site.ap_change_ng + '</a></span>'
+							? '<span>' + lan.site.rewrite_change_tools + '：<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" style="color:#20a53a">' + lan.site.ap_change_ng + '</a></span>'
 							: '';
 					_html.find('.info-r').append(_other);
 					clicks = clicks.concat(_form_data.clicks);
@@ -8047,7 +8047,7 @@ var site = {
                       <li>Analyzed log data contains intercepted requests</li>\
                       <li>By default, the last scan data is displayed (if not, please click log scan)</li>\
                       <li>If the log file is too large, scanning may take a long time, please be patient</li>\
-                      <li><a class="btlink" href="https://www.aapanel.com/forum/d/3351-nginx-waf-instructions" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
+                      <li><a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">Ocean Panel WAF</a> can effectively block such attacks</li>\
                       </ul>';
 
 							robj.append(analyes_log_btn + '<div class="analyse_log_table"></div>' + analyse_help);
@@ -9142,7 +9142,7 @@ var site = {
 				);
 			}
 
-			// 申请宝塔证书
+			// 申请Ocean Panel certificate
 			function apply_bt_certificate() {
 				var html = '';
 				var domains = [];
@@ -9162,7 +9162,7 @@ var site = {
 						'<form class="bt_form perfect_ssl_info free_ssl_info" onsubmit="return false;">\
 							<div class="warning_info mb20" style="display: flex;height: 60px;align-items: center;">\
 								<span class="glyphicon glyphicon-alert" style="color: #a94442; margin-right: 10px;"></span>\
-								<div>提示：尊敬的用户您好，感谢您对宝塔免费SSL证书的支持，由于证书签发机制的调整，我们的免费SSL证书签发将于<b>2023年12月31日</b>进行下架，<a target="_blank" class="btlink" href="https://www.trustasia.com/view-free-ssl-one-year-adjustment-announcement/">查看详情</a>。</div>\
+								<div>提示：尊敬的用户您好，感谢您对Ocean Panel SSL的支持，由于证书签发机制的调整，我们的免费SSL证书签发将于<b>2023年12月31日</b>进行下架，<a target="_blank" class="btlink" href="https://www.trustasia.com/view-free-ssl-one-year-adjustment-announcement/">查看详情</a>。</div>\
 							</div>\
 							<div class="line">\
 									<span class="tname">' +
@@ -9870,7 +9870,7 @@ var site = {
 									case 3: // 商业证书续签
 										renewal_ssl_view({ oid: rdata.oid });
 										break;
-									case 2: // 宝塔证书 续签
+									case 2: // Ocean Panel certificate 续签
 										apply_bt_certificate();
 										layer.msg('The current certificate type does not support one-click renewal. Please fill in the information application again', { icon: 2, time: 2000 });
 										break;
@@ -10032,7 +10032,7 @@ var site = {
 															lan.site.set_ssl.check_oneself +
 															'<p style="white-space: pre-wrap;">' +
 															lan.site.set_ssl.check_self_tip +
-															'</p><div><a class="btlink" style="white-space: pre-wrap;" href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank">' +
+															'</p><div><a class="btlink" style="white-space: pre-wrap;" href="https://github.com/krisna112/PanelPro-AA" target="_blank">' +
 															lan.site.set_ssl.how_verify +
 															'?</a></div></li><li style="position: relative;padding-left: 15px;">Labor Service Purchase<p style="white-space: pre-wrap;">Need deployment assistance? Human customer service available.</p><div><button class="btn btn-success btn-xs btn-title service_buy" type="button" data-oid="' +
 															item.uc_id +
@@ -10691,7 +10691,7 @@ var site = {
 										var html =
 											'<span style="color:red">fail[' +
 											res +
-											']</span><a href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank" class="bt-ico-ask" style="cursor: pointer;">?</a>';
+											']</span><a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="bt-ico-ask" style="cursor: pointer;">?</a>';
 										if (res === 1) {
 											html = '<a class="btlink">pass</a>';
 										}
@@ -10724,7 +10724,7 @@ var site = {
 													? '<a class="btlink">pass</a>'
 													: '<span style="color:red">fail[' +
 													  paths[i].status +
-													  ']</span><a href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank" class="bt-ico-ask" style="cursor: pointer;">?</a>') +
+													  ']</span><a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="bt-ico-ask" style="cursor: pointer;">?</a>') +
 												'</td><td style="text-align:right;"><a href="javascript:bt.pub.copy_pass(\'' +
 												paths[i].url +
 												'\');" class="btlink">copy</a> | <a href="' +
@@ -10755,7 +10755,7 @@ var site = {
 											data.info.fileContent +
 											'">copy</span></div></div>' +
 											check_html +
-											'<div class="parsing_tips" style="font-size:13px;line-height: 24px;">· The verification result is verified by [this server], and the actual verification will be verified by [CA server]. Please wait patiently</br>· Please ensure that all items in the above list are successfully verified and click [Verify domain name] to submit verification again</br>· If the authentication fails for a long time, please change it to [DNS authentication] through [Modify Authentication method].</br>· SSL Adds the file authentication mode ->> <a href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank" class="btlink" >View the tutorial</a></div>\
+											'<div class="parsing_tips" style="font-size:13px;line-height: 24px;">· The verification result is verified by [this server], and the actual verification will be verified by [CA server]. Please wait patiently</br>· Please ensure that all items in the above list are successfully verified and click [Verify domain name] to submit verification again</br>· If the authentication fails for a long time, please change it to [DNS authentication] through [Modify Authentication method].</br>· SSL Adds the file authentication mode ->> <a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="btlink" >View the tutorial</a></div>\
 															<div class="parsing_parem" style="padding: 0 0px;"><button type="submit" class="btn btn-success verify_ssl_domain">Verify Domain</button><button type="submit" class="btn btn-default set_verify_type">Modify Auth Mode</button><button type="submit" class="btn btn-default return_ssl_list">Return list</button></div>\
 													</div>';
 									} else {
@@ -10779,7 +10779,7 @@ var site = {
 											'" readonly="readonly" /><span class="parsing_icon" data-clipboard-text="' +
 											data.info.dnsValue +
 											'">copy</span></div></div>\
-													<div class="parsing_tips" style="font-size:13px;line-height: 24px;">· The verification result is verified by [this server], and the actual verification will be verified by [CA server]. Please wait patiently</br>· Please ensure that all items in the above list are successfully verified and click [Verify domain name] to submit verification again</br>· If the authentication fails for a long time, please change it to [DNS authentication] through [Modify Authentication method].</br>· How to add domain name resolution，And consult the server operator</br>· <a class="btlink" href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank">How do I verify commercial certificates?</a></div>\
+													<div class="parsing_tips" style="font-size:13px;line-height: 24px;">· The verification result is verified by [this server], and the actual verification will be verified by [CA server]. Please wait patiently</br>· Please ensure that all items in the above list are successfully verified and click [Verify domain name] to submit verification again</br>· If the authentication fails for a long time, please change it to [DNS authentication] through [Modify Authentication method].</br>· How to add domain name resolution，And consult the server operator</br>· <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">How do I verify commercial certificates?</a></div>\
 													<div class="parsing_parem" style="padding: 0 0px;"><button type="submit" class="btn btn-success verify_ssl_domain">Verify Domain</button><button type="submit" class="btn btn-default set_verify_type">Modify Auth Mode</button><button type="submit" class="btn btn-default return_ssl_list">Return list</button></div>\
 											</div>';
 									}
@@ -11417,7 +11417,7 @@ var site = {
 														index
 															? index === 1
 																? 'Ocean Panel provides manual deployment certificate deployment services from China time 9:00 -18:30 to help customers troubleshoot deployment certificate validity problems and quickly go online'
-																: '宝塔提供9:00 - 24:00的人工部署国密算法证书部署服务，帮助客户排查部署证书部署生效问题，快速上线'
+																: 'Ocean Panel 提供9:00 - 24:00的人工部署国密算法证书部署服务，帮助客户排查部署证书部署生效问题，快速上线'
 															: ''
 													);
 													var value = $('.domain_number_input').val();
@@ -11528,7 +11528,7 @@ var site = {
 											if (isWildcard) {
 												placeholder = 'single domain wildcard certificate, for example, *.bt.cn';
 											} else {
-												placeholder = 'single domain name certificate, for example, www.bt.cn';
+												placeholder = 'single domain name certificate, for example, www.example.com';
 											}
 											site.domain_dns_type = 'one';
 											html =
@@ -11676,8 +11676,8 @@ var site = {
 												(isMulti ? '' : 'display: none;') +
 												'">Multiple domain names support only DNS authentication</li>\
 														<li tyle="color:red">https or http authentication: Ensure that the website can be accessed through http/https</li>\
-														<li tyle="color:red">The domain name prefix is www, reminding users to resolve the upper-level root domain name, such as www.bt.cn, please ensure that the resolution of bt.cn</li>\
-														<li><a class="btlink" href="https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial" target="_blank">How do I verify commercial certificates?</a></li>\
+														<li tyle="color:red">The domain name prefix is www, reminding users to resolve the upper-level root domain name, such as www.example.com, please ensure that the resolution of bt.cn</li>\
+														<li><a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">How do I verify commercial certificates?</a></li>\
 													</ul>\
 													<ul class="help-info-text c7 ssl_help_info" style="display:' +
 												(config.code.indexOf('ov') > -1 || config.code.indexOf('ev') > -1 ? 'block' : 'none') +
@@ -12246,7 +12246,7 @@ var site = {
 												name: 'bt_register',
 												type: 'button',
 												callback: function (sdata) {
-													window.open('https://www.aapanel.com/user_admin/register');
+													window.open('https://github.com/krisna112/PanelPro-AA');
 												},
 											},
 										],
@@ -12430,7 +12430,7 @@ var site = {
 																			_form.title = lan.site.set + '【' + _val_obj.title + '】' + lan.site.interface;
 																			if (_val_obj.help == 'How to get API Token') {
 																				_val_obj.help =
-																					'<a class="btlink"  target="_blank" href="https://www.aapanel.com/forum/d/3375-3375-set-the-clouldflare-apt-token-for-dns-editing-permissions">' +
+																					'<a class="btlink"  target="_blank" href="https://github.com/krisna112/PanelPro-AA">' +
 																					_val_obj.help +
 																					'</a>';
 																			}

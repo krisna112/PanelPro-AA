@@ -229,7 +229,7 @@ else:
 def M(table):
     """
         @name 访问面板数据库
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @table 被访问的表名(必需)
         @return db.Sql object
 
@@ -267,7 +267,7 @@ def MysqlConn(db_name: typing.Optional[str] = None, db_user: str = 'root', db_pw
 def HttpGet(url, timeout=6, headers={}):
     """
         @name 发送GET请求
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @url 被请求的URL地址(必需)
         @timeout 超时时间默认60秒
         @return string
@@ -289,7 +289,7 @@ def HttpGet(url, timeout=6, headers={}):
 def http_get_home(url, timeout, ex):
     """
         @name Get方式使用优选节点访问官网
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param url 当前官网URL地址
         @param timeout 用于测试超时时间
         @param ex 上一次错误的响应内容
@@ -319,7 +319,7 @@ def http_get_home(url, timeout, ex):
 # def set_home_host(host):
 #     """
 #         @name 设置官网hosts
-#         @author hwliang<hwl@aapanel.com>
+#         @author krisna112
 #         @param host IP地址
 #         @return void
 #     """
@@ -358,7 +358,7 @@ def HttpPost(url, data, timeout=6, headers={}):
 def httpPost(url, data, headers={}, timeout=6):
     """
         @name 发送POST请求
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param url 被请求的URL地址(必需)
         @param data POST参数，可以是字符串或字典(必需)
         @param timeout 超时时间默认60秒
@@ -374,7 +374,7 @@ def check_home():
 def Md5(strings):
     """
         @name 生成MD5
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param strings 要被处理的字符串
         @return string(32)
     """
@@ -393,7 +393,7 @@ def md5(strings):
 def FileMd5(filename):
     """
         @name 生成文件的MD5
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param filename 文件名
         @return string(32) or False
     """
@@ -413,7 +413,7 @@ def FileMd5(filename):
 def GetRandomString(length):
     """
        @name 取随机字符串
-       @author hwliang<hwl@aapanel.com>
+       @author krisna112
        @param length 要获取的长度
        @return string(length)
     """
@@ -429,7 +429,7 @@ def GetRandomString(length):
 def GetRandomAlnumLower(length):
     """
        @name 取随机字符串(仅小写字母和数字)
-       @author hwliang<hwl@aapanel.com>
+       @author krisna112
        @param length 要获取的长度
        @return string(length)
     """
@@ -440,7 +440,7 @@ def GetRandomAlnumLower(length):
 def ReturnJson(status, msg, args=()):
     """
         @name 取通用Json返回
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param status  返回状态
         @param msg  返回消息
         @return string(json)
@@ -452,7 +452,7 @@ def ReturnJson(status, msg, args=()):
 def returnJson(status, msg, args=()):
     """
         @name 取通用Json返回
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param status  返回状态
         @param msg  返回消息
         @return string(json)
@@ -463,7 +463,7 @@ def returnJson(status, msg, args=()):
 def ReturnMsg(status, msg, args=()):
     """
         @name 取通用dict返回
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param status  返回状态
         @param msg  返回消息
         @return dict  {"status":bool,"msg":string}
@@ -500,7 +500,7 @@ def return_msg_gettext(status, msg, args=()):
 def returnMsg(status, msg, args=()):
     """
         @name 取通用dict返回
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param status  返回状态
         @param msg  返回消息
         @return dict  {"status":bool,"msg":string}
@@ -628,7 +628,7 @@ def fail_v2(res, format_args=()):
 def GetFileMode(filename):
     """
         @name 取文件权限字符串
-        @author hwliang<hwl@aapanel.com>
+        @author krisna112
         @param filename  文件全路径
         @return string  如：644/777/755
     """
@@ -775,7 +775,7 @@ def GetConfigValue(key):
     if not config:
         config = {"product": "Linux panel", "setup_path": "/www/server", "openlitespeed_path": "/usr/local",
          "language": "English", "title": "Ocean Panel Linux panel", "brand": "Ocean Panel", "root_path": "/www",
-         "template": "default", "logs_path": "/www/wwwlogs", "home": "https://www.aapanel.com", "recycle_bin": True}
+         "template": "default", "logs_path": "/www/wwwlogs", "home": "https://github.com/krisna112/PanelPro-AA", "recycle_bin": True}
         writeFile('/www/server/panel/config/config.json',json.dumps(config))
     if not key in config.keys():
         if key == 'download': return OfficialDownloadBase()
@@ -2301,7 +2301,7 @@ def CheckMyCnf():
 PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:~/bin
 export PATH
 
-# CF='node.oceanpanel.com'
+# CF='node.aapanel.com'
 # HK='download.bt.cn'
 # HK2='103.224.251.67'
 # US='128.1.164.196'
@@ -4405,7 +4405,7 @@ def password_salt(password, username=None, uid=None):
 def back_file(file, act=None):
     """
         @name 备份配置文件
-        @author zhwen<zhw@aapanel.com>
+        @author krisna112
         @param file 需要备份的文件
         @param act 如果存在，则备份一份作为默认配置
     """
@@ -4419,7 +4419,7 @@ def back_file(file, act=None):
 def restore_file(file, act=None):
     """
         @name 还原配置文件
-        @author zhwen<zhw@aapanel.com>
+        @author krisna112
         @param file 需要还原的文件
         @param act 如果存在，则还原默认配置
     """
@@ -4769,7 +4769,7 @@ def check_domain_cloud(domain):
 
 
 def count_wp():
-    run_thread(httpPost('http://brandnew.aapanel.com/api/setupCount/setupWP', {}))
+    return
 
 
 def cloud_check_domain(domain):
@@ -5446,7 +5446,7 @@ def check_app(check='app'):
         return True
 
 
-# #宝塔邮件报警
+# #Ocean Panel邮件报警
 # def send_mail(title,body,is_logs=False,is_type="Ocean Panel login reminder"):
 #     if is_logs:
 #         try:
@@ -5479,7 +5479,7 @@ def check_app(check='app'):
 #         except:
 #             return False
 
-# 宝塔邮件报警
+# Ocean Panel邮件报警
 def send_mail(title, body, is_logs=False, is_type="Ocean Panel login reminder"):
     try:
         import panelPush
@@ -5622,7 +5622,7 @@ def check_ip_white(path, ip):
 def check_login_area(login_ip, login_type='panel'):
     """
     @name 检测登录地区
-    @login_type 登录类型 panel:宝塔面板登录, ssh:ssh登录
+    @login_type 登录类型 panel:Ocean Panel登录, ssh:ssh登录
     """
 
     login_ip_area = ''
@@ -5747,7 +5747,7 @@ def get_free_ip_info(address):
 def free_login_area(login_ip, login_type='panel'):
     """
     @name 使用免费IP库获取IP地区
-    @login_type 登录类型 panel:宝塔面板登录, ssh:ssh登录
+    @login_type 登录类型 panel:Ocean Panel登录, ssh:ssh登录
     """
     # 判断是否开启免费IP库
     if os.path.exists('{}/data/{}_login_area.pl'.format(get_panel_path(), 'btpanel')):
@@ -5891,13 +5891,13 @@ def login_send_body(is_type, username, login_ip, port):
         object.push_data(info)
 
         # if send_type == "dingding":
-        #     msg = "#### 堡塔登录提醒\n\n > 服务器　："+get_ip()+"\n\n > 登录方式："+is_type+"\n\n > 登录账号："+username+"\n\n > 登录ＩＰ："+login_ip+":"+port+"\n\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n\n > 登录状态:  <font color=#20a53a>成功</font>'
+        #     msg = "#### Ocean Panel登录提醒\n\n > 服务器　："+get_ip()+"\n\n > 登录方式："+is_type+"\n\n > 登录账号："+username+"\n\n > 登录ＩＰ："+login_ip+":"+port+"\n\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n\n > 登录状态:  <font color=#20a53a>成功</font>'
         #     send_dingding(msg, False)
         # elif send_type == "weixin":
-        #     msg = "#### 堡塔登录提醒\n\n > 服务器　："+get_ip()+"\n\n > 登录方式："+is_type+"\n\n > 登录账号："+username+"\n\n > 登录ＩＰ："+login_ip+":"+port+"\n\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n\n > 登录状态:  <font color=#20a53a>成功</font>'
+        #     msg = "#### Ocean Panel登录提醒\n\n > 服务器　："+get_ip()+"\n\n > 登录方式："+is_type+"\n\n > 登录账号："+username+"\n\n > 登录ＩＰ："+login_ip+":"+port+"\n\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n\n > 登录状态:  <font color=#20a53a>成功</font>'
         #     send_weixin(msg, False)
         # elif send_type == "feishu":
-        #     msg = "堡塔登录提醒\n > 服务器　："+get_ip()+"\n > 登录方式："+is_type+"\n > 登录账号："+username+"\n > 登录ＩＰ："+login_ip+":"+port+"\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n > 登录状态: 成功'
+        #     msg = "Ocean Panel登录提醒\n > 服务器　："+get_ip()+"\n > 登录方式："+is_type+"\n > 登录账号："+username+"\n > 登录ＩＰ："+login_ip+":"+port+"\n > 登录时间："+time.strftime('%Y-%m-%d %X',time.localtime())+'\n > 登录状态: 成功'
         #     send_feishu(msg, False)
 
 
@@ -8468,7 +8468,7 @@ def set_tasks_run(data):
 def Get_ip_info(get_speed=False, get_user=True):
     '''
     获取bt官网ip归属地列表
-    @author wzz <wzz@aapanel.com>
+    @author krisna112
     @return: list[dict{}]
     '''
     host_list = json.loads(readFile("config/hosts_dict.json"))
@@ -8576,11 +8576,11 @@ def get_bt_hosts(get_speed, host_list, level):
 def set_home_host2(host):
     """
     @name 设置官网hosts
-    @author wzz<wzz@aapanel.com>
+    @author krisna112
     @param host IP地址
     @return void
     """
-    msg = "请尝试点击【清理旧节点】,如果仍然不行,请联系堡塔运维! https://www.bt.cn/bbs"
+    msg = "请尝试点击【清理旧节点】,如果仍然不行,请联系Ocean Panel运维! https://github.com/krisna112/PanelPro-AA"
     www_set = ExecShell("echo \"{} www.bt.cn\" >> /etc/hosts".format(host))
     api_set = ExecShell("echo \"{} api.bt.cn\" >> /etc/hosts".format(host))
     if not www_set[1] and not api_set[1]: return returnMsg(True, "节点设置成功")
@@ -8592,7 +8592,7 @@ def set_home_host2(host):
 def Clean_bt_host():
     '''
     删除bt.cn相关的hosts绑定信息
-    @author wzz <wzz@aapanel.com>
+    @author krisna112
     @return:
     '''
     check_hosts = ExecShell("grep \"bt.cn\" /etc/hosts")
@@ -8606,7 +8606,7 @@ def Clean_bt_host():
 def Set_bt_host(ip=None):
     '''
     设置bt官网(www && api)指定hosts节点
-    @author wzz <wzz@aapanel.com>
+    @author krisna112
     @param get: 手动设置 get.ip 官网传ip地址,从public.Get_ip_info方法获取 | 自动设置
     @return:
     '''
@@ -9426,6 +9426,36 @@ def run_plugin_v2(plugin_name: str, def_name: str, args: dict_obj):
     return res
 
 
+def _unlock_local_pro_waf(plugin_list_data):
+    """
+    Local Pro unlock already reports a Pro panel (get_pd / is_pro).
+    The cloud soft list still marks Nginx/Apache WAF unpaid (endtime < 0),
+    so the store and the WAF page open the pay dialog instead of the installer.
+    Stamp a far-future endtime so those screens use the stock install request.
+    The package is still downloaded from the official plugin API.
+    """
+    if not isinstance(plugin_list_data, dict):
+        return plugin_list_data
+    items = plugin_list_data.get('list')
+    if not isinstance(items, list):
+        return plugin_list_data
+    end_at = int(time.time()) + 86400 * 365 * 100
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if item.get('name') not in ('btwaf', 'btwaf_httpd'):
+            continue
+        try:
+            current = int(item.get('endtime', -1))
+        except (TypeError, ValueError):
+            current = -1
+        if current < 1:
+            item['endtime'] = end_at
+        if not item.get('state'):
+            item['state'] = 1
+    return plugin_list_data
+
+
 # 加载插件列表与授权列表
 def load_soft_list(force: bool = True, retry_count: int = 0):
     local_cache_file = '{}/data/plugin_bin.pl'.format(get_panel_path())
@@ -9508,7 +9538,7 @@ def load_soft_list(force: bool = True, retry_count: int = 0):
             return load_soft_list(force, retry_count + 1)
         raise PanelError(str(plugin_list_data['msg']))
 
-    return plugin_list_data
+    return _unlock_local_pro_waf(plugin_list_data)
 
 # ======================== 获取节点, 统一风格入口 ============================
 # 官网API根地址

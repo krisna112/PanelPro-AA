@@ -100,7 +100,7 @@ class Base(object):
             return public.returnMsg(
                 False,
                 '<a style="color:red;">错误：设置失败，sysctl.conf不可写!</a><br>'
-                '1、如果安装了[宝塔系统加固]，请先关闭<br>'
+                '1、如果安装了[Ocean Panel系统加固]，请先关闭<br>'
                 '2、如果安装了云锁，请关闭[系统加固]功能<br>'
                 '3、如果安装了安全狗，请关闭[系统防护]功能<br>'
                 '4、如果使用了其它安全软件，请先卸载<br>'

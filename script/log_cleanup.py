@@ -498,7 +498,7 @@ def remove_file(get):
                 ret.append(count_size)
         else:
             print("|---No log files to be cleaned found.")
-    # 堡塔防入侵日志
+    # Ocean Panel防入侵日志
     if 'usranalyse_log' in data:
         print("|---Start cleaning intrusion‑prevention logs")
         if len(data["usranalyse_log"]) != 0:

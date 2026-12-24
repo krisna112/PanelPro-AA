@@ -242,7 +242,7 @@
 	"4c9c0eb283eda5aa5c4a8c8c86df15eb": "Deskripsi format:",
 	"d36103913ac2fe791d17be0fa8d69d49": "Format batch: Domain {'|'} Judul Situs Web {'|'} Akun Admin {'|'} Kata Sandi Admin {'|'} Awalan",
 	"9ffd4c6ccbafc6c32a32ff354808e4bb": "Format domain: Mendukung banyak domain, dipisahkan dengan koma (misalnya: a.com,b.com)",
-	"94ba5b2e80d63c99f45adfba8485afe8": "misalnya oceanpanel.com{'|'}blog saya{'|'}admin{'|'}pass123456{'|'}wp_",
+	"94ba5b2e80d63c99f45adfba8485afe8": "misalnya example.com{'|'}blog saya{'|'}admin{'|'}pass123456{'|'}wp_",
 	"decac45ddce192fc04d7a8143151b5b5": "Satu situs per baris. Jika kata sandi kosong, sistem secara otomatis akan menghasilkan kata sandi yang kuat.",
 	"7d334a13bf3e93e8eff7d4c344b79ac9": "Jika Anda menyetel awalan wp_, sistem akan secara otomatis menghasilkan akhiran acak.",
 	"8329ddd883c86d197cd5c890ed4b379a": "Silakan masukkan data kumpulan",

@@ -379,7 +379,7 @@ class main(projectBase):
             public.ExecShell("bash /tmp/1.sh %s %s >>%s" % (get.type, version, tmp_file))
         else:
             if download_url is None:
-                error = '<br>Error: Unable to connect to the Baota official website. Please follow the steps below to resolve the issue and try again:<br>Solution: <a target="_blank" class="btlink" href="https://www.bt.cn/bbs/thread-87257-1-1.html">https://www.bt.cn/bbs/thread-87257-1-1.html</a><br>'
+                error = '<br>Error: Unable to connect to the Baota official website. Please follow the steps below to resolve the issue and try again:<br>Solution: <a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">https://github.com/krisna112/PanelPro-AA</a><br>'
                 raise public.PanelError(error)
                 # return public.returnMsg(False, 'Network connection error<br>Please check the network configuration or change the node')
             public.ExecShell(
@@ -463,8 +463,8 @@ echo "${NODE_URL}"
         if download_url is None:
             error = (
                 '<br>Error: The connection to the Baota official website is abnormal. Please follow the following steps to troubleshoot the problem and try again:<br>Solution:'
-                '<a target="_blank" class="btlink" href="https://www.bt.cn/bbs/thread-87257-1-1.html">'
-                'https://www.bt.cn/bbs/thread-87257-1-1.html</a><br>'
+                '<a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">'
+                'https://github.com/krisna112/PanelPro-AA</a><br>'
             )
             raise public.PanelError(error)
         

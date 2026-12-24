@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # | Author: lx
 # | 消息通道邮箱模块
 # +-------------------------------------------------------------------
@@ -50,10 +50,10 @@ class sms_msg:
         获取版本信息
         """
         data = {}
-        data['ps'] = '宝塔短信消息通道，用于接收面板消息推送'
+        data['ps'] = 'Ocean Panel短信消息通道，用于接收面板消息推送'
         data['version'] = '1.1'
         data['date'] = '2022-08-02'
-        data['author'] = '宝塔'
+        data['author'] = 'Ocean Panel'
         data['title'] = '短信'
         data['help'] = 'http://www.aapanel.com'
         return data
@@ -131,13 +131,13 @@ class sms_msg:
 
     """
     @发送短信
-    @sm_type 预警类型, ssl_end|宝塔SSL到期提醒
+    @sm_type 预警类型, ssl_end|Ocean Panel SSL到期提醒
     @sm_args 预警参数
     """
     def send_msg(self,sm_type = None,sm_args = None):
 
         s_type = sm_type
-        title = '宝塔告警提醒'
+        title = 'Ocean Panel告警提醒'
         tmps = sm_type.split('|')
         if len(tmps) >= 2:
             s_type = tmps[0]

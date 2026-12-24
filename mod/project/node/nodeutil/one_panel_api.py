@@ -66,7 +66,7 @@ class OnePanelApiClient:
             "primaryDomain": site_name,
             "type": "static",
             "alias": site_name,
-            "remark": kwargs.get("ps") if kwargs.get("ps", None) else "Pagoda Ocean Panel load balancing station",
+            "remark": kwargs.get("ps") if kwargs.get("ps", None) else "Ocean Panel Ocean Panel load balancing station",
             "appType": "installed",
             "webSiteGroupId": 1,
             "otherDomains": "",

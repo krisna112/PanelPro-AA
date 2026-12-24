@@ -296,7 +296,7 @@ class BtInstallManager:
             password: SSH密码，与key_file二选一
             key_file: SSH密钥文件路径，与password二选一
             backup_file: 本地备份文件路径
-            panel_port: 宝塔面板端口，默认7800
+            panel_port: Ocean Panel端口，默认7800
             max_retries: 最大重试次数，默认3次
             retry_interval: 重试间隔，默认5秒
             task_id: 迁移任务ID，用于跟踪进度
@@ -589,7 +589,7 @@ class BtInstallManager:
         return {"status": False, "msg": error_msg}
 
     def install_bt_panel(self):
-        """安装宝塔面板"""
+        """安装Ocean Panel"""
         if self.task_id:
             update_migration_status(self.task_id, 'PANEL_INSTALL', message=public.lang("Start installing Ocean Panel"))
 
@@ -1122,7 +1122,7 @@ class BtInstallManager:
 
         print(public.lang("[*] Starting to restore backup (timestamp: {})...").format(timestamp))
 
-        # 等待宝塔面板服务启动
+        # 等待Ocean Panel服务启动
         print(public.lang("[*] Waiting for Ocean Panel service to start..."))
 
         # 检查还原模块是否存在
@@ -1237,7 +1237,7 @@ class BtInstallManager:
             if wget_.get("status") is False:
                 return wget_
             write_migration_log(public.lang("curl or wget check passed"))
-            # 安装宝塔面板
+            # 安装Ocean Panel
             update_migration_status(task_id, 'PANEL_INSTALL', message=public.lang("Preparing to install Ocean Panel"))
             write_migration_log(public.lang("Installing Ocean Panel... estimated 5 minutes...."))
             install_result = self.install_bt_panel()
@@ -1457,9 +1457,9 @@ class BtInstallManager:
 
         return {"status": False, "msg": public.lang("SSH connection verification failed")}
 
-    # 接口2: 安装宝塔面板
+    # 接口2: 安装Ocean Panel
     def install_panel(self):
-        """安装宝塔面板接口"""
+        """安装Ocean Panel接口"""
         print(public.lang("[*] Installing Ocean Panel..."))
 
         # 连接服务器
@@ -1467,7 +1467,7 @@ class BtInstallManager:
         if isinstance(connection_result, dict):
             return connection_result
 
-        # 安装宝塔面板
+        # 安装Ocean Panel
         try:
             install_result = self.install_bt_panel()
             return install_result
@@ -1502,7 +1502,7 @@ class BtInstallManager:
             if isinstance(connection_result, dict):
                 return connection_result
 
-            # 安装宝塔面板
+            # 安装Ocean Panel
             install_result = self.install_bt_panel()
             if not install_result["status"]:
                 return install_result

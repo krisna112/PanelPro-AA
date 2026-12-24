@@ -114,7 +114,7 @@
 			"index_2": "Formatbeschreibung:",
 			"index_3": "Stapelformat: Domain {'|'} Website-Titel {'|'} Admin-Konto {'|'} Admin-Passwort {'|'} Präfix",
 			"index_4": "Domänenformat: Unterstützt mehrere Domänen, getrennt durch Kommas (z. B.: a.com,b.com)",
-			"index_7": "z.B. oceanpanel.com{'|'}mein Blog{'|'}admin{'|'}pass123456{'|'}wp_",
+			"index_7": "z.B. example.com{'|'}mein Blog{'|'}admin{'|'}pass123456{'|'}wp_",
 			"index_5": "Eine Site pro Zeile. Wenn das Passwort leer ist, generiert das System automatisch ein sicheres Passwort.",
 			"index_6": "Wenn Sie das Präfix wp_ festlegen, generiert das System automatisch ein zufälliges Suffix.",
 			"index_8": "Bitte geben Sie Chargendaten ein",

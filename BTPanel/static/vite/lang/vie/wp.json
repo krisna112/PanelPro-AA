@@ -114,7 +114,7 @@
 			"index_2": "Mô tả định dạng:",
 			"index_3": "Định dạng hàng loạt: Tên miền {'|'} Tiêu đề trang web {'|'} Tài khoản quản trị viên {'|'} Mật khẩu quản trị viên {'|'} Tiền tố",
 			"index_4": "Định dạng tên miền: Hỗ trợ nhiều tên miền, phân tách bằng dấu phẩy (ví dụ: a.com,b.com)",
-			"index_7": "ví dụ: oceanpanel.com{'|'}blog của tôi{'|'}quản trị viên{'|'}pass123456{'|'}wp_",
+			"index_7": "ví dụ: example.com{'|'}blog của tôi{'|'}quản trị viên{'|'}pass123456{'|'}wp_",
 			"index_5": "Một trang web trên mỗi dòng. Nếu mật khẩu trống, hệ thống sẽ tự động tạo mật khẩu mạnh.",
 			"index_6": "Nếu bạn đặt tiền tố wp_, hệ thống sẽ tự động tạo hậu tố ngẫu nhiên.",
 			"index_8": "Vui lòng nhập dữ liệu hàng loạt",

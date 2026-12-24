@@ -2733,7 +2733,7 @@ var docker = {
                             title: '?',
                             class:'bt-ico-ask',
                             event:function(){
-                                window.open('https://www.bt.cn/bbs/thread-80965-1-1.html')
+                                window.open('https://github.com/krisna112/PanelPro-AA')
                             }
                         }]
                     },{

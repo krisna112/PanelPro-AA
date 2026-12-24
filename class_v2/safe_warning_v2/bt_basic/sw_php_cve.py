@@ -34,7 +34,7 @@ _tips = [
     'For versions below 7.4, please enable WAF+, Anti-intrusion, System hardening, and PHP code security to intercept attacks.'
 ]
 # _help = 'https://docs.bt.cn/notices/php-nodejs-security-update-2026-10-21/'
-_help = 'https://www.aapanel.com/forum/d/26249-critical-php-security-update'
+_help = 'https://github.com/krisna112/PanelPro-AA'
 _remind = (
     'CVE-2026-109618 and CVE-2026-109619 are both critical remote code execution vulnerabilities, '
     'please upgrade to a secure version and restart the PHP service as soon as possible.'

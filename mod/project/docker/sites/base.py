@@ -83,7 +83,7 @@ class Sites(composeMod):
 <body>
 <center><h1>404 Not Found</h1></center>
 <hr>
-<div style="text-align: center;font-size: 15px" >Power by <a class="btlink" href="https://www.bt.cn/?from=404" target="_blank">堡塔 (免费，高效和安全的托管控制面板)</a></div>
+<div style="text-align: center;font-size: 15px" >Power by <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">Ocean Panel (免费，高效和安全的托管控制面板)</a></div>
 </body>
 </html>'''
         self.default_stop_body = '''<!doctype html>
@@ -116,7 +116,7 @@ h1{
 <body>
 <div class="box">
 <h1>抱歉！该站点已经被管理员停止运行，请联系管理员了解详情！</h1>
-<div style="text-align: center;font-size: 15px" >Power by <a class="btlink" href="https://www.bt.cn/?from=404" target="_blank">堡塔 (免费，高效和安全的托管控制面板)</a></div>
+<div style="text-align: center;font-size: 15px" >Power by <a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">Ocean Panel (免费，高效和安全的托管控制面板)</a></div>
 </div>
 </body>
 </html>

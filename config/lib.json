@@ -251,7 +251,7 @@
 		},
     {
       "name": "bt-openssl",
-      "ps": "宝塔单独安装的openssl库",
+      "ps": "Ocean Panel单独安装的openssl库",
       "check": "/usr/local/openssl/bin/openssl",
       "debian": "curl http://download.bt.cn/install/libsh/openssl.sh|bash",
       "redhat": "curl http://download.bt.cn/install/libsh/openssl.sh|bash",

@@ -172,7 +172,7 @@
 	"6b782759275f97af061cbfe056a226ad": "Nécessite un système de fichiers XFS et comprend le paramètre [Prjquota] à utiliser",
 	"72a364659abb53dcc7fc361466cb34d7": "Exemple de fstab: / dev / vdc1 / data xfs par défaut, prjquota 0 0",
 	"997532bd3d92ca46ce4895da0fe87b3f": "Quota: Pour annuler le quota, réglé sur \"0\"",
-	"d90e627badfb54d1eb05e5528d1a2d2c": "Panneau Ocean Panel Linux © 2014- {0} Ocean Panel (www.oceanpanel.com)",
+	"d90e627badfb54d1eb05e5528d1a2d2c": "Panneau Ocean Panel Linux © 2014- {0} Ocean Panel (www.example.com)",
 	"debcf8ebee7d775550a475de85b14667": "Pour les suggestions de soutien, veuillez visiter le forum Ocean Panel",
 	"5b6cf869265c13af8566f192b4ab3d2a": "Documentation",
 	"d931070f81b0ef871e826c6dbb4ea19c": "Fois)",

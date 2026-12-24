@@ -116,7 +116,7 @@
             "index_4": "域名格式：支持多域名，使用逗号分隔 (如: a.com,b.com)",
             "index_5": "每行一个站点。若不填写密码，系统将自动生成强密码。",
             "index_6": "若填写前缀 wp_，系统将自动生成随机后缀。",
-            "index_7": "示例：oceanpanel.com{'|'}my blog{'|'}admin{'|'}pass123456{'|'}wp_",
+            "index_7": "示例：example.com{'|'}my blog{'|'}admin{'|'}pass123456{'|'}wp_",
             "index_8": "请输入批量数据",
             "placeholder": "domain.com{'|'}网站标题{'|'}管理员账号{'|'}密码{'|'}wp_"
         },

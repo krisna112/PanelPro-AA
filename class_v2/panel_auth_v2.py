@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2019 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 
 # ------------------------------
@@ -833,7 +833,7 @@ class panelAuth:
     
     """
     @name 统一请求接口
-    @param url 返回URL不是www.bt.cn，修改config/config.json的home字段
+    @param url 返回URL不是www.example.com，修改config/config.json的home字段
     """
 
     def request_post(self, url, params):
@@ -1000,7 +1000,7 @@ class panelAuth:
 
     def _check_official_url(self, url):
         """校验 URL 为 https 且域名与官网主域名一致。
-        官网签发 login_url 固定用主域名(www.oceanpanel.com / dev 环境 dev.oceanpanel.com)，
+        官网签发 login_url 固定用主域名(www.example.com / dev 环境 dev.example.com)，
         """
         if not isinstance(url, str) or not url.startswith('https://'):
             return False

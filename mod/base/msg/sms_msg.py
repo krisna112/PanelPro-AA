@@ -58,7 +58,7 @@ class SMSMsg:
     def send_msg(self, sm_type: str, sm_args: dict):
         """
         @发送短信
-        @sm_type 预警类型, ssl_end|宝塔SSL到期提醒
+        @sm_type 预警类型, ssl_end|Ocean Panel SSL到期提醒
         @sm_args 预警参数
         """
         if not self.user_info:
@@ -69,7 +69,7 @@ class SMSMsg:
             title = tmp[1]
         else:
             s_type = sm_type
-            title = '宝塔告警提醒'
+            title = 'Ocean Panel告警提醒'
 
         sm_args = self.canonical_data(sm_args)
         self._PDATA['data']['sm_type'] = s_type

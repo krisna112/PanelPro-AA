@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: zhwwen <zhw@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 #
 # ------------------------------
@@ -326,7 +326,7 @@ class panel_restore:
     def restore_website_backup(self,args):
         """
             @name 恢复站点文件
-            @author zhwen<zhw@aapanel.com>
+            @author krisna112
             @parma file_name 备份得文件名
             @parma site_id 网站id
         """
@@ -405,7 +405,7 @@ class panel_restore:
     def get_progress(self, get):
         """
             @name 获取进度日志
-            @author zhwen<zhw@aapanel.com>
+            @author krisna112
         """
         # result = public.GetNumLines(self._progress_file, 20)
         result = public.ExecShell('tail -n 20 {}'.format(self._progress_file))[0]
@@ -417,7 +417,7 @@ class panel_restore:
     def restore_db_backup(self,args):
         """
             @name 恢复站点文件
-            @author zhwen<zhw@aapanel.com>
+            @author krisna112
             @parma file_name 备份得文件名 /www/backup/database/db_test_com_20200817_112722.sql.gz|Google Drive|db_test_com_20200817_112722.sql.gz
             @parma obj_name 数据库名
         """

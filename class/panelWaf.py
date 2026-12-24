@@ -1,6 +1,6 @@
 #!/usr/bin/python
 #coding: utf-8
-# Author: lkqiang<lkq@aapanel.com>
+# Author: krisna112
 # panelWaf.py
 # code: 面板基础安全类
 # +-------------------------------------------------------------------

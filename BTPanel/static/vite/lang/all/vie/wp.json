@@ -396,7 +396,7 @@
 	"4c9c0eb283eda5aa5c4a8c8c86df15eb": "Mô tả định dạng:",
 	"d36103913ac2fe791d17be0fa8d69d49": "Định dạng hàng loạt: Tên miền {'|'} Tiêu đề trang web {'|'} Tài khoản quản trị viên {'|'} Mật khẩu quản trị viên {'|'} Tiền tố",
 	"9ffd4c6ccbafc6c32a32ff354808e4bb": "Định dạng tên miền: Hỗ trợ nhiều tên miền, phân tách bằng dấu phẩy (ví dụ: a.com,b.com)",
-	"94ba5b2e80d63c99f45adfba8485afe8": "ví dụ: oceanpanel.com{'|'}blog của tôi{'|'}quản trị viên{'|'}pass123456{'|'}wp_",
+	"94ba5b2e80d63c99f45adfba8485afe8": "ví dụ: example.com{'|'}blog của tôi{'|'}quản trị viên{'|'}pass123456{'|'}wp_",
 	"decac45ddce192fc04d7a8143151b5b5": "Một trang web trên mỗi dòng. Nếu mật khẩu trống, hệ thống sẽ tự động tạo mật khẩu mạnh.",
 	"7d334a13bf3e93e8eff7d4c344b79ac9": "Nếu bạn đặt tiền tố wp_, hệ thống sẽ tự động tạo hậu tố ngẫu nhiên.",
 	"8329ddd883c86d197cd5c890ed4b379a": "Vui lòng nhập dữ liệu hàng loạt",

@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # | Author: lx
 # | 消息推送管理
 # | 对外方法 get_modules_list、install_module、uninstall_module、get_module_template、set_push_config、get_push_config、del_push_config
@@ -327,7 +327,7 @@ class panelPush:
         data['ps'] = ''
         data['version'] = '1.0'
         data['date'] = '2020-07-14'
-        data['author'] = '宝塔'
+        data['author'] = 'Ocean Panel'
         data['help'] = 'http://www.aapanel.com'
         return data
 

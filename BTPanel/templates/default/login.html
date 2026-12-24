@@ -697,7 +697,7 @@
 							<select id="lang_select"></select>
 						</div>
 						<!-- 忘记密码 -->
-						<a class="forget_pwd" href="https://www.aapanel.com/forum/d/16-how-to-reset-password-for-aapanel-linux-6-x" target="_blank" data-i18n="Login.index_4"></a>
+						<a class="forget_pwd" href="https://github.com/krisna112/PanelPro-AA" target="_blank" data-i18n="Login.index_4"></a>
 						{% if data['hosts'] != '[]' %}
 						<div class="static_cdn">
 							<div class="cont">
@@ -718,7 +718,7 @@
 					<div class="scan_tip">
 						<div class="link">
 							<span data-i18n="Login.index_13"></span>
-							<a href="https://www.aapanel.com/forum/d/3527-aapanel-mobile" target="_blank" class="bt_link" data-i18n="Login.index_14"></a>
+							<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="bt_link" data-i18n="Login.index_14"></a>
 						</div>
 						<div class="desc">
 							<div class="icon scan"></div>
@@ -978,7 +978,7 @@
 				function generate_qrcode() {
 					if (qrcode) qrcode.clear();
 					request.post('/public?name=app&fun=login_qrcode', {}, function (res) {
-						var text = res.status ? res.msg : 'https://www.aapanel.com/app.html';
+						var text = res.status ? res.msg : 'https://github.com/krisna112/PanelPro-AA';
 						if (qrcode) {
 							qrcode.makeCode(text);
 						} else {
@@ -1034,7 +1034,7 @@
 														</div>\
 														<div class="v_tips">' +
 										i18next.t('Login.index_17') +
-										'<br><a class="bt_link" href="https://www.aapanel.com/forum/d/357-how-to-use-google-authenticator-in-the-aapanel" target="_blank">' +
+										'<br><a class="bt_link" href="https://github.com/krisna112/PanelPro-AA" target="_blank">' +
 										i18next.t('Login.index_18') +
 										'</a>\
 												</div>\

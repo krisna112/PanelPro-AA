@@ -204,7 +204,7 @@ class main():
                     created_by="{}({})".format(public.GetConfigValue("title"), public.get_server_ip()),
                     default_mode=default_mode
                 )
-        else:  # 都是宝塔节点的情况下
+        else:  # 都是Ocean Panel节点的情况下
             srv = ServerNode(src_node["address"], src_node["api_key"], src_node["app_key"])
             if srv.filetransfer_version_check():
                 srv = ServerNode(target_node["address"], target_node["api_key"], target_node["app_key"])

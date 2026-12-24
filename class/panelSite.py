@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2017 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 
 # ------------------------------
@@ -4075,7 +4075,7 @@ RewriteRule ^%s(.*)$ http://%s/$1 [P,E=Proxy-Host:%s]
             if self.CheckLocation(get):
                 return self.CheckLocation(get)
         if not get.proxysite.split('//')[-1]:
-            return public.returnMsg(False, public.lang("The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://oceanpanel.com"))
+            return public.returnMsg(False, public.lang("The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://example.com"))
         # project_type = public.M('sites').where('name=?', (get.sitename,)).field('project_type').find()['project_type']
         # if project_type == 'WP':
         #     return public.return_msg_gettext(False, public.lang("Reverse proxies are not currently available for Wordpress sites that use one-click deployment"))

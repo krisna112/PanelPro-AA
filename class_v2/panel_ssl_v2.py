@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # -------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 
 # ------------------------------
@@ -1524,7 +1524,7 @@ class panelSSL:
         except Exception as ex:
             error = str(ex)
             if error.lower().find('json') >= 0:
-                error = '<br>错误：连接宝塔官网异常，请按照以下方法排除问题后重试：<br>解决方法：<a target="_blank" class="btlink" href="https://www.bt.cn/bbs/thread-87257-1-1.html">https://www.bt.cn/bbs/thread-87257-1-1.html</a><br>'
+                error = '<br>错误：连接Ocean Panel官网异常，请按照以下方法排除问题后重试：<br>解决方法：<a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">https://github.com/krisna112/PanelPro-AA</a><br>'
                 # raise public.PanelError(error)
                 return public.return_message(-1, 0, 6)
             else:

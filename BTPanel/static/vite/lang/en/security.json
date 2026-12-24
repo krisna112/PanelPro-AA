@@ -76,7 +76,7 @@
                 "form_5": "Specify IP",
                 "form_6": "Please enter the specified IP, Multiple IPs should be separated by \",\" or line breaks. e.g. 192.168.1.1, 192.168.1.2",
                 "form_7": "Specify domain",
-                "form_8": "Please enter the specified domain. e.g. www.oceanpanel.com",
+                "form_8": "Please enter the specified domain. e.g. www.example.com",
                 "form_9": "Strategy",
                 "form_10": "Direction",
                 "form_11": "Remarks",

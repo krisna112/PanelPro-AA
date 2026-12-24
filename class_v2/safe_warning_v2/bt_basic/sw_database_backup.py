@@ -1,9 +1,9 @@
 #!/usr/bin/python
 #coding: utf-8
 # -------------------------------------------------------------------
-# 宝塔Linux面板
+# Ocean PanelLinux面板
 # -------------------------------------------------------------------
-# Copyright (c) 2015-2099 宝塔软件(http://www.aapanel.com) All rights reserved.
+# Copyright (c) 2015-2099 Ocean Panel软件(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
 # Author: hwliang <hwl@bt.cn>
 # -------------------------------------------------------------------

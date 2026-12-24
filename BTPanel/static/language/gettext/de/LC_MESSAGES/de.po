@@ -4780,8 +4780,8 @@ msgstr "{} System-Firewall!"
 msgid "The system firewall is not open"
 msgstr "Die System-Firewall ist nicht geöffnet"
 
-msgid "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://oceanpanel.com"
-msgstr "Die Ziel-URL kann nicht [http:// oder https://] sein, bitte geben Sie die vollständige URL ein, z. B.: https://oceanpanel.com"
+msgid "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://example.com"
+msgstr "Die Ziel-URL kann nicht [http:// oder https://] sein, bitte geben Sie die vollständige URL ein, z. B.: https://example.com"
 
 msgid "Please turn on the hotlink first!"
 msgstr "Bitte schalten Sie zuerst den Hotlink ein!"

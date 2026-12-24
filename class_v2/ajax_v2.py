@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 from flask import session,request
 import public,os,json,time,apache,psutil,hashlib,re
@@ -2385,7 +2385,7 @@ echo "=====================================" """
                     "pay": "46",
                     "pluginName": "Nginx网站防火墙",
                     "ps": "有效拦截SQL 注入、XSS跨站、恶意代码、网站挂马等常见攻击，过滤恶意访问，降低数据泄露的风险，保障网站的可用性。",
-                    "preview": "https://www.bt.cn/new/product_nginx_firewall.html",
+                    "preview": "https://github.com/krisna112/PanelPro-AA",
                     "dependent": "nginx",
                     "pluginType": "pro",
                     "eventList": [
@@ -2401,7 +2401,7 @@ echo "=====================================" """
                     "pay": "46",
                     "pluginName": "网站防火墙",
                     "ps": "有效拦截SQL 注入、XSS跨站、恶意代码、网站挂马等常见攻击，过滤恶意访问，降低数据泄露的风险，保障网站的可用性。",
-                    "preview": "https://www.bt.cn/new/product_nginx_firewall.html",
+                    "preview": "https://github.com/krisna112/PanelPro-AA",
                     "dependent": "apache",
                     "pluginType": "pro",
                     "eventList": [
@@ -2417,7 +2417,7 @@ echo "=====================================" """
                     "pay": "47",
                     "pluginName": "网站监控报表",
                     "ps": "快速分析网站运行状况，实时精确统计网站流量、ip、uv、pv、请求、蜘蛛等数据，网站SEO优化利器",
-                    "preview": "https://www.bt.cn/new/product_website_total.html",
+                    "preview": "https://github.com/krisna112/PanelPro-AA",
                     "dependent": "apache",
                     "pluginType": "pro",
                     "eventList": [
@@ -2433,7 +2433,7 @@ echo "=====================================" """
                     "pay": "47",
                     "pluginName": "网站监控报表",
                     "ps": "快速分析网站运行状况，实时精确统计网站流量、ip、uv、pv、请求、蜘蛛等数据，网站SEO优化利器",
-                    "preview": "https://www.bt.cn/new/product_website_total.html",
+                    "preview": "https://github.com/krisna112/PanelPro-AA",
                     "dependent": "nginx",
                     "pluginType": "pro",
                     "eventList": [
@@ -2745,8 +2745,8 @@ echo "=====================================" """
             'user': user_info,
             'bind_pro_server_num': kanban.get('bind_pro_server_num', 0),
             'bind_server_num': kanban.get('bind_server_num', 0),
-            'order_center': "https://www.aapanel.com/user_admin/order_list",
-            'account_settings': "https://www.aapanel.com/user_admin/profile",
+            'order_center': "https://github.com/krisna112/PanelPro-AA",
+            'account_settings': "https://github.com/krisna112/PanelPro-AA",
 
         }
         return public.return_message(0, 0, result)

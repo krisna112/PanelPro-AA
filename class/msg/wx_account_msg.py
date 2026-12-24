@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: 沐落 <cjx@aapanel.com>
+# | Author: krisna112
 # | Author: lx
 # | 消息通道邮箱模块
 # +-------------------------------------------------------------------
@@ -41,10 +41,10 @@ class wx_account_msg:
         获取版本信息
         """
         data = {}
-        data['ps'] = '宝塔微信公众号，用于接收面板消息推送'
+        data['ps'] = 'Ocean Panel微信公众号，用于接收面板消息推送'
         data['version'] = '1.0'
         data['date'] = '2022-08-15'
-        data['author'] = '宝塔'
+        data['author'] = 'Ocean Panel'
         data['title'] = '微信公众号'
         data['help'] = 'http://www.aapanel.com'
         return data
@@ -182,7 +182,7 @@ class wx_account_msg:
         """
         try:
             import re
-            title = '宝塔告警通知'
+            title = 'Ocean Panel告警通知'
             if msg.find("####") >= 0:
                 try:
                     title = re.search(r"####(.+)", msg).groups()[0]
@@ -223,19 +223,19 @@ class wx_account_msg:
         url=f"{public.OfficialWaf2Base()}/api/v2/user/wx_web/send_template_msg_v2"
         datassss = {
             "first": {
-                "value": "堡塔主机告警",
+                "value": "Ocean Panel主机告警",
             },
             "keyword1": {
                 "value": "内网IP " + self.get_local_ip() + "\n外网IP " + self.user_info["address"] + "  \n服务器别名 " + public.GetConfigValue("title"),
             },
             "keyword2": {
-                "value": "堡塔主机告警",
+                "value": "Ocean Panel主机告警",
             },
             "keyword3": {
                 "value":  msg ,
             },
             "remark": {
-                "value": "如有疑问，请联系宝塔客服",
+                "value": "如有疑问，请联系Ocean Panel客服",
             },
         }
         data = {

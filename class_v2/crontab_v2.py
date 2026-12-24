@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: sww <hwl@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 
 import json
@@ -33,7 +33,7 @@ CLOUD_STORAGE = [
         "opt": "ftp",
         "module": "paramiko==2.7.1",
         "script": "ftp",
-        "help": "http://www.aapanel.com/forum",
+        "help": "https://github.com/krisna112/PanelPro-AA",
         "USE_SFTP": "Whether to use SFTP for data transfer",
         "Host": "server address",
         "User": "User Name",
@@ -53,7 +53,7 @@ CLOUD_STORAGE = [
         "opt": "aws_s3",
         "module": "boto3",
         "script": "aws_s3",
-        "help": "https://www.bt.cn/bbs/thread-50145-1-1.html",
+        "help": "https://github.com/krisna112/PanelPro-AA",
         "SecretId": "SecretId| please enter SecretId|S3 Storage SecretId",
         "SecretKey": "SecretKey| please enter SecretKey|S3 Storage SecretKey",
         "region": "region, like ap-chengdu",
@@ -70,7 +70,7 @@ CLOUD_STORAGE = [
         "opt": "gdrive",
         "module": "os",
         "script": "gdrive",
-        "help": "http://forum.aapanel.com",
+        "help": "https://github.com/krisna112/PanelPro-AA",
         "key": "",
         "secret": "",
         "bucket": "",
@@ -86,7 +86,7 @@ CLOUD_STORAGE = [
         "opt": "gcloud_storage",
         "module": "os",
         "script": "google",
-        "help": "http://www.aapanel.com/forum",
+        "help": "https://github.com/krisna112/PanelPro-AA",
         "key": "",
         "secret": "",
         "bucket": "",
@@ -102,7 +102,7 @@ CLOUD_STORAGE = [
         "opt": "msonedrive",
         "module": "os",
         "script": "msonedrive",
-        "help": "http://forum.aapanel.com",
+        "help": "https://github.com/krisna112/PanelPro-AA",
         "check": ["/www/server/panel/plugin/msonedrive/msonedrive_main.py",
                   "/www/server/panel/plugin/msonedrive/config.conf"]
     }
@@ -2628,7 +2628,7 @@ rm -f {cronFile}
                 'type': 2,
                 'time': time,
                 'name': 'syssafe',
-                'title': 'Reinforcement of Pagoda System',
+                'title': 'Reinforcement of Ocean Panel System',
                 'fun': 'set_open',
                 'args': {
                     'status': 1
@@ -2650,7 +2650,7 @@ rm -f {cronFile}
                 'type': 2,
                 'time': time,
                 'name': 'syssafe',
-                'title': 'Reinforcement of Pagoda System',
+                'title': 'Reinforcement of Ocean Panel System',
                 'fun': 'set_open',
                 'args': {
                     'status': 1

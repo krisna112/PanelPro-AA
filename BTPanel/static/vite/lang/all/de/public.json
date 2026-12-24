@@ -172,7 +172,7 @@
 	"6b782759275f97af061cbfe056a226ad": "Benötigt ein XFS -Dateisystem und enthält den zu verwendenden Parameter [prjquota]",
 	"72a364659abb53dcc7fc361466cb34d7": "Beispiel für fstab: /dev /vdc1 /data xfs Standards, prjquota 0 0",
 	"997532bd3d92ca46ce4895da0fe87b3f": "Quote: Um das Kontingent zu stornieren, auf \"0\" festgelegt, setzen Sie sich",
-	"d90e627badfb54d1eb05e5528d1a2d2c": "Ocean Panel Linux Panel © 2014- {0} Ocean Panel (www.oceanpanel.com)",
+	"d90e627badfb54d1eb05e5528d1a2d2c": "Ocean Panel Linux Panel © 2014- {0} Ocean Panel (www.example.com)",
 	"debcf8ebee7d775550a475de85b14667": "Für Unterstützungsvorschläge besuchen Sie bitte das Ocean Panel Forum",
 	"5b6cf869265c13af8566f192b4ab3d2a": "Dokumentation",
 	"d931070f81b0ef871e826c6dbb4ea19c": "Mal)",

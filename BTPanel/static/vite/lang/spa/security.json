@@ -76,7 +76,7 @@
 				"form_5": "Especificar IP",
 				"form_6": "Ingrese la IP especificada, múltiples IPS deben separarse por \",\" o descansos de línea. p.ej. 192.168.1.1, 192.168.1.2",
 				"form_7": "Especificar dominio",
-				"form_8": "Ingrese el dominio especificado. p.ej. www.oceanpanel.com",
+				"form_8": "Ingrese el dominio especificado. p.ej. www.example.com",
 				"form_9": "Estrategia",
 				"form_10": "Dirección",
 				"form_11": "Observaciones",

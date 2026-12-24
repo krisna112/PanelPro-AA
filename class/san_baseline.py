@@ -2,7 +2,7 @@
 # coding: utf-8
 # | Author: 1249648969@qq.com
 # +--------------------------------------------------------------------
-# |   宝塔安全基线扫描                                                   |
+# |   Ocean Panel安全基线扫描                                                   |
 # +--------------------------------------------------------------------
 import sys, os
 
@@ -124,7 +124,7 @@ class san_baseline:
                 "harm": "警告",
                 "level": "1",
                 "type": "file",
-                "name": "宝塔面板登陆未开启（授权IP）限制登陆",
+                "name": "Ocean Panel登陆未开启（授权IP）限制登陆",
                 "Suggestions": "加固建议 :如果你的IP存在固定IP建议添加到面板的授权IP",
                 "repair": "首页-->面板设置->授权IP->添加IP",
             }
@@ -138,7 +138,7 @@ class san_baseline:
                     "harm": "中",
                     "level": "2",
                     "type": "file",
-                    "name": "宝塔面板登陆端口未修改",
+                    "name": "Ocean Panel登陆端口未修改",
                     "Suggestions": "加固建议 : 修改默认端口,例如8989或56641",
                     "repair": "首页-->面板设置->面板端口->修改端口-->保存",
                 }
@@ -151,7 +151,7 @@ class san_baseline:
                     "harm": "高",
                     "level": "3",
                     "type": "file",
-                    "name": "宝塔面板登陆未开启安全入口",
+                    "name": "Ocean Panel登陆未开启安全入口",
                     "Suggestions": "加固建议 : 修改安全入口例如 /123456789",
                     "repair": "首页-->面板设置->安全入口->修改安全入口-->保存",
                 }
@@ -855,7 +855,7 @@ class san_baseline:
                 tls.append('LSv1.1')
         return tls
 
-    # 是否使用宝塔防火墙
+    # 是否使用Ocean Panel防火墙
     def get_btwaf(self):
         if os.path.exists('/www/server/btwaf'):
             return True

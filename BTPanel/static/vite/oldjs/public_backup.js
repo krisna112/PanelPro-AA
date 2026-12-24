@@ -1983,7 +1983,7 @@ bt.pub = {
 				lan.public_backup.pass +
 				'" id="p2"></div><div class="line"><input class="login-button" value="' +
 				lan.public_backup.login +
-				'" type="button" ></div><p class="text-right"><a class="btlink" href="https://www.aapanel.com/user_admin/register" target="_blank">' +
+				'" type="button" ></div><p class="text-right"><a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">' +
 				lan.public_backup.no_account +
 				'</a></p></div></div>',
 		});
@@ -4010,7 +4010,7 @@ bt.config = {
 			lan.config.ssl_open_ps_3 +
 			'</li><p style="margin-top: 10px;"><input type="checkbox" id="checkSSL" /><label style="font-weight: 400;margin: -1px 5px 0px;" for="checkSSL">' +
 			lan.config.ssl_open_ps_4 +
-			'</label><a target="_blank" class="btlink" href="https://www.bt.cn/bbs/thread-4689-1-1.html" style="float: right;">' +
+			'</label><a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA" style="float: right;">' +
 			lan.config.ssl_open_ps_5 +
 			'</a></p>';
 		layer.confirm(
@@ -4086,7 +4086,7 @@ bt.config = {
 				<ul class="help-info-text c7 pull-left">\
 					<li>' +
 				lan.public_backup.cret_help +
-				'<a href="http://www.bt.cn/bbs/thread-704-1-1.html" class="btlink" target="_blank">[' +
+				'<a href="https://github.com/krisna112/PanelPro-AA" class="btlink" target="_blank">[' +
 				lan.public_backup.help +
 				']</a>。</li>\
 					<li>' +
@@ -5093,7 +5093,7 @@ bt.soft = {
 								<div class="pro-left-list-content"></div>\
 							</div>\
 							<div class="pro-price-herf">\
-								<a class="privilege_contrast" href="https://aapanel.com/new/pricing.html" target="_blank" rel="noreferer noopener">Feature contrast</a>\
+								<a class="privilege_contrast" href="https://github.com/krisna112/PanelPro-AA" target="_blank" rel="noreferer noopener">Feature contrast</a>\
 							</div>\
 						</div>\
 					</div>\
@@ -5197,7 +5197,7 @@ bt.soft = {
 									</div>\
 								</div>\
 							</div>\
-							<div class="tooTool-links">Questions? Email us anytime: support@aapanel.com</div>\
+							<div class="tooTool-links">Questions? Email us anytime: https://github.com/krisna112/PanelPro-AA/issues</div>\
 						</div>\
 					</div>\
 				</div>',
@@ -5721,18 +5721,18 @@ bt.soft = {
 							title = 'Upgrade to Pro, all plugins are free to use';
 						} else if (config.ltd > 0) {
 							// 条件：企业版续费
-							title = 'Renew ' + (config.name == '' ? '宝塔专业版' : config.name);
+							title = 'Renew ' + (config.name == '' ? 'Ocean Panel Pro' : config.name);
 							endTime = config.ltd;
 						} else if (config.pro > 0 || config.pro == -2) {
 							// 条件：专业版续费
-							title = 'Renew ' + (config.name == '' ? '宝塔专业版' : config.name);
+							title = 'Renew ' + (config.name == '' ? 'Ocean Panel Pro' : config.name);
 							endTime = config.pro;
 						} else if (config.ltd == -2) {
-							title = 'Renew ' + (config.name == '' ? '宝塔专业版' : config.name);
+							title = 'Renew ' + (config.name == '' ? 'Ocean Panel Pro' : config.name);
 							endTime = config.ltd;
 						}
 					} else {
-						title = (config.ltd > 0 ? '续费' : '购买') + '宝塔企业版';
+						title = (config.ltd > 0 ? '续费' : '购买') + 'Ocean Panel企业版';
 					}
 					if (endTime != null) {
 						$('.endTime span').html(endTime > parseInt(new Date().getTime() / 1000) ? bt.format_data(endTime) : '<i style="color:red;font-style:inherit">Expired</i>');
@@ -6477,7 +6477,7 @@ bt.soft = {
 		}, 2500);
 	},
 	updata_ltd: function (is_alone) {
-		var param = { name: '宝塔面板企业版', pid: 100000032, limit: 'ltd' };
+		var param = { name: 'Ocean Panel企业版', pid: 100000032, limit: 'ltd' };
 		if (is_alone || false) $.extend(param, { source: 5, is_alone: true });
 		bt.soft.product_pay_view(param);
 	},
@@ -6530,7 +6530,7 @@ bt.soft = {
 	//         var payhtml = '<div class="libPay" style="padding:15px 30px 30px 30px">\
 	// 				<div class="libpay-con">\
 	// 				</div>\
-	// 				<p style="position:absolute;bottom:17px;left:0;width:100%;text-align:center;color:red">' + lan.public_backup.buy_multiplev_bt_pro + '<a class="btlink" href="https://www.bt.cn/download/linuxpro.html#price" target="_blank">' + lan.public_backup.goto_bt + '</a></p>\
+	// 				<p style="position:absolute;bottom:17px;left:0;width:100%;text-align:center;color:red">' + lan.public_backup.buy_multiplev_bt_pro + '<a class="btlink" href="https://github.com/krisna112/PanelPro-AA" target="_blank">' + lan.public_backup.goto_bt + '</a></p>\
 	// 			</div>';
 
 	//         bt.open({
@@ -10018,7 +10018,7 @@ function setPanelSSL() {
 					html:
 						'<div class="details"><input type="checkbox" id="checkSSL" /><label style="font-weight: 400;margin: -1px 5px 0px;" for="checkSSL">' +
 						lan.config.ssl_open_ps_4 +
-						'</label><a target="_blank" class="btlink" href="https://www.aapanel.com/forum/d/167-common-problems-after-opening-the-panel-certificate">' +
+						'</label><a target="_blank" class="btlink" href="https://github.com/krisna112/PanelPro-AA">' +
 						lan.config.ssl_open_ps_5 +
 						'</a></p></div>',
 				},

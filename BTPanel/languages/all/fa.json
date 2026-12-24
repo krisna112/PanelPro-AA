@@ -796,7 +796,7 @@
     "The content to replace cannot be the same as the content to be replaced": "محتوایی که باید جایگزین شود نمی‌تواند با محتوایی که باید جایگزین شود یکی باشد",
     "A global reverse proxy already exists in the rewrite/nginx master configuration/vhost file": "یک پروکسی معکوس جهانی از قبل در فایل rewrite/nginx master configuration/vhost وجود دارد.",
     "Destination URL cannot be empty": "URL مقصد نمی تواند خالی باشد",
-    "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://oceanpanel.com": "URL هدف نمی تواند [http:// یا https://], باشد، لطفاً URL کامل را پر کنید، مانند: https://oceanpanel.com",
+    "The target URL cannot be [http:// or https://], please fill in the full URL, such as: https://example.com": "URL هدف نمی تواند [http:// یا https://], باشد، لطفاً URL کامل را پر کنید، مانند: https://example.com",
     "Reverse proxies are not currently available for Wordpress sites that use one-click deployment": "پروکسی معکوس در حال حاضر برای سایت های وردپرس که از استقرار با یک کلیک استفاده می کنند در دسترس نیست",
     "Proxy suspended": "پروکسی به حالت تعلیق درآمد",
     "Please enable the reverse proxy before editing!": "لطفاً قبل از ویرایش، پروکسی معکوس را فعال کنید!",

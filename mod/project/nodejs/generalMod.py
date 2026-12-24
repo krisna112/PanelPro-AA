@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
-# Author: wzz <wzz@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 import json
 import os
@@ -49,7 +49,7 @@ class main(NodeJs):
                     get.is_power_on bool 是否开机启动 True/False 非必传
                     get.max_memory_limit int 最大内存限制 4096 非必传
                     get.bind_extranet bool 是否绑定外网 True/False 依赖于get.port 非必传
-                    get.domains list 域名列表 ["www.bt.cn", "bt.cn", ...] 非必传
+                    get.domains list 域名列表 ["www.example.com", "bt.cn", ...] 非必传
                     get.project_ps string 备注 ps 非必传
         '''
         self.set_self_get(get)

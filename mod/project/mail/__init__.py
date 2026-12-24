@@ -5,7 +5,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2099 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: hwliang <hwl@aapanel.com>
+# | Author: krisna112
 # +---
 from public import print_log
 from public.hook_import import hook_import
@@ -958,7 +958,7 @@ def index_new(sub_path: str = ''):
 
 @app.route('/xterm', methods=method_post)
 def xterm():
-    # 宝塔终端管理
+    # 终端管理
     comReturn = comm.local()
     if comReturn: return comReturn
     import ssh_terminal
@@ -3670,7 +3670,7 @@ def sock_shell(ws):
 
         示例：
             p = new WebSocket('ws://192.168.1.247:8888/sock_shell')
-            p.send('ping www.bt.cn -c 100')
+            p.send('ping 1.1.1.1 -c 100')
     '''
     comReturn = comm.local()
     if comReturn:
@@ -3759,7 +3759,7 @@ def close_sock_shell():
         @param cmdstring<string> 完整命令行
         @return dict
         示例：
-            $.post('/close_sock_shell',{cmdstring:'ping www.bt.cn -c 100'})
+            $.post('/close_sock_shell',{cmdstring:'ping 1.1.1.1 -c 100'})
     '''
     comReturn = comm.local()
     if comReturn: return comReturn
@@ -3783,7 +3783,7 @@ def close_sock_shell():
 
 @sockets.route('/webssh')
 def webssh(ws):
-    # 宝塔终端连接
+    # 终端连接
     comReturn = comm.local()
     if comReturn:
         ws.send(str(comReturn))
@@ -4128,7 +4128,7 @@ def home_v2():
 
 @app.route(route_v2 + '/xterm', methods=method_all)
 def xterm_v2():
-    # 宝塔终端管理
+    # 终端管理
     comReturn = comm.local()
     if comReturn: return comReturn
     if request.method == method_get[0]:
@@ -6768,7 +6768,7 @@ def sock_shell_v2(ws):
 
         示例：
             p = new WebSocket('ws://192.168.1.247:8888/sock_shell')
-            p.send('ping www.bt.cn -c 100')
+            p.send('ping 1.1.1.1 -c 100')
     '''
     comReturn = comm.local()
     if comReturn:
@@ -6833,7 +6833,7 @@ def close_sock_shell_v2():
         @param cmdstring<string> 完整命令行
         @return dict
         示例：
-            $.post('/close_sock_shell',{cmdstring:'ping www.bt.cn -c 100'})
+            $.post('/close_sock_shell',{cmdstring:'ping 1.1.1.1 -c 100'})
     '''
     comReturn = comm.local()
     if comReturn: return comReturn
@@ -6857,7 +6857,7 @@ def close_sock_shell_v2():
 
 @sockets.route(route_v2 + '/webssh')
 def webssh_v2(ws):
-    # 宝塔终端连接
+    # 终端连接
     comReturn = comm.local()
     if comReturn:
         ws.send(str(comReturn))
@@ -7149,7 +7149,7 @@ def bind():
     if public.is_bind(): return redirect('/', 302)
     data = {}
     data['lan'] = public.GetLan('index_new')
-    # g.title = '请先绑定宝塔帐号'
+    # g.title = '请先绑定Ocean Panel'
     return render_template('index_new.html', data=data)
 
 

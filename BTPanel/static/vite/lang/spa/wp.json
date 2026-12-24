@@ -114,7 +114,7 @@
 			"index_2": "Descripción del formato:",
 			"index_3": "Formato por lotes: Dominio {'|'} Título del sitio web {'|'} Cuenta de administrador {'|'} Contraseña de administrador {'|'} Prefijo",
 			"index_4": "Formato de dominio: admite múltiples dominios, separados por comas (por ejemplo: a.com,b.com)",
-			"index_7": "por ej. oceanpanel.com{'|'}mi blog{'|'}admin{'|'}contraseña123456{'|'}wp_",
+			"index_7": "por ej. example.com{'|'}mi blog{'|'}admin{'|'}contraseña123456{'|'}wp_",
 			"index_5": "Un sitio por línea. Si la contraseña está vacía, el sistema generará automáticamente una contraseña segura.",
 			"index_6": "Si configura el prefijo wp_, el sistema generará automáticamente un sufijo aleatorio.",
 			"index_8": "Por favor ingrese los datos del lote",

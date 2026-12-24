@@ -76,7 +76,7 @@
 				"form_5": "Spécifier IP",
 				"form_6": "Veuillez saisir l'IP spécifié, plusieurs IP doivent être séparés par \", ou des pauses de ligne. par exemple 192.168.1.1, 192.168.1.2",
 				"form_7": "Spécifier le domaine",
-				"form_8": "Veuillez saisir le domaine spécifié. par exemple www.oceanpanel.com",
+				"form_8": "Veuillez saisir le domaine spécifié. par exemple www.example.com",
 				"form_9": "Stratégie",
 				"form_10": "Direction",
 				"form_11": "Remarques",

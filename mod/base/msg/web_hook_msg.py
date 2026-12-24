@@ -18,7 +18,7 @@ import json
 import public
 # config = {
 #     "name": "default",
-#     "url": "https://www.bt.cn",
+#     "url": "https://www.example.com",
 #     "query": {
 #         "aaa": "111"
 #     },

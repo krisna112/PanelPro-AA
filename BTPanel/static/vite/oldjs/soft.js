@@ -685,11 +685,11 @@ var soft = {
 				'Security Reminder: Ocean Panel officially conducted a security audit before the third-party plug-in was put on the shelves, but there may be security risks. Please check it out before using it in the production environment.'
 			);
 			btn_ground = soft.render_tips_btn(btn_ground, [
-				//{title:'免费入驻',href:'https://www.bt.cn/developer/',rel:'noreferrer noopener',target:'_blank',btn:'免费入驻',class:'btn btn-success btn-xs va0',style:"margin-left:10px;"},
+				//{title:'免费入驻',href:'https://github.com/krisna112/PanelPro-AA',rel:'noreferrer noopener',target:'_blank',btn:'免费入驻',class:'btn btn-success btn-xs va0',style:"margin-left:10px;"},
 				{
 					title: 'Get third-party apps',
 					rel: 'noreferrer noopener',
-					href: 'https://www.bt.cn/bbs/forum-40-1.html',
+					href: 'https://github.com/krisna112/PanelPro-AA',
 					target: '_blank',
 					btn: 'Get third-party apps',
 					class: 'btn btn-success btn-xs va0 ml15',
@@ -714,11 +714,11 @@ var soft = {
 			]);
 			$(el).append(tips_info.addClass('alert-danger'));
 		} else if (type == 11) {
-			explain.text('BT one click宝塔一键部署已上线，诚邀全球优秀项目入驻(限项目官方) ');
+			explain.text('BT one click一键部署已上线，诚邀全球优秀项目入驻(限项目官方) ');
 			btn_ground = soft.render_tips_btn(btn_ground, [
 				{
 					title: '免费入驻',
-					href: 'https://www.bt.cn/bbs/thread-33063-1-1.html',
+					href: 'https://github.com/krisna112/PanelPro-AA',
 					rel: 'noreferrer noopener',
 					target: '_blank',
 					btn: '免费入驻',
@@ -803,7 +803,7 @@ var soft = {
 				} else {
 					if (type == 12 && ltd < 0 && pro >= 0) {
 						explain.html(
-							'企业版可以免费使用专业版及企业版插件，了解专业版和企业版的区别，请点击<a href="https://www.bt.cn/download/linux.html" target="_blank" class="btlink ml5">查看详情</a>。<a href="https://www.bt.cn/bbs/forum.php?mod=viewthread&tid=50342&page=1&extra=#pid179211" target="_blank" class="btlink ml5">《专业版升级企业版教程》</a>'
+							'企业版可以免费使用专业版及企业版插件，了解专业版和企业版的区别，请点击<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="btlink ml5">查看详情</a>。<a href="https://github.com/krisna112/PanelPro-AA" target="_blank" class="btlink ml5">《专业版升级企业版教程》</a>'
 						);
 						$(el).append(tips_info.addClass('alert-ltd-success'));
 						return false;
@@ -983,7 +983,7 @@ var soft = {
 				tbody =
 					'<div class="alert alert-info" style="margin-bottom: 10px;">\
                         <strong class="mr5">Ocean Panel one-click deployment has been launched, and we invite global outstanding projects to settle in (limited to project officials)</strong>\
-                        <a class="btn btn-success btn-xs mr5" href="https://www.bt.cn/bbs/thread-33063-1-1.html" target="_blank">Free entry</a>\
+                        <a class="btn btn-success btn-xs mr5" href="https://github.com/krisna112/PanelPro-AA" target="_blank">Free entry</a>\
                         <a class="btn btn-success btn-xs" onclick="soft.input_package()">Import project</a>\
                         </div><div class="onekey-menu-sub onekey-type" style="margin-bottom:15px">';
 

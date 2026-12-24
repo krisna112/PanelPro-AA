@@ -4,7 +4,7 @@
 # -------------------------------------------------------------------
 # Copyright (c) 2015-2099 Ocean Panel(http://www.aapanel.com) All rights reserved.
 # -------------------------------------------------------------------
-# Author: wzz <wzz@aapanel.com>
+# Author: krisna112
 # -------------------------------------------------------------------
 
 # ------------------------------
@@ -110,7 +110,7 @@ class main(NodeJs):
                         get.is_power_on bool 是否开机启动 True/False 非必传
                         get.max_memory_limit int 最大内存限制 4096 非必传
                         get.bind_extranet bool 是否绑定外网 True/False 依赖于get.port 非必传
-                        get.domains list 域名列表 ["www.bt.cn", "bt.cn", ...] 非必传
+                        get.domains list 域名列表 ["www.example.com", "bt.cn", ...] 非必传
                         get.project_ps string 备注 ps 非必传
                     pm2项目：
                         get.project_type string 项目类型 nodejs/pm2/general 必传
@@ -130,7 +130,7 @@ class main(NodeJs):
                         get.release_firewall bool 是否放行防火墙 True/False 非必传
                         get.is_power_on bool 是否开机启动 True/False 非必传
                         get.bind_extranet bool 是否绑定外网 True/False 依赖于get.port 非必传
-                        get.domains list 域名列表 ["www.bt.cn", "bt.cn", ...] 非必传
+                        get.domains list 域名列表 ["www.example.com", "bt.cn", ...] 非必传
                         get.project_ps string 备注 ps 非必传
                     general项目：
                         get.project_type string 项目类型 nodejs/pm2/general 必传
@@ -146,7 +146,7 @@ class main(NodeJs):
                         get.is_power_on bool 是否开机启动 True/False 非必传
                         get.max_memory_limit int 最大内存限制 4096 非必传
                         get.bind_extranet bool 是否绑定外网 True/False 依赖于get.port 非必传
-                        get.domains list 域名列表 ["www.bt.cn", "bt.cn", ...] 非必传
+                        get.domains list 域名列表 ["www.example.com", "bt.cn", ...] 非必传
                         get.project_ps string 备注 ps 非必传
         '''
         public.set_module_logs('node_site_{}'.format(get.get("project_type", None)), 'create_app', 1)

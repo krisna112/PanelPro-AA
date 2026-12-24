@@ -4,7 +4,7 @@
 #-------------------------------------------------------------------
 # Copyright (c) 2015-2020 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
-# Author: zhwen <zhw@aapanel.com>
+# Author: krisna112
 #-------------------------------------------------------------------
 
 #------------------------------
@@ -25,7 +25,7 @@ class FileExecuteDeny:
     def get_file_deny(self,args):
         '''
         # 添加某个网站禁止运行PHP
-        author: zhwen<zhw@aapanel.com>
+        author: krisna112
         :param args: website 网站名 str
         :return:
         '''
@@ -115,7 +115,7 @@ class FileExecuteDeny:
     def set_file_deny(self,args):
         '''
         # 添加某个网站禁止运行PHP
-        author: zhwen<zhw@aapanel.com>
+        author: krisna112
         :param args: website 网站名 str
         :param args: deny_name 规则名称 str
         :param args: suffix 禁止访问的后续名 str
@@ -242,7 +242,7 @@ class FileExecuteDeny:
     def del_file_deny(self,args):
         '''
         # 添加某个网站禁止运行PHP
-        author: zhwen<zhw@aapanel.com>
+        author: krisna112
         :param args: website 网站名 str
         :param args: deny_name 规则名称 str
         :return:

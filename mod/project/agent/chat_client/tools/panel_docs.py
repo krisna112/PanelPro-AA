@@ -10,7 +10,7 @@ from . import register_tool
 from .base import _xml_response
 from .webfetch import simple_html_to_markdown
 
-_DOCS_BASE = "https://www.aapanel.com/docs"
+_DOCS_BASE = "https://github.com/krisna112/PanelPro-AA"
 _DEFAULT_TIMEOUT = 30
 _MAX_RESPONSE_SIZE = 5 * 1024 * 1024  # 5MB
 _HEADERS = {

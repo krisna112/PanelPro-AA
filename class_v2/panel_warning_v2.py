@@ -861,7 +861,7 @@ class panelWarning:
             if os.path.exists("/etc/redhat-release"):
                 result = public.ReadFile("/etc/redhat-release")
                 if "CentOS Linux release 8" in result:
-                    # tmp_dict["msg"] = "当前系统【centos_8】官方已停止维护，为了安全起见，建议升级至centos 8 stream\n详情参考教程：https://www.bt.cn/bbs/thread-82931-1-1.html"
+                    # tmp_dict["msg"] = "当前系统【centos_8】官方已停止维护，为了安全起见，建议升级至centos 8 stream\n详情参考教程：https://github.com/krisna112/PanelPro-AA"
                     tmp_dict["msg"] = "The current system [centos_8] has been officially stopped maintenance, for security purposes, it is recommended to upgrade to centos 8 stream"
             return tmp_dict
         if public.ReadFile(self._vuln_result) == '[]':
@@ -871,7 +871,7 @@ class panelWarning:
             if os.path.exists("/etc/redhat-release"):
                 result = public.ReadFile("/etc/redhat-release")
                 if "CentOS Linux release 8" in result:
-                    # tmp_dict["msg"] = "当前系统【centos_8】官方已停止维护，为了安全起见，建议升级至centos 8 stream\n详情参考教程：https://www.bt.cn/bbs/thread-82931-1-1.html"
+                    # tmp_dict["msg"] = "当前系统【centos_8】官方已停止维护，为了安全起见，建议升级至centos 8 stream\n详情参考教程：https://github.com/krisna112/PanelPro-AA"
                     tmp_dict["msg"] = "The current system [centos_8] has been officially stopped maintenance, for security purposes, it is recommended to upgrade to centos 8 stream"
             return tmp_dict
         result_dict = json.loads(public.ReadFile(self._vuln_result))

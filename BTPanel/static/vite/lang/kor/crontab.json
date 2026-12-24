@@ -197,7 +197,7 @@
 			"index_35": "백업 디렉터리",
 			"index_36": "웹쉘",
 			"index_37": "동기화 시간",
-			"index_38": "기본적으로 NTP 서버의 시간을 동기화하고, 실패할 경우 Ocean Panel.com의 서버 시간을 동기화합니다.",
+			"index_38": "기본적으로 NTP 서버의 시간을 동기화하고, 실패할 경우 example.com의 서버 시간을 동기화합니다.",
 			"index_39": "RAM 정리",
 			"index_40": "PHP, MySQL, PURE-FTPD, Apache, Nginx의 메모리 공간을 해제합니다. 매일 자정에 실행하는 것이 좋습니다!",
 			"index_41": "접속 URL",

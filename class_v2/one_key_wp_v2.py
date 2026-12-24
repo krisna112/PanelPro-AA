@@ -4,7 +4,7 @@
 # +-------------------------------------------------------------------
 # | Copyright (c) 2015-2016 Ocean Panel All rights reserved.
 # +-------------------------------------------------------------------
-# | Author: zhwen <zhwen@aapanel.com>
+# | Author: krisna112
 # +-------------------------------------------------------------------
 import os
 import time
@@ -1395,7 +1395,7 @@ _aap_success(array(
             if re.search(rep_domain, args.domain):
                 values['domain'] = public.xssencode2(args.domain)
             else:
-                return public.return_message(-1, 0, public.lang("Please check if the [{}] format is correct For example: {}", "domain", "oceanpanel.com"))
+                return public.return_message(-1, 0, public.lang("Please check if the [{}] format is correct For example: {}", "domain", "example.com"))
         if hasattr(args, 'weblog_title'):
             values['weblog_title'] = public.xssencode2(args.weblog_title)
 

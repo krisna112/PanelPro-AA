@@ -251,7 +251,7 @@
 	"4c9c0eb283eda5aa5c4a8c8c86df15eb": "Formatbeschreibung:",
 	"d36103913ac2fe791d17be0fa8d69d49": "Stapelformat: Domain {'|'} Website-Titel {'|'} Admin-Konto {'|'} Admin-Passwort {'|'} Präfix",
 	"9ffd4c6ccbafc6c32a32ff354808e4bb": "Domänenformat: Unterstützt mehrere Domänen, getrennt durch Kommas (z. B.: a.com,b.com)",
-	"94ba5b2e80d63c99f45adfba8485afe8": "z.B. oceanpanel.com{'|'}mein Blog{'|'}admin{'|'}pass123456{'|'}wp_",
+	"94ba5b2e80d63c99f45adfba8485afe8": "z.B. example.com{'|'}mein Blog{'|'}admin{'|'}pass123456{'|'}wp_",
 	"decac45ddce192fc04d7a8143151b5b5": "Eine Site pro Zeile. Wenn das Passwort leer ist, generiert das System automatisch ein sicheres Passwort.",
 	"7d334a13bf3e93e8eff7d4c344b79ac9": "Wenn Sie das Präfix wp_ festlegen, generiert das System automatisch ein zufälliges Suffix.",
 	"8329ddd883c86d197cd5c890ed4b379a": "Bitte geben Sie Chargendaten ein",

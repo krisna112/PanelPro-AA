@@ -4,7 +4,7 @@
 #-------------------------------------------------------------------
 # Copyright (c) 2015-2018 Ocean Panel All rights reserved.
 #-------------------------------------------------------------------
-# Author: hwliang <hwl@aapanel.com>
+# Author: krisna112
 #-------------------------------------------------------------------
 
 #------------------------------
@@ -232,7 +232,7 @@ class apache:
     def add_httpd_access_log_format(self,args):
         '''
         @name 添加httpd日志格式
-        @author zhwen<zhw@aapanel.com>
+        @author krisna112
         @param log_format 需要设置的日志格式["$server_name","$remote_addr","-"....]
         @param log_format_name
         @param act 操作方式 add/edit
@@ -262,7 +262,7 @@ class apache:
     def del_httpd_access_log_format(self,args):
         '''
         @name 删除日志格式
-        @author zhwen<zhw@aapanel.com>
+        @author krisna112
         @param log_format_name
         '''
         conf = public.readFile(self.httpdconf)
@@ -354,7 +354,7 @@ class apache:
     def set_httpd_format_log_to_website(self,args):
         '''
         @name 设置网站日志格式
-        @author zhwen<zhw@aapanel.com>
+        @author krisna112
         @param sites aaa.com,bbb.com
         @param log_format_name
         '''

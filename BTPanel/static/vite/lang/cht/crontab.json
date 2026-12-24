@@ -197,7 +197,7 @@
 			"index_35": "備份目錄",
 			"index_36": "webshell",
 			"index_37": "同步時間",
-			"index_38": "默認情況下將NTP服務器的時間同步，並在失敗時同步BT.CN的服務器時間。",
+			"index_38": "預設從 NTP 伺服器同步時間，失敗時改用 pool.ntp.org。",
 			"index_39": "釋放內存",
 			"index_40": "釋放PHP，MySQL，Pure-FTPD，Apache，Nginx的內存足跡，建議每天午夜執行它！",
 			"index_41": "訪問URL",

@@ -21,7 +21,7 @@ def main():
             ret = public.return_is_send_info()
             for key in ret:
                 if ret[key]:
-                    ret = public.send_body_words(key, '宝塔消息提醒', msg)
+                    ret = public.send_body_words(key, 'Ocean Panel消息提醒', msg)
                     if ret:
                         is_send = True
             pdata = {}

@@ -568,7 +568,7 @@ class Acme_V2(Sites):
     _debug = False
     _conf_file_v2 = 'config/letsencrypt_v2.json'
     _request_type = 'curl'
-    _user_agent = "BaoTa/1.0 (+https://www.bt.cn)"
+    _user_agent = "OceanPanel/1.0"
     _replay_nonce = None
     _acme_timeout = 30
     _verify = False
@@ -2012,7 +2012,7 @@ root_cert.csr   根证书
 cert.csr        域名证书
 fullchain.pfx   用于IIS的证书格式
 
-如何在宝塔面板使用：
+如何在Ocean Panel使用：
 privkey.pem         粘贴到密钥输入框
 fullchain.pem       粘贴到证书输入框
 '''

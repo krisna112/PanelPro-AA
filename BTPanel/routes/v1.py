@@ -27,7 +27,7 @@ def home():
 
 @app.route('/xterm', methods=method_all)
 def xterm():
-    # 宝塔终端管理
+    # 终端管理
     comReturn = comm.local()
     if comReturn: return comReturn
     if request.method == method_get[0]:
@@ -2036,7 +2036,7 @@ def sock_shell(ws):
 
         示例：
             p = new WebSocket('ws://192.168.1.247:8888/sock_shell')
-            p.send('ping www.bt.cn -c 100')
+            p.send('ping 1.1.1.1 -c 100')
     '''
     comReturn = comm.local()
     if comReturn:
@@ -2121,7 +2121,7 @@ def close_sock_shell():
         @param cmdstring<string> 完整命令行
         @return dict
         示例：
-            $.post('/close_sock_shell',{cmdstring:'ping www.bt.cn -c 100'})
+            $.post('/close_sock_shell',{cmdstring:'ping 1.1.1.1 -c 100'})
     '''
     comReturn = comm.local()
     if comReturn: return comReturn
@@ -2144,7 +2144,7 @@ def close_sock_shell():
 
 @sockets.route('/webssh')
 def webssh(ws):
-    # 宝塔终端连接
+    # 终端连接
     comReturn = comm.local()
     if comReturn:
         ws.send(str(comReturn))

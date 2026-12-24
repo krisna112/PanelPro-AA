@@ -1560,7 +1560,7 @@ var lan = {
         "ssl_tips3": "Valid for 1 year, renewal is not supported, reapplication is required after expiration",
         "ssl_tips4": "It is recommended to use a domain name with a secondary domain name of www to apply for a certificate, so that the system will give away the top-level domain name as an optional name by default",
         "ssl_tips5": "When you do not specify a SSL default site, if you use HTTPS to access a site that does not have SSL enabled, you will directly access a site that has SSL enabled",
-        "ssl_tips6": "99% of users can easily deploy themselves, if you don't understand, <a class='btlink' href='https://www.bt.cn/yunwei' target='_blank'>Ocean Panel provides certificate deployment service 50 yuan Once</a>",
+        "ssl_tips6": "99% of users can easily deploy themselves, if you don't understand, <a class='btlink' href='https://github.com/krisna112/PanelPro-AA' target='_blank'>Ocean Panel provides certificate deployment service 50 yuan Once</a>",
 "ssl_tips7": "When no SSL default site is specified, a site without SSL will use HTTPS to access the site with SSL enabled",
 		"ssl_tips8": "If you cannot access HTTPS after enabling it, please check whether the security group has properly released port 443",
         "checking_mode": "Verification mode",
@@ -1751,7 +1751,7 @@ var lan = {
 			"cert_type": "Certificate type:",
 			"cert_type1": "Other Certificate",
 			"cert_type2": "Let's Encrypt",
-			"cert_type3": "宝塔SSL",
+			"cert_type3": "Ocean Panel SSL",
 			"cert_type4": "Business Certificate",
 			"other_cert": "Other Certificate",
 			"cert_brand": "Brand:",
@@ -1791,15 +1791,15 @@ var lan = {
 			"increase_seo":"Increase SEO weight",
 			"indemnity_guarantee":"Indemnity guarantee",
 			"refund_failure":"Refund for failure",
-			"official_use":"Official recommendation (oceanpanel.com is also used)",
+			"official_use":"Official recommendation (example.com is also used)",
 			"apply_certificate":"Application certificate",
 			"certificate_type":"Certificate type",
 			"expire_date":"Expire date",
 			"get_certificate_list":"Please wait while obtaining the certificate list",
 			"bus_tip1":"If your site uses CDN, high-defence IP, reverse proxy, 301 redirect, etc., it may lead to validation failure",
 			"bus_tip2":"Certificates can be purchased for many years, and can only be issued once a year (valid for one year), and need to be renewed within 30 days before expiration (domain verification is not required for renewal)",
-			"bus_tip3":"Apply for www.oceanpanel.com certificate with www as the secondary domain name, binding and resolving the top-level domain (oceanpanel.com) is required, otherwise the verification will fail",
-			"bus_tip4":"Compared with ordinary certificates, commercial certificates have higher security, compensation protection and support for wildcard and multi-domain names <a class=\"btlink\" href=\"https://www.aapanel.com/forum/d/19277-business-ssl-certificate-tutorial\" target=\"_blank\">how to validate the commercial certificate?</a>",
+			"bus_tip3":"Apply for www.example.com certificate with www as the secondary domain name, binding and resolving the top-level domain (example.com) is required, otherwise the verification will fail",
+			"bus_tip4":"Compared with ordinary certificates, commercial certificates have higher security, compensation protection and support for wildcard and multi-domain names <a class=\"btlink\" href=\"https://github.com/krisna112/PanelPro-AA\" target=\"_blank\">how to validate the commercial certificate?</a>",
 			"no_cert":"No certificate",
 			"expire_date_text":function (day) {
 				return day + ' days remaining'
@@ -1883,12 +1883,12 @@ var lan = {
 			"buy_cert":"Purchase of business certificate",
 			"get_apply_cert":"Please wait while obtaining certificate information",
 			"cust_domain":"Customize the domain name",
-			"cust_place":"single domain, e.g. www.bt.cn",
+			"cust_place":"single domain, e.g. www.example.com",
 			"cust_tip1":"Before applying, please ensure that the domain name has been resolved, if it is not resolved, the review will fail (including the root domain name).",
-			"cust_tip2":"To apply for the certificate that uses www as the second-level domain name www.bt.cn, you need to bind and resolve the top-level domain name (bt.cn); otherwise, the verification fails",
+			"cust_tip2":"To apply for the certificate that uses www as the second-level domain name www.example.com, you need to bind and resolve the top-level domain name (bt.cn); otherwise, the verification fails",
 			"cust_tip3":"Optional name gift rules for SSL certificates:",
-			"cust_tip4":"Apply for a root domain name (e.g.bt.cn) and give away a www domain name (e.g. www.bt.cn)",
-			"cust_tip5":"Apply for a domain name whose host is www (e.g. : www.bt.cn), and give away a domain name of the upper level (e.g. : bt.cn).",
+			"cust_tip4":"Apply for a root domain name (e.g.bt.cn) and give away a www domain name (e.g. www.example.com)",
+			"cust_tip5":"Apply for a domain name whose host is www (e.g. : www.example.com), and give away a domain name of the upper level (e.g. : bt.cn).",
 			"cust_tip6":"Apply for another second-level domain name (e.g.app.bt.cn), and give away a domain name with the next level www (e.g. www.app.bt.cn).",
 			"sing_domain_err":"Single domain name format is incorrect, please re-enter",
 			"sing_domain_more":"The current certificate is a single domain name certificate, and wildcard application is not supported",
@@ -1953,7 +1953,7 @@ var lan = {
 				return 'Multi-domain wildcard certificate, one domain name per line, support '+ num +' domain names, mandatory fields, such as \r*.bt.cn\r*.btest.cn'
 			},
 			"more_cert_pl2":function(num){
-				return 'Multiple domain name certificate, one domain name per row, supports '+ num +' domain names, for example, \rwww.bt.cn\rwww.bttest.cn'
+				return 'Multiple domain name certificate, one domain name per row, supports '+ num +' domain names, for example, \rwww.example.com\rwww.example.org'
 			},
 			"inpro_cert_info":"Improve business certificate information",
 		}
