@@ -1,7 +1,7 @@
 ;(() => {
 	const stylesheetSelector = "link[rel=stylesheet]"
 	const loaded = new Set(Array.from(document.querySelectorAll(stylesheetSelector)).map(link => link.href))
-	const version = "1796111368028"
+	const version = "1796111369050"
 	const findLoadedLink = href => Array.from(document.querySelectorAll(stylesheetSelector)).find(link => link.href === href)
 	const removeAfterLoad = (freshLink, staleLink) => {
 		const remove = () => staleLink.remove()
@@ -28,4 +28,4 @@
 		removeAfterLoad(freshLink, link)
 	}
 })();
-import{r as e}from"./rolldown-runtime.js?v=1796111368050";import{An as t,Br as n,Cn as r,En as i,Ln as a,Mn as o,Mr as s,Zn as c,gr as l,ii as u}from"./vendor-utils.js?v=1796111368050";import{c as d,l as f,s as p,t as m,u as h}from"./view-mail.js?v=1796111368050";a(),l(),n();var g={class:`p-40px`},_=o({__name:`index`,setup(e){return(e,n)=>(c(),i(`div`,g,[r(`div`,null,` columns_source:`+u(s(f)),1),r(`div`,null,` column_map:`+u(s(d)),1),r(`div`,null,` cell_map:`+u(s(p)),1),r(`div`,null,` comp_map:`+u(s(h)),1),t(m)]))}}),v=e({default:()=>y}),y=_;export{v as t};
+import{r as e}from"./rolldown-runtime.js?v=1796111369050";import{An as t,Br as n,Cn as r,En as i,Ln as a,Mn as o,Mr as s,Zn as c,gr as l,ii as u}from"./vendor-utils.js?v=1796111369050";import{c as d,l as f,s as p,t as m,u as h}from"./view-mail.js?v=1796111369050";a(),l(),n();var g={class:`p-40px`},_=o({__name:`index`,setup(e){return(e,n)=>(c(),i(`div`,g,[r(`div`,null,` columns_source:`+u(s(f)),1),r(`div`,null,` column_map:`+u(s(d)),1),r(`div`,null,` cell_map:`+u(s(p)),1),r(`div`,null,` comp_map:`+u(s(h)),1),t(m)]))}}),v=e({default:()=>y}),y=_;export{v as t};
