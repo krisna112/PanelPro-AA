@@ -4939,90 +4939,40 @@ def get_pd(args=None):
         @param args:
         @return tuple[html, pro, ltd]
     """
-    from BTPanel import cache
-
-    # 专业版到期时间 -1.过期 0.永久授权 >0.到期时间
-    pro = -1
-
-    # 企业版到期时间 -1.过期 0.永久授权 >0.到期时间
+    # Local Pro unlock. The new UI treats get_pd[1] > -1 as Professional.
+    # Skip the cloud soft list so an unbound panel is not reported as FREE
+    # and the pay dialog does not open. Plugin downloads still use the
+    # official API.
+    pro = int(time.time()) + 86400 * 365 * 100
     ltd = -1
-
-    # HTML文本
-    htm = '<span class="btpro-free" onclick="bt.soft.renew_pro()" title="Click to get PRO">FREE</span>'
-
-    try:
-        # 获取当前时间
-        cur_time = int(time.time())
-
-        p_token = cache.get('p_token')
-
-        if p_token is None:
-            p_token = 'bmac_' + Md5(get_mac_address())
-            cache.set('p_token', p_token)
-
-        tmp_f = '/tmp/' + p_token
-        p_token_time_f = '/tmp/{}.time'.format(p_token)
-
-        # 修复 p_token_time_f文件内容异常导致int转换失败的问题
-        cache_missing = not os.path.exists(tmp_f) or not os.path.exists(p_token_time_f)
-        time_content = readFile(p_token_time_f)
-        if time_content and time_content.strip().isdigit():
-            token_expire_time = int(time_content.strip()) + 86400
-        else:
-            token_expire_time = 0  # 视为已过期
-
-        # 检查缓存是否失效
-        if cache_missing or token_expire_time <= cur_time:
-        # if not os.path.exists(tmp_f) or not os.path.exists(p_token_time_f) or int(readFile(p_token_time_f).strip()) + 86400 <= cur_time:
-            # 检查用户是否登录，登录后才获取授权信息
-            userinfo_f = '{}/data/userInfo.json'.format(get_panel_path())
-            if os.path.exists(userinfo_f) and os.path.getsize(userinfo_f) > 10:
-                # 缓存失效时重新获取授权信息
-                plugin_list = load_soft_list()
-
-                if isinstance(plugin_list, dict):
-                    pro = plugin_list.get('pro', -1)
-                    # ltd = plugin_list.get('ltd', -1)
-
-                    writeFile(tmp_f, str(pro), 'w')
-                    writeFile(p_token_time_f, str(cur_time), 'w')
-
-        tmp = readFile(tmp_f)
-        if tmp:
-            pro = int(tmp)
-
-        # [Pro unlock] Force PRO locally with a far-future expiry. A positive value is
-        # required because frontend Pro gates check `pro_end > 0` (e.g. one-click repair),
-        # while backend Pro gates are already forced true. No cloud subscription needed.
-        pro = int(time.time()) + 86400 * 365 * 100
-
-        if ltd < 1:
-            if ltd == -2:
-                htm = '<span class="btltd-gray"><span style="color: #fc6d26;font-weight: bold;margin-right:5px">EXPIRED</span><a class="btlink" onclick="bt.soft.updata_ltd()">RENEW</a></span>'
-            elif pro == -1:
-                htm = '<span class="btpro-free" onclick="bt.soft.renew_pro()" title="Click to get PRO">FREE</span>'
-            elif pro == -2:
-                htm = '<span class="btpro-gray"><span style="color: #fc6d26;font-weight: bold;margin-right:5px">EXPIRED</span><a class="btlink" onclick="bt.soft.renew_pro()">RENEW</a></span>'
-            if pro >= 0 and ltd in [-1, -2]:
-                if pro == 0:
-                    tmp2 = 'Lifetime'
-                    htm = '<span class="btpro">Expire:<span style="color: #fc6d26;font-weight: bold;">{0}</span></span>'.format(
-                        tmp2)
-                else:
-                    tmp2 = time.strftime('%Y-%m-%d', time.localtime(pro))
-                    htm = '<span class="btpro">Expire: <span style="color: #fc6d26;font-weight: bold;margin-right:5px">{0}</span><a class="btlink" onclick="bt.soft.renew_pro()">RENEW</a></span>'.format(
-                        tmp2)
-            else:
-                htm = '<span class="btpro-gray" onclick="bt.soft.updata_pro()" title="Click to get PRO">FREE</span>'
-        else:
-            htm = '<span class="btltd">Expire: <span style="color: #fc6d26;font-weight: bold;margin-right:5px">{}</span><a class="btlink" onclick="bt.soft.renew_pro()">RENEW</a></span>'.format(
-                time.strftime('%Y-%m-%d', time.localtime(ltd)))
-
-    except:
-        from traceback import format_exc
-        print_log(format_exc())
-
+    expire = time.strftime('%Y-%m-%d', time.localtime(pro))
+    htm = (
+        '<span class="btpro">Expire: '
+        '<span style="color: #fc6d26;font-weight: bold;margin-right:5px">{0}</span>'
+        '</span>'
+    ).format(expire)
     return htm, pro, ltd
+
+
+def apply_local_pro_payload(result):
+    """
+    The Vue pay dialog reads get_pd from get_public_config. That payload is
+    built in the v2 public model from the cloud soft list, which stays unpaid
+    when the panel is not bound. Stamp the local Pro tuple onto the response.
+    """
+    if not isinstance(result, dict):
+        return result
+    message = result.get('message')
+    if isinstance(message, dict):
+        payload = message
+    else:
+        payload = result
+    if not any(key in payload for key in ('get_pd', 'user_info', 'task_count', 'install_finished')):
+        return result
+    htm, pro, ltd = get_pd()
+    payload['get_pd'] = [htm, int(pro), int(ltd)]
+    payload['isPro'] = True
+    return result
 
 
 # 名称输入系列化
@@ -9432,14 +9382,16 @@ def _unlock_local_pro_waf(plugin_list_data):
     The cloud soft list still marks Nginx/Apache WAF unpaid (endtime < 0),
     so the store and the WAF page open the pay dialog instead of the installer.
     Stamp a far-future endtime so those screens use the stock install request.
+    Also stamp the panel pro time. The pay dialog treats pro <= -1 as FREE.
     The package is still downloaded from the official plugin API.
     """
     if not isinstance(plugin_list_data, dict):
         return plugin_list_data
+    end_at = int(time.time()) + 86400 * 365 * 100
+    plugin_list_data['pro'] = end_at
     items = plugin_list_data.get('list')
     if not isinstance(items, list):
         return plugin_list_data
-    end_at = int(time.time()) + 86400 * 365 * 100
     for item in items:
         if not isinstance(item, dict):
             continue

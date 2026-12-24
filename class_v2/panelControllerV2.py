@@ -114,6 +114,8 @@ class Controller:
         hook_result = public.exec_hook(hook_index,hook_data)
         if isinstance(hook_result,dict):
             result = hook_result['result']
+        if mod_name == 'publicModel' and def_name in ('get_public_config', 'get_public_config_simple'):
+            result = public.apply_local_pro_payload(result)
         return result
 
 
