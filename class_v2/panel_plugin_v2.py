@@ -2632,6 +2632,11 @@ class panelPlugin:
 
     #获取配置模板
     def getConfigHtml(self,get):
+        if get.name == 'disk_analysis':
+            import ocean_disk_analysis
+            html_body = ocean_disk_analysis.render_index_html()
+            from flask import Response as _Resp
+            return _Resp(html_body, content_type='text/html; charset=utf-8', headers={'Cache-Control': 'no-store'})
         filename = self.__install_path + '/' + get.name + '/index.html'
         if not os.path.exists(filename): return public.return_message(-1, 0, public.lang("This plugin does NOT have template!"))
         mimetype = 'text/html'

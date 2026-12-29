@@ -25,7 +25,7 @@ PLUGIN_VERSION = '2.0.0'
 PLUGIN_AUTHOR = 'Ocean Panel'
 PLUGIN_PS = 'Scan directory sizes, find large files, and safely clean server junk files'
 PANEL_PATH = '/www/server/panel'
-SCRIPT_ASSET = '/static/js/ocean-disk-analysis.js?v=1796111369063'
+SCRIPT_ASSET = '/static/js/ocean-disk-analysis.js?v=1796111369064'
 
 _SKIP_VIRTUAL_DIRS = frozenset({
     '/proc', '/sys', '/dev', '/run',
@@ -291,6 +291,10 @@ def _plugin_files():
         'index.html': index_html,
         'version_check.pl': PLUGIN_VERSION + '\n',
     }
+
+
+def render_index_html():
+    return _plugin_files()['index.html']
 
 
 def stage_plugin_package(tmp_root='/www/server/panel/temp', install_path='/www/server/panel/plugin', install_opt='i'):

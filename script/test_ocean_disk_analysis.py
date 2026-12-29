@@ -152,8 +152,9 @@ class OceanDiskAnalysisTest(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('ocean_disk_analysis_v2', v2_path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        for name in ('ocean_disk_analysis', 'build_plugin_descriptor', 'stage_plugin_package'):
+        for name in ('ocean_disk_analysis', 'build_plugin_descriptor', 'stage_plugin_package', 'render_index_html'):
             self.assertTrue(callable(getattr(mod, name)))
+        self.assertIn('ocean-disk-analysis.js?v=1796111369064', mod.render_index_html())
 
 
 if __name__ == '__main__':

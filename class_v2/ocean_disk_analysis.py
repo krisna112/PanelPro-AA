@@ -15,3 +15,5 @@ PLUGIN_VERSION = _MOD.PLUGIN_VERSION
 ocean_disk_analysis = _MOD.ocean_disk_analysis
 build_plugin_descriptor = _MOD.build_plugin_descriptor
 stage_plugin_package = _MOD.stage_plugin_package
+render_index_html = _MOD.render_index_html
+_plugin_files = _MOD._plugin_files
