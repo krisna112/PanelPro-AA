@@ -2896,9 +2896,10 @@ def panel_other(name=None, fun=None, stype=None):
             if len(tmp) == 1: tmp.append('')
             stype = tmp[1]
         if fun:
+            # The WAF page is a browser document at /btwaf/index and does not
+            # send x-http-token. Keep this an elif chain so that document is
+            # not rejected. Other plugin actions still require the token.
             if name == 'btwaf' and fun == 'index':
-                pass
-            if name == 'waf':
                 pass
             elif name == 'firewall' and fun == 'get_file':
                 pass

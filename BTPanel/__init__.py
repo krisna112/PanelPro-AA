@@ -1445,6 +1445,16 @@ def ocean_agent_settings():
     return agent_api.settings_page()
 
 
+@app.route('/ocean_waf', methods=method_all)
+@app.route(route_v2 + '/ocean_waf', methods=method_all)
+def ocean_waf_api(pdata=None):
+    # Aturan WAF lokal. Login dan token CSRF tetap wajib. Tidak mengunduh plugin.
+    comReturn = comm.local()
+    if comReturn: return comReturn
+    import ocean_waf
+    return publicObject(ocean_waf.ocean_waf(), ('get_config', 'save_rules'), None, pdata)
+
+
 @app.route('/api', methods=method_all)
 def api(pdata=None):
     # APP使用的API接口管理
@@ -3197,9 +3207,10 @@ def panel_other(name=None, fun=None, stype=None):
             if len(tmp) == 1: tmp.append('')
             stype = tmp[1]
         if fun:
+            # The WAF page is a browser document at /btwaf/index and does not
+            # send x-http-token. Keep this an elif chain so that document is
+            # not rejected. Other plugin actions still require the token.
             if name == 'btwaf' and fun == 'index':
-                pass
-            if name == 'waf':
                 pass
             elif name == 'firewall' and fun == 'get_file':
                 pass
