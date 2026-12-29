@@ -112,17 +112,39 @@
     confirmReset: false
   };
 
+  var NATIVE_PUSH_STATE = history.pushState ? history.pushState.bind(history) : null;
+
   function token() {
     var node = document.getElementById('request_token_head');
     return node ? node.getAttribute('token') || '' : '';
   }
 
+  function apsessPrefix() {
+    var match = location.pathname.match(/^\/((?:apsess_)+[A-Za-z0-9]{16,32})(?:\/|$)/);
+    if (match) return '/' + match[1];
+    try {
+      var saved = localStorage.getItem('apsess');
+      if (saved && /^[A-Za-z0-9]{16,32}$/.test(saved)) return '/apsess_' + saved;
+    } catch (err) { /* ignore */ }
+    return '';
+  }
+
+  function stripApsess(pathname) {
+    return (pathname || '/').replace(/^\/(?:apsess_)+[A-Za-z0-9]{16,32}(?=\/|$)/, '') || '/';
+  }
+
+  function withApsess(path) {
+    var clean = stripApsess(path);
+    if (clean.charAt(0) !== '/') clean = '/' + clean;
+    return apsessPrefix() + clean;
+  }
+
   function onWaf() {
-    return /^\/waf(\/|$)/.test(location.pathname);
+    return /^\/waf(\/|$)/.test(stripApsess(location.pathname));
   }
 
   function tabFromPath() {
-    var match = location.pathname.match(/^\/waf\/([a-z-]+)/);
+    var match = stripApsess(location.pathname).match(/^\/waf\/([a-z-]+)/);
     var raw = match ? match[1] : 'overview';
     for (var i = 0; i < TABS.length; i++) {
       if (TABS[i].id === raw) return raw;
@@ -131,19 +153,31 @@
   }
 
   function setTabUrl(tab) {
-    var target = '/waf/' + tab;
-    if (location.pathname !== target) {
-      history.pushState({ oceanWafTab: tab }, '', target);
+    var target = withApsess('/waf/' + tab);
+    if (location.pathname !== target && NATIVE_PUSH_STATE) {
+      NATIVE_PUSH_STATE({ oceanWafTab: tab }, '', target);
     }
+  }
+
+  function unwrapMsg(res, fallback) {
+    if (!res || typeof res !== 'object') return fallback;
+    if (res.msg) return res.msg;
+    if (res.message && typeof res.message === 'object') {
+      return res.message.msg || res.message.result || fallback;
+    }
+    if (typeof res.message === 'string') return res.message;
+    return fallback;
   }
 
   function post(action, payload) {
     var body = Object.assign({}, payload || {}, { action: action });
-    return fetch('/v2/ocean_waf', {
+    var url = withApsess('/v2/ocean_waf') + '?action=' + encodeURIComponent(action);
+    return fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
       headers: {
         'Content-Type': 'application/json',
+        'Accept': 'application/json',
         'x-http-token': token()
       },
       body: JSON.stringify(body)
@@ -152,7 +186,7 @@
         try {
           return JSON.parse(text);
         } catch (err) {
-          throw new Error('Panel menolak permintaan. Muat ulang halaman setelah login.');
+          throw new Error('Panel menolak permintaan (HTTP ' + res.status + '). Muat ulang halaman setelah login.');
         }
       });
     });
@@ -603,7 +637,7 @@
     render();
     post('save_rules', state.draft).then(function (res) {
       if (!res || res.status === false || res.status === -1) {
-        notify('err', (res && res.msg) || 'Aturan ditolak oleh server.');
+        notify('err', unwrapMsg(res, 'Aturan ditolak oleh server.'));
         return;
       }
       state.dirty = false;
@@ -629,7 +663,7 @@
     }
     return post('get_config', {}).then(function (res) {
       if (!res || res.status === false || res.status === -1) {
-        throw new Error((res && res.msg) || 'Gagal memuat konfigurasi WAF.');
+        throw new Error(unwrapMsg(res, 'Gagal memuat konfigurasi WAF.'));
       }
       state.config = res.data || {};
       if (!state.dirty || !state.draft) {
@@ -654,7 +688,7 @@
     }
     return post('get_logs', state.logFilter).then(function (res) {
       if (!res || res.status === false || res.status === -1) {
-        throw new Error((res && res.msg) || 'Gagal membaca log Nginx.');
+        throw new Error(unwrapMsg(res, 'Gagal membaca log Nginx.'));
       }
       state.logs = res.data || { events: [], total_events: 0, stats: {} };
       state.countdown = REFRESH_INTERVAL;
@@ -667,7 +701,7 @@
   function refreshPreview() {
     post('preview_config', state.draft || {}).then(function (res) {
       if (!res || res.status === false || res.status === -1) {
-        notify('err', (res && res.msg) || 'Gagal membuat pratinjau.');
+        notify('err', unwrapMsg(res, 'Gagal membuat pratinjau.'));
         return;
       }
       state.previewText = (res.data && res.data.snippet) || '';
@@ -680,7 +714,7 @@
   function connectSite(siteName) {
     post('connect_site', { site: siteName }).then(function (res) {
       if (!res || res.status === false || res.status === -1) {
-        notify('err', (res && res.msg) || 'Gagal menghubungkan situs.');
+        notify('err', unwrapMsg(res, 'Gagal menghubungkan situs.'));
         return;
       }
       notify('ok', res.msg || 'Situs dihubungkan.');
@@ -765,7 +799,7 @@
     actions.appendChild(refreshBtn);
 
     var home = el('a', 'ow-btn');
-    home.href = '/';
+    home.href = withApsess('/');
     home.appendChild(icon('home', 14));
     home.appendChild(el('span', '', 'Beranda'));
     actions.appendChild(home);
