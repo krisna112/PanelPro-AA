@@ -79,44 +79,72 @@
     var style = document.createElement('style');
     style.id = 'ocean-agent-style';
     style.textContent = [
-      '.ocean-agent-panel{width:min(860px,100%);background:#fff;color:#142033;border-radius:16px;',
-      'box-shadow:0 20px 60px rgba(15,23,42,.25);font:14px/1.5 "Segoe UI",sans-serif}',
-      '.ocean-agent-head{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 8px}',
-      '.ocean-agent-head h2{margin:0;font-size:22px}',
-      '.ocean-agent-head p{margin:4px 0 0;color:#526074}',
-      '.ocean-agent-x{border:0;background:#eef2f6;border-radius:8px;padding:6px 10px;cursor:pointer}',
-      '.ocean-agent-body{padding:8px 22px 22px}',
-      '.ocean-agent-note{background:#f4fbfa;border:1px solid #cce8e4;border-radius:12px;padding:12px 14px;margin:0 0 14px}',
-      '.ocean-agent-error{background:#fff1f2;color:#9f1239;border-radius:10px;padding:10px 12px;margin:0 0 12px}',
-      '.ocean-agent-key{border:1px solid #e4e9f0;border-radius:12px;padding:12px;margin:0 0 10px}',
+      '.min-h-48px:has(> .menu-list){height:auto !important;max-height:none !important;overflow:visible !important;',
+      'align-items:flex-start !important}',
+      '.n-card:has(.menu-list),.n-card__content:has(.menu-list){overflow:visible !important}',
+      '.menu-list{flex-wrap:wrap !important;align-content:flex-start !important;height:auto !important;',
+      'overflow:visible !important;row-gap:2px}',
+      '.menu-list .menu-item{flex:0 0 auto !important;white-space:nowrap !important;position:relative !important;',
+      'top:auto !important;transform:none !important}',
+      '.ocean-agent-panel{width:min(880px,100%);background:#fff;color:#142033;border-radius:22px;',
+      'box-shadow:0 16px 40px rgba(15,23,42,.08);font:14px/1.55 "Segoe UI",sans-serif;border:1px solid rgba(15,23,42,.06)}',
+      '.ocean-agent-head{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 0}',
+      '.ocean-agent-kicker{margin:0 0 6px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#0f766e}',
+      '.ocean-agent-head h2{margin:0;font-size:26px;font-weight:650;letter-spacing:-.02em}',
+      '.ocean-agent-head p{margin:6px 0 0;color:#526074;max-width:62ch}',
+      '.ocean-agent-x{border:0;background:#eef2f6;border-radius:10px;padding:6px 10px;cursor:pointer}',
+      '.ocean-agent-body{padding:16px 24px 24px}',
+      '.ocean-agent-note{background:#f3faf8;border:1px solid #d5efe9;border-radius:16px;padding:14px 16px;margin:0 0 16px}',
+      '.ocean-agent-error{background:#fff1f2;color:#9f1239;border-radius:14px;padding:10px 12px;margin:0 0 12px}',
+      '.ocean-agent-empty{color:#64748b;padding:4px 2px 12px}',
+      '.ocean-agent-key{border:1px solid #e6edf5;border-radius:16px;padding:14px 16px;margin:0 0 10px;background:#fbfcfe}',
       '.ocean-agent-key b{font-size:15px}',
       '.ocean-agent-meta{color:#64748b;font-size:12px;margin-top:4px}',
-      '.ocean-agent-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}',
-      '.ocean-agent-form{display:grid;gap:10px;margin-top:16px}',
+      '.ocean-agent-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+      '.ocean-agent-form{display:grid;gap:14px;margin-top:8px}',
       '.ocean-agent-form input[type=text]{width:100%;box-sizing:border-box;border:1px solid #d5deea;',
-      'border-radius:10px;padding:10px 12px;font:inherit}',
-      '.ocean-agent-scopes{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
-      '.ocean-agent-scopes label{border:1px solid #e4e9f0;border-radius:10px;padding:8px 10px;display:block}',
-      '.ocean-agent-scopes small{display:block;color:#64748b}',
-      '.ocean-agent-primary,.ocean-agent-ghost{border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}',
-      '.ocean-agent-primary{background:#0f766e;color:#fff}',
+      'border-radius:14px;padding:12px 14px;font:inherit;background:#fff;outline:none}',
+      '.ocean-agent-form input[type=text]:focus{border-color:#0f766e;box-shadow:0 0 0 4px rgba(15,118,110,.12)}',
+      '.ocean-agent-scopes{display:grid;grid-template-columns:1fr 1fr;gap:12px}',
+      '.ocean-agent-scopes label{border:1px solid #e6edf5;border-radius:16px;padding:14px 16px;display:block;',
+      'background:#fff;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}',
+      '.ocean-agent-scopes label:hover{border-color:#99d5cc;background:#f7fbfa}',
+      '.ocean-agent-scopes label:has(input:checked){border-color:#0f766e;background:#f3faf8;',
+      'box-shadow:0 0 0 3px rgba(15,118,110,.08)}',
+      '.ocean-agent-scopes small{display:block;color:#64748b;margin-top:2px}',
+      '.ocean-agent-primary,.ocean-agent-ghost{border:0;border-radius:12px;padding:0 18px;height:42px;cursor:pointer;font:inherit}',
+      '.ocean-agent-primary{justify-self:start;min-width:160px;background:#0f766e;color:#fff;',
+      'box-shadow:0 8px 18px rgba(15,118,110,.22)}',
+      '.ocean-agent-primary:hover{background:#0d9488}',
+      '.ocean-agent-primary:disabled{opacity:.6;cursor:default}',
       '.ocean-agent-ghost{background:#eef2f6;color:#142033}',
-      '.ocean-agent-secret{width:100%;box-sizing:border-box;min-height:88px;border:1px solid #d5deea;',
-      'border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Consolas,monospace}',
+      '.ocean-agent-ghost:hover{background:#e4ebf3}',
+      '.ocean-agent-secret{width:100%;box-sizing:border-box;min-height:72px;border:1px solid #d5deea;',
+      'border-radius:14px;padding:12px;font:12px/1.5 ui-monospace,Consolas,monospace;resize:vertical;background:#f8fafc}',
+      '.ocean-agent-help{margin-top:8px;border:1px solid #e6edf5;border-radius:16px;padding:12px 14px;background:#fbfcfe}',
+      '.ocean-agent-help summary{cursor:pointer;color:#334155;font-weight:600}',
+      '.ocean-agent-help .ocean-agent-secret{margin-top:10px}',
       '.ocean-agent-inline{color:inherit}',
-      '.ocean-agent-inline .ocean-agent-panel{width:100%;max-width:920px;background:transparent;color:inherit;',
-      'box-shadow:none;border-radius:0}',
-      '.ocean-agent-inline .ocean-agent-head{padding:4px 0 8px}',
-      '.ocean-agent-inline .ocean-agent-head h2,.ocean-agent-inline .ocean-agent-head p{color:inherit}',
-      '.ocean-agent-inline .ocean-agent-body{padding:0 0 12px}',
-      '.ocean-agent-inline .ocean-agent-note,.ocean-agent-inline .ocean-agent-scopes label,',
-      '.ocean-agent-inline .ocean-agent-key{background:color-mix(in srgb,currentColor 6%,transparent);',
-      'border-color:color-mix(in srgb,currentColor 16%,transparent);color:inherit}',
-      '.ocean-agent-inline .ocean-agent-form input[type=text],.ocean-agent-inline .ocean-agent-secret{',
-      'background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 22%,transparent)}',
-      '.ocean-agent-inline .ocean-agent-ghost{background:color-mix(in srgb,currentColor 10%,transparent);color:inherit}',
-      '.ocean-agent-inline .ocean-agent-meta,.ocean-agent-inline .ocean-agent-scopes small{color:color-mix(in srgb,currentColor 68%,transparent)}',
-      '@media(max-width:700px){.ocean-agent-scopes{grid-template-columns:1fr}}'
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-panel{background:rgba(255,255,255,.035);',
+      'color:inherit;border-color:rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.22)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-kicker{color:#5eead4}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-head p,',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-meta,',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-scopes small{color:rgba(255,255,255,.62)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-note{background:rgba(20,184,166,.08);',
+      'border-color:rgba(94,234,212,.22)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-key,',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-help,',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-scopes label{background:rgba(255,255,255,.03);',
+      'border-color:rgba(255,255,255,.08)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-scopes label:hover{background:rgba(20,184,166,.08)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-scopes label:has(input:checked){',
+      'background:rgba(15,118,110,.22);border-color:rgba(94,234,212,.55);box-shadow:none}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-form input[type=text],',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-secret{background:rgba(0,0,0,.22);',
+      'color:inherit;border-color:rgba(255,255,255,.12)}',
+      'html[theme-mode=dark] .ocean-agent-inline .ocean-agent-ghost{background:rgba(255,255,255,.08);color:inherit}',
+      '@media(max-width:700px){.ocean-agent-scopes{grid-template-columns:1fr}.ocean-agent-body,.ocean-agent-head{padding-left:16px;padding-right:16px}}'
     ].join('');
     document.head.appendChild(style);
   }
@@ -127,8 +155,9 @@
     var panel = el('section', 'ocean-agent-panel');
     var head = el('div', 'ocean-agent-head');
     var titles = el('div');
+    titles.appendChild(el('p', 'ocean-agent-kicker', 'Otomasi'));
     titles.appendChild(el('h2', '', 'API Token'));
-    titles.appendChild(el('p', '', 'Token untuk otomasi panel ini. Buat token, salin sekali, lalu tempel ke alat otomasi.'));
+    titles.appendChild(el('p', '', 'Buat token untuk alat otomasi. Token hanya muncul sekali, jadi salin sebelum menutup halaman.'));
     head.appendChild(titles);
     if (!inline) {
       var close = el('button', 'ocean-agent-x', 'Tutup');
@@ -179,19 +208,23 @@
     var prompt = document.createElement('textarea');
     prompt.className = 'ocean-agent-secret';
     prompt.readOnly = true;
-    prompt.style.marginTop = '14px';
     prompt.value = fallbackPrompt();
-    body.appendChild(prompt);
-    var copy = el('button', 'ocean-agent-ghost', 'Salin instruksi untuk AI');
+    var help = el('details', 'ocean-agent-help');
+    var summary = document.createElement('summary');
+    summary.textContent = 'Instruksi untuk AI';
+    help.appendChild(summary);
+    help.appendChild(prompt);
+    var copy = el('button', 'ocean-agent-ghost', 'Salin instruksi');
     copy.type = 'button';
-    copy.style.marginTop = '8px';
+    copy.style.marginTop = '10px';
     copy.onclick = function () {
       copyText(prompt.value).then(function () {
         copy.textContent = 'Tersalin';
-        setTimeout(function () { copy.textContent = 'Salin instruksi untuk AI'; }, 1200);
+        setTimeout(function () { copy.textContent = 'Salin instruksi'; }, 1200);
       });
     };
-    body.appendChild(copy);
+    help.appendChild(copy);
+    body.appendChild(help);
     if (!inline) {
       var full = el('div', 'ocean-agent-meta');
       var link = document.createElement('a');
@@ -213,7 +246,7 @@
     function draw(keys) {
       list.innerHTML = '';
       if (!keys.length) {
-        list.appendChild(el('div', 'ocean-agent-meta', 'Belum ada kunci. Buat satu kunci, salin, lalu tempel ke AI.'));
+        list.appendChild(el('div', 'ocean-agent-empty', 'Belum ada token. Isi nama, pilih izin, lalu buat token.'));
         return;
       }
       keys.forEach(function (row) {
@@ -313,164 +346,8 @@
     ].join('\n');
   }
 
-  var SERVICE_LABELS = {
-    service: 1,
-    layanan: 1,
-    dienst: 1,
-    'dịch vụ': 1,
-    'сервіси': 1,
-    '服务': 1,
-    '服務': 1,
-    'الخدمة': 1,
-    'ບໍລິການ': 1
-  };
-
-  function cleanLabel(node) {
-    return (node.textContent || '').replace(/\s+/g, ' ').trim();
-  }
-
-  function onSettings() {
-    return /\/setting(\/|$)/.test(location.pathname);
-  }
-
-  function nextMenuItem(node) {
-    var next = node.nextElementSibling;
-    while (next && !(next.classList && next.classList.contains('menu-item'))) next = next.nextElementSibling;
-    return next;
-  }
-
-  function restoreTokenPage(list) {
-    var page = list && list.closest ? list.closest('.p-16px') : null;
-    if (!page) page = document.querySelector('.p-16px');
-    if (!page) return;
-    var hidden = page.querySelectorAll('[data-ocean-token-hidden]');
-    for (var i = 0; i < hidden.length; i++) {
-      hidden[i].style.display = hidden[i].getAttribute('data-ocean-token-hidden');
-      hidden[i].removeAttribute('data-ocean-token-hidden');
-    }
-    var host = document.getElementById('ocean-api-token-host');
-    if (host) host.style.display = 'none';
-  }
-
-  function showTokenPage(list, tab) {
-    var page = list.closest('.p-16px');
-    if (!page) return;
-    var card = list.closest('.mb-12px');
-    var children = page.children;
-    for (var i = 0; i < children.length; i++) {
-      var child = children[i];
-      if (child === card || child.id === 'ocean-api-token-host') continue;
-      if (!child.hasAttribute('data-ocean-token-hidden')) {
-        child.setAttribute('data-ocean-token-hidden', child.style.display || '');
-      }
-      child.style.display = 'none';
-    }
-    var host = document.getElementById('ocean-api-token-host');
-    if (!host) {
-      host = document.createElement('div');
-      host.id = 'ocean-api-token-host';
-      page.appendChild(host);
-      render(host, true);
-    }
-    host.style.display = '';
-    var items = menuItems(list);
-    for (var j = 0; j < items.length; j++) items[j].classList.remove('active');
-    tab.classList.add('active');
-  }
-
-  function menuItems(list) {
-    var found = [];
-    var child = list.firstElementChild;
-    while (child) {
-      if (child.classList && child.classList.contains('menu-item')) found.push(child);
-      child = child.nextElementSibling;
-    }
-    return found;
-  }
-
-  function bindTokenList(list) {
-    if (list.dataset.oceanTokenBound) return;
-    list.dataset.oceanTokenBound = '1';
-    list.addEventListener('click', function (event) {
-      var item = event.target.closest ? event.target.closest('.menu-item') : null;
-      if (!item || item.getAttribute('data-ocean-api-tab') === '1') return;
-      restoreTokenPage(list);
-    });
-  }
-
-  function makeTokenTab(list) {
-    var token = document.createElement('div');
-    token.className = 'menu-item';
-    token.setAttribute('data-ocean-api-tab', '1');
-    token.textContent = 'API Token';
-    token.addEventListener('click', function (event) {
-      event.stopPropagation();
-      showTokenPage(list, token);
-    });
-    return token;
-  }
-
-  function placeTokenTab() {
-    if (!onSettings()) {
-      restoreTokenPage(null);
-      return;
-    }
-    var lists = document.querySelectorAll('.p-16px .menu-list');
-    for (var i = 0; i < lists.length; i++) {
-      var list = lists[i];
-      bindTokenList(list);
-      var items = menuItems(list);
-      var service = null;
-      var token = null;
-      for (var j = 0; j < items.length; j++) {
-        var label = cleanLabel(items[j]).toLowerCase();
-        if (!service && SERVICE_LABELS[label]) service = items[j];
-        if (!token && (label === 'agent api' || label === 'api token' || items[j].getAttribute('data-ocean-api-tab') === '1')) {
-          token = items[j];
-        }
-      }
-      if (!service) continue;
-      if (!token) token = makeTokenTab(list);
-      else if (cleanLabel(token) !== 'API Token') token.textContent = 'API Token';
-      if (nextMenuItem(service) !== token) list.insertBefore(token, service.nextSibling);
-    }
-  }
-
-  function watchSettingsTab() {
-    var queued = false;
-    function schedule() {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () {
-        queued = false;
-        placeTokenTab();
-      });
-    }
-    if (!window.__oceanTokenHistory) {
-      window.__oceanTokenHistory = true;
-      var push = history.pushState;
-      var replace = history.replaceState;
-      history.pushState = function () {
-        var result = push.apply(this, arguments);
-        schedule();
-        return result;
-      };
-      history.replaceState = function () {
-        var result = replace.apply(this, arguments);
-        schedule();
-        return result;
-      };
-      window.addEventListener('popstate', schedule);
-    }
-    if (document.body) {
-      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
-    }
-    schedule();
-  }
-
   window.OceanAgentSettings = { render: function (container) { render(container, true); } };
   ensureStyle();
   var root = document.getElementById('ocean-agent-root');
   if (root) render(root, true);
-  else watchSettingsTab();
 })();
