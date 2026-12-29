@@ -127,8 +127,8 @@
     var panel = el('section', 'ocean-agent-panel');
     var head = el('div', 'ocean-agent-head');
     var titles = el('div');
-    titles.appendChild(el('h2', '', 'Agent API'));
-    titles.appendChild(el('p', '', 'Kunci untuk menyuruh AI memeriksa deploy, folder web, dan memperbaiki situs di server ini.'));
+    titles.appendChild(el('h2', '', 'API Token'));
+    titles.appendChild(el('p', '', 'Token untuk otomasi panel ini. Buat token, salin sekali, lalu tempel ke alat otomasi.'));
     head.appendChild(titles);
     if (!inline) {
       var close = el('button', 'ocean-agent-x', 'Tutup');
@@ -172,7 +172,7 @@
       scopes.appendChild(label);
     });
     form.appendChild(scopes);
-    var create = el('button', 'ocean-agent-primary', 'Buat kunci API');
+    var create = el('button', 'ocean-agent-primary', 'Buat token');
     create.type = 'submit';
     form.appendChild(create);
     body.appendChild(form);
@@ -313,8 +313,164 @@
     ].join('\n');
   }
 
+  var SERVICE_LABELS = {
+    service: 1,
+    layanan: 1,
+    dienst: 1,
+    'dịch vụ': 1,
+    'сервіси': 1,
+    '服务': 1,
+    '服務': 1,
+    'الخدمة': 1,
+    'ບໍລິການ': 1
+  };
+
+  function cleanLabel(node) {
+    return (node.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function onSettings() {
+    return /\/setting(\/|$)/.test(location.pathname);
+  }
+
+  function nextMenuItem(node) {
+    var next = node.nextElementSibling;
+    while (next && !(next.classList && next.classList.contains('menu-item'))) next = next.nextElementSibling;
+    return next;
+  }
+
+  function restoreTokenPage(list) {
+    var page = list && list.closest ? list.closest('.p-16px') : null;
+    if (!page) page = document.querySelector('.p-16px');
+    if (!page) return;
+    var hidden = page.querySelectorAll('[data-ocean-token-hidden]');
+    for (var i = 0; i < hidden.length; i++) {
+      hidden[i].style.display = hidden[i].getAttribute('data-ocean-token-hidden');
+      hidden[i].removeAttribute('data-ocean-token-hidden');
+    }
+    var host = document.getElementById('ocean-api-token-host');
+    if (host) host.style.display = 'none';
+  }
+
+  function showTokenPage(list, tab) {
+    var page = list.closest('.p-16px');
+    if (!page) return;
+    var card = list.closest('.mb-12px');
+    var children = page.children;
+    for (var i = 0; i < children.length; i++) {
+      var child = children[i];
+      if (child === card || child.id === 'ocean-api-token-host') continue;
+      if (!child.hasAttribute('data-ocean-token-hidden')) {
+        child.setAttribute('data-ocean-token-hidden', child.style.display || '');
+      }
+      child.style.display = 'none';
+    }
+    var host = document.getElementById('ocean-api-token-host');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ocean-api-token-host';
+      page.appendChild(host);
+      render(host, true);
+    }
+    host.style.display = '';
+    var items = menuItems(list);
+    for (var j = 0; j < items.length; j++) items[j].classList.remove('active');
+    tab.classList.add('active');
+  }
+
+  function menuItems(list) {
+    var found = [];
+    var child = list.firstElementChild;
+    while (child) {
+      if (child.classList && child.classList.contains('menu-item')) found.push(child);
+      child = child.nextElementSibling;
+    }
+    return found;
+  }
+
+  function bindTokenList(list) {
+    if (list.dataset.oceanTokenBound) return;
+    list.dataset.oceanTokenBound = '1';
+    list.addEventListener('click', function (event) {
+      var item = event.target.closest ? event.target.closest('.menu-item') : null;
+      if (!item || item.getAttribute('data-ocean-api-tab') === '1') return;
+      restoreTokenPage(list);
+    });
+  }
+
+  function makeTokenTab(list) {
+    var token = document.createElement('div');
+    token.className = 'menu-item';
+    token.setAttribute('data-ocean-api-tab', '1');
+    token.textContent = 'API Token';
+    token.addEventListener('click', function (event) {
+      event.stopPropagation();
+      showTokenPage(list, token);
+    });
+    return token;
+  }
+
+  function placeTokenTab() {
+    if (!onSettings()) {
+      restoreTokenPage(null);
+      return;
+    }
+    var lists = document.querySelectorAll('.p-16px .menu-list');
+    for (var i = 0; i < lists.length; i++) {
+      var list = lists[i];
+      bindTokenList(list);
+      var items = menuItems(list);
+      var service = null;
+      var token = null;
+      for (var j = 0; j < items.length; j++) {
+        var label = cleanLabel(items[j]).toLowerCase();
+        if (!service && SERVICE_LABELS[label]) service = items[j];
+        if (!token && (label === 'agent api' || label === 'api token' || items[j].getAttribute('data-ocean-api-tab') === '1')) {
+          token = items[j];
+        }
+      }
+      if (!service) continue;
+      if (!token) token = makeTokenTab(list);
+      else if (cleanLabel(token) !== 'API Token') token.textContent = 'API Token';
+      if (nextMenuItem(service) !== token) list.insertBefore(token, service.nextSibling);
+    }
+  }
+
+  function watchSettingsTab() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () {
+        queued = false;
+        placeTokenTab();
+      });
+    }
+    if (!window.__oceanTokenHistory) {
+      window.__oceanTokenHistory = true;
+      var push = history.pushState;
+      var replace = history.replaceState;
+      history.pushState = function () {
+        var result = push.apply(this, arguments);
+        schedule();
+        return result;
+      };
+      history.replaceState = function () {
+        var result = replace.apply(this, arguments);
+        schedule();
+        return result;
+      };
+      window.addEventListener('popstate', schedule);
+    }
+    if (document.body) {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    schedule();
+  }
+
   window.OceanAgentSettings = { render: function (container) { render(container, true); } };
   ensureStyle();
   var root = document.getElementById('ocean-agent-root');
   if (root) render(root, true);
+  else watchSettingsTab();
 })();
