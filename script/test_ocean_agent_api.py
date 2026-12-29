@@ -176,6 +176,165 @@ class AgentApiTest(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(copied, '.env')))
         self.assertFalse(os.path.exists(os.path.join(copied, 'backup.sql')))
 
+    def test_waf_automation_scope_and_actions(self):
+        waf_state = {
+            'rules': {
+                'enabled': False,
+                'blocked_ips': ['198.51.100.1'],
+                'allowed_ips': [],
+                'blocked_paths': [],
+                'allowed_paths': [],
+                'blocked_agents': [],
+                'allowed_agents': [],
+                'block_extensions': [],
+                'block_methods': [],
+                'blocked_query_keywords': [],
+                'response_code': 403,
+                'security_headers': False,
+                'all_sites': True,
+                'sites': [],
+            },
+            'connected': [],
+        }
+
+        class FakeWaf(object):
+            def get_config(self):
+                return {'status': True, 'msg': 'OK', 'data': {'rules': dict(waf_state['rules']), 'total_rules': len(waf_state['rules']['blocked_ips'])}}
+
+            def get_logs(self, args):
+                return {'status': True, 'msg': 'OK', 'data': {'events': [{'ip': '203.0.113.5', 'status': 403}], 'filter_status': args.status}}
+
+            def preview_config(self, args):
+                return {'status': True, 'msg': 'OK', 'data': {'snippet': '# preview', 'enabled': bool(getattr(args, 'enabled', False))}}
+
+            def connect_site(self, args):
+                waf_state['connected'].append(args.site)
+                return {'status': True, 'msg': 'connected'}
+
+            def save_rules(self, args):
+                for key in list(waf_state['rules'].keys()):
+                    if hasattr(args, key):
+                        waf_state['rules'][key] = getattr(args, key)
+                return {'status': True, 'msg': 'saved', 'data': {'rules': dict(waf_state['rules'])}}
+
+        tool = api.Dispatcher(self.policy, {'waf': FakeWaf()})
+        with self.assertRaises(api.AgentError):
+            tool.dispatch({'id': 'k1', 'scopes': ['files']}, {'action': 'waf.get_config'})
+
+        waf_key = {'id': 'k2', 'scopes': ['waf']}
+        tool.dispatch(waf_key, {'action': 'waf.enable'})
+        self.assertTrue(waf_state['rules']['enabled'])
+        tool.dispatch(waf_key, {'action': 'waf.block_ip', 'ip': '203.0.113.10'})
+        self.assertIn('203.0.113.10', waf_state['rules']['blocked_ips'])
+        tool.dispatch(waf_key, {'action': 'waf.unblock_ip', 'ip': '198.51.100.1'})
+        self.assertNotIn('198.51.100.1', waf_state['rules']['blocked_ips'])
+        tool.dispatch(waf_key, {'action': 'waf.allow_ip', 'ip': '10.0.0.1'})
+        self.assertIn('10.0.0.1', waf_state['rules']['allowed_ips'])
+        tool.dispatch(waf_key, {'action': 'waf.block_path', 'path': '/.env'})
+        self.assertIn('/.env', waf_state['rules']['blocked_paths'])
+        tool.dispatch(waf_key, {'action': 'waf.block_agent', 'agent': 'sqlmap'})
+        self.assertIn('sqlmap', waf_state['rules']['blocked_agents'])
+        tool.dispatch(waf_key, {'action': 'waf.connect_site', 'site': 'example.com'})
+        self.assertEqual(waf_state['connected'], ['example.com'])
+        logs = tool.dispatch(waf_key, {'action': 'waf.get_logs', 'status': 'blocked'})
+        self.assertEqual(logs['data']['filter_status'], 'blocked')
+        tool.dispatch(waf_key, {'action': 'waf.save_rules', 'merge': True, 'rules': {'response_code': 444}})
+        self.assertEqual(waf_state['rules']['response_code'], 444)
+        self.assertTrue(waf_state['rules']['enabled'])
+        tool.dispatch(waf_key, {'action': 'waf.disable'})
+        self.assertFalse(waf_state['rules']['enabled'])
+
+    def test_admin_scope_full_control_and_guards(self):
+        calls = []
+
+        def fake_panel_call(module, method, params, version):
+            calls.append((module, method, params, version))
+            return {'module': module, 'method': method, 'result': {'ok': True}}
+
+        ctx = {
+            'run': lambda command, cwd, timeout: {'exit': 0, 'stdout': 'admin-ok', 'stderr': '', 'timed_out': False},
+            'panel_call': fake_panel_call,
+            'panel_status': lambda: {'panel_version': '8.29.2', 'services': []},
+            'panel_logs': lambda source, lines: {'source': source, 'lines': ['err1']},
+        }
+        admin_policy = api.PathPolicy([self.root], [], allow_sensitive=True)
+        tool = api.Dispatcher(admin_policy, ctx)
+        admin_key = {'id': 'adm1', 'scopes': ['admin']}
+
+        self.assertEqual(tool.dispatch(admin_key, {'action': 'panel.status'})['panel_version'], '8.29.2')
+        self.assertEqual(tool.dispatch(admin_key, {'action': 'panel.logs', 'source': 'error'})['lines'], ['err1'])
+        self.assertIn('site', tool.dispatch(admin_key, {'action': 'panel.modules'})['modules'])
+        self.assertTrue(tool.dispatch(admin_key, {'action': 'panel.call', 'module': 'site', 'method': 'get_site_types'})['result']['ok'])
+        self.assertEqual(calls[0], ('site', 'get_site_types', {}, 'v2'))
+
+        # Admin terminal allows .env & mysql for repair/deploy, still blocks destructive/key-store commands
+        self.assertIsNone(api.command_blocked('cat /www/wwwroot/site/.env', admin=True))
+        self.assertIsNone(api.command_blocked('mysqldump app > /tmp/out.sql', admin=True))
+        self.assertIsNotNone(api.command_blocked('rm -rf /', admin=True))
+        self.assertIsNotNone(api.command_blocked('mkfs.ext4 /dev/sda', admin=True))
+        self.assertIsNotNone(api.command_blocked('cat /www/server/panel/data/agent_keys.json', admin=True))
+        self.assertEqual(tool.dispatch(admin_key, {'action': 'terminal.run', 'command': 'cat /www/wwwroot/site/.env'})['stdout'], 'admin-ok')
+
+        # Real call_panel_module blocks API token management and unknown modules
+        with self.assertRaises(api.AgentError):
+            api.call_panel_module('config', 'agent_key_create', {})
+        with self.assertRaises(api.AgentError):
+            api.call_panel_module('config', 'set_token', {})
+        with self.assertRaises(api.AgentError):
+            api.call_panel_module('nonexistent_module', 'foo', {})
+        with self.assertRaises(api.AgentError):
+            tool.dispatch({'id': 'u1', 'scopes': ['files', 'waf']}, {'action': 'panel.call', 'module': 'site', 'method': 'x'})
+
+    def test_key_update_regenerate_expiry_and_ip_allowlist(self):
+        created = self.store.create(
+            'Bot',
+            ['waf', 'deploy'],
+            expires_days=30,
+            ip_allowlist='203.0.113.10\n10.0.0.0/24',
+            note='WAF bot',
+        )
+        self.assertEqual(created['ip_allowlist'], ['203.0.113.10', '10.0.0.0/24'])
+        self.assertEqual(created['note'], 'WAF bot')
+        self.assertGreater(created['expires'], 0)
+        self.assertEqual(self.store.verify(created['key'], client_ip='203.0.113.10')['id'], created['id'])
+        self.assertEqual(self.store.verify(created['key'], client_ip='10.0.0.55')['id'], created['id'])
+        with self.assertRaises(api.AgentError) as ctx:
+            self.store.verify(created['key'], client_ip='198.51.100.9')
+        self.assertEqual(ctx.exception.key_id, created['id'])
+
+        updated = self.store.update(created['id'], name='Bot v2', scopes=['admin'], ip_allowlist='', expires_days=0)
+        self.assertEqual(updated['name'], 'Bot v2')
+        self.assertEqual(updated['scopes'], ['admin'])
+        self.assertEqual(updated['ip_allowlist'], [])
+        self.assertEqual(updated['expires'], 0)
+        self.assertEqual(self.store.verify(created['key'], client_ip='198.51.100.9')['id'], created['id'])
+
+        rotated = self.store.regenerate(created['id'])
+        self.assertNotEqual(rotated['key'], created['key'])
+        self.assertIsNone(self.store.verify(created['key']))
+        self.assertEqual(self.store.verify(rotated['key'])['id'], created['id'])
+
+        # bt service allows status/reload/restart and blocks stop
+        init = os.path.join(self.tmp, 'init.d')
+        os.makedirs(init, exist_ok=True)
+        bt = os.path.join(init, 'bt')
+        with open(bt, 'w', encoding='utf-8') as handle:
+            handle.write('#!/bin/sh\n')
+        self.assertEqual(api.resolve_service('bt', 'restart', None, init, {})[0]['name'], 'bt')
+        with self.assertRaises(api.AgentError):
+            api.resolve_service('bt', 'stop', None, init, {})
+
+        with self.assertRaises(api.AgentError):
+            api.parse_ip_allowlist('999.999.999.999')
+
+    def test_v2_loader_exports_new_admin_helpers(self):
+        path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'class_v2', 'agent_api.py'))
+        spec = importlib.util.spec_from_file_location('ocean_agent_api_v2_loader2', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for name in ('admin_update', 'admin_regenerate', 'admin_logs', 'admin_test'):
+            self.assertTrue(callable(getattr(mod, name)))
+
 
 if __name__ == '__main__':
     unittest.main()

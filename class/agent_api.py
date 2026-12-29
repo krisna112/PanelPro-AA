@@ -10,13 +10,16 @@
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import re
 import shutil
+import threading
 import time
 
-ALL_SCOPES = ('files', 'terminal', 'service', 'deploy')
+DEFAULT_SCOPES = ('files', 'service', 'deploy')
+ALL_SCOPES = ('files', 'waf', 'deploy', 'service', 'terminal', 'admin')
 KEY_PREFIX = 'opk_'
 MAX_KEYS = 20
 MAX_READ = 2 * 1024 * 1024
@@ -24,15 +27,108 @@ MAX_WRITE = 4 * 1024 * 1024
 MAX_LIST = 2000
 MAX_OUTPUT = 200000
 MAX_COMMAND = 20000
+MAX_EXPIRES_DAYS = 3650
+LAST_USED_THROTTLE = 30
 FAIL_LIMIT = 20
 FAIL_LOCK_SECONDS = 3600
 SKIP_DIRS = {
     'node_modules', '.git', 'vendor', '__pycache__', 'cache', '.cache',
 }
 SERVICE_OPS = ('status', 'test', 'reload', 'restart', 'start', 'stop')
+_STORE_LOCK = threading.RLock()
+_FAIL_LOCK = threading.RLock()
+_BLOCKED_ADMIN_METHODS = frozenset({
+    'agent_key_list', 'agent_key_create', 'agent_key_revoke',
+    'agent_key_set', 'agent_key_update', 'agent_key_regenerate',
+    'agent_key_logs', 'agent_key_test',
+    'get_token', 'set_token', 'get_tmp_token',
+})
+_PANEL_MODULES = {
+    'config': ('config_v2', 'config'),
+    'system': ('system_v2', 'system'),
+    'ajax': ('ajax_v2', 'ajax'),
+    'data': ('data_v2', 'data'),
+    'site': ('panel_site_v2', 'panelSite'),
+    'sites': ('sites', 'sites'),
+    'panelSite': ('panel_site_v2', 'panelSite'),
+    'panel_site': ('panel_site_v2', 'panelSite'),
+    'database': ('database_v2', 'database'),
+    'ftp': ('ftp_v2', 'ftp'),
+    'crontab': ('crontab_v2', 'crontab'),
+    'files': ('files_v2', 'files'),
+    'firewall': ('firewall_new_v2', 'firewall_new'),
+    'firewall_new': ('firewall_new_v2', 'firewall_new'),
+    'firewalls': ('firewalls_v2', 'firewalls'),
+    'ssl': ('panel_ssl_v2', 'panelSSL'),
+    'panelSSL': ('panel_ssl_v2', 'panelSSL'),
+    'panel_ssl': ('panel_ssl_v2', 'panelSSL'),
+    'ssl_manage': ('ssl_manage', 'ssl_manage'),
+    'ssl_info': ('ssl_info', 'ssl_info'),
+    'acme': ('acme_v2', 'acme_v2'),
+    'acme_v2': ('acme_v2', 'acme_v2'),
+    'plugin': ('panel_plugin_v2', 'panelPlugin'),
+    'panelPlugin': ('panel_plugin_v2', 'panelPlugin'),
+    'panel_plugin': ('panel_plugin_v2', 'panelPlugin'),
+    'task': ('panel_task_v2', 'panelTask'),
+    'panelTask': ('panel_task_v2', 'panelTask'),
+    'panel_task': ('panel_task_v2', 'panelTask'),
+    'backup': ('panel_backup_v2', 'panelBackup'),
+    'panelBackup': ('panel_backup_v2', 'panelBackup'),
+    'panel_backup': ('panel_backup_v2', 'panelBackup'),
+    'redirect': ('panel_redirect_v2', 'panelRedirect'),
+    'panelRedirect': ('panel_redirect_v2', 'panelRedirect'),
+    'panel_redirect': ('panel_redirect_v2', 'panelRedirect'),
+    'http_proxy': ('panel_http_proxy_v2', 'panelHttpProxy'),
+    'panelHttpProxy': ('panel_http_proxy_v2', 'panelHttpProxy'),
+    'panel_http_proxy': ('panel_http_proxy_v2', 'panelHttpProxy'),
+    'php': ('panel_php_v2', 'panelPHP'),
+    'panelPHP': ('panel_php_v2', 'panelPHP'),
+    'panel_php': ('panel_php_v2', 'panelPHP'),
+    'monitor': ('monitor_v2', 'monitor'),
+    'waf': ('ocean_waf', 'ocean_waf'),
+    'ocean_waf': ('ocean_waf', 'ocean_waf'),
+    'safe': ('panelSafe', 'panelSafe'),
+    'panelSafe': ('panelSafe', 'panelSafe'),
+    'san_baseline': ('san_baseline_v2', 'san_baseline'),
+    'safe_warning': ('safe_warning', 'safe_warning'),
+    'panel_warning': ('panel_warning_v2', 'panelWarning'),
+    'panel_push': ('panel_push_v2', 'panelPush'),
+    'panel_restore': ('panel_restore_v2', 'panel_restore'),
+    'panel_search': ('panelSearchV2', 'panelSearch'),
+    'ssh_security': ('ssh_security_v2', 'ssh_security'),
+    'site_dir_auth': ('site_dir_auth_v2', 'site_dir_auth'),
+    'webserver': ('webserver', 'webserver'),
+    'nginx': ('nginx', 'nginx'),
+    'apache': ('apache_v2', 'apache'),
+    'ols': ('ols', 'ols'),
+    'git_tools': ('git_tools_v2', 'git_tools'),
+    'git_github': ('git_github', 'git_github'),
+    'log_analysis': ('log_analysis_v2', 'log_analysis'),
+    'ftp_log': ('ftp_log_v2', 'ftplog'),
+    'one_key_wp': ('one_key_wp_v2', 'one_key_wp'),
+    'breaking_through': ('breaking_through', 'breaking_through'),
+    'file_execute_deny': ('file_execute_deny_v2', 'file_execute_deny'),
+    'php_execute_deny': ('php_execute_deny', 'php_execute_deny'),
+    'website_auto_index': ('website_auto_index', 'website_auto_index'),
+    'webshell_check': ('webshell_check', 'webshell_check'),
+    'crontab_ssl': ('crontab_ssl_v2', 'crontab_ssl'),
+    'password': ('password_v2', 'password'),
+}
+_PANEL_LOG_SOURCES = {
+    'error': ('panel', 'logs/error.log'),
+    'panel': ('panel', 'logs/error.log'),
+    'agent_api': ('panel', 'logs/agent_api.log'),
+    'ocean_guard': ('panel', 'logs/ocean-guard.log'),
+    'task': ('panel', 'logs/task.log'),
+    'request': ('panel_latest_request', 'logs/request'),
+    'nginx': ('abs', '/www/server/nginx/logs/error.log'),
+    'nginx_main': ('abs', '/www/wwwlogs/nginx_error.log'),
+    'apache': ('abs', '/www/server/apache/logs/error_log'),
+}
 HELP = {
     'auth': 'Authorization: Bearer <key>  or  X-Ocean-Key: <key>',
     'method': 'POST /agent  (also POST /v2/agent) with a JSON object',
+    'scopes': list(ALL_SCOPES),
     'actions': [
         'help',
         'overview',
@@ -40,21 +136,40 @@ HELP = {
         'sites.list',
         'sites.get (name)',
         'databases.list',
+        'waf.get_config',
+        'waf.get_logs (site, status, keyword, limit)',
+        'waf.preview_config (optional rules overrides)',
+        'waf.save_rules (rules fields, merge=true to keep existing)',
+        'waf.connect_site (site)',
+        'waf.enable',
+        'waf.disable',
+        'waf.block_ip (ip)',
+        'waf.unblock_ip (ip)',
+        'waf.allow_ip (ip)',
+        'waf.unallow_ip (ip)',
+        'waf.block_path (path)',
+        'waf.unblock_path (path)',
+        'waf.block_agent (agent)',
+        'waf.unblock_agent (agent)',
         'files.list (path)',
         'files.read (path, max_bytes)',
         'files.write (path, content or content_base64, backup)',
         'files.append (path, content)',
         'files.delete (path, recursive=true for a directory)',
-        'files.copy (src, dst)',
-        'files.move (src, dst)',
+        'files.copy (src, dst, overwrite)',
+        'files.move (src, dst, overwrite)',
         'files.mkdir (path)',
         'files.stat (path)',
-        'files.search (path, query)',
+        'files.search (path, query, limit)',
         'files.chmod (path, mode)',
         'logs.tail (path, lines)',
         'service.status',
         'service.do (name, op, version for php)',
         'terminal.run (command, cwd, timeout)',
+        'panel.status (admin scope)',
+        'panel.logs (source, lines) (admin scope)',
+        'panel.modules (admin scope)',
+        'panel.call (module, method, params, version=v2|v1) (admin scope)',
     ],
     'file_roots': [
         '/www/wwwroot',
@@ -65,21 +180,26 @@ HELP = {
         '/www/server/php',
         '/usr/local/lsws',
     ],
-    'service_names': ['nginx', 'apache', 'openlitespeed', 'mysql', 'redis', 'memcached', 'pure-ftpd', 'php'],
+    'service_names': ['nginx', 'apache', 'openlitespeed', 'mysql', 'redis', 'memcached', 'pure-ftpd', 'php', 'bt'],
+    'panel_modules': sorted(_PANEL_MODULES.keys()),
+    'panel_log_sources': sorted(_PANEL_LOG_SOURCES.keys()),
     'notes': [
-        'Create the key in Settings. It is not the old panel API token.',
-        'files.delete refuses the folder root. Directories need recursive=true.',
-        'Environment files, private keys, and database dumps are not readable through files.*.',
-        'terminal.run is off unless that permission is selected. Database clients are refused.',
-        'Panel data, the key store, and the panel database are not readable through files.*.',
+        'Create the key in Settings -> API Token. It is not the legacy MD5 panel API token.',
+        'waf.* manages Ocean WAF rules, site connections, and access-log inspection without needing terminal.',
+        'files.* stays inside web/log/vhost/web-server folders unless the key has the admin scope.',
+        'terminal.run is off unless terminal or admin scope is selected. Standard terminal blocks database clients and secret files.',
+        'admin scope gives full panel automation (panel.call, panel.logs, panel.status, unrestricted files, and admin terminal).',
+        'Key management (agent_key_* and set_token/get_token) can only be changed while logged in via browser.',
+        'The key store (agent_keys.json / agent_api_fail.json) is always protected.',
     ],
 }
 
 
 class AgentError(Exception):
-    def __init__(self, message, http_status=400):
+    def __init__(self, message, http_status=400, key_id=''):
         super(AgentError, self).__init__(message)
         self.http_status = http_status
+        self.key_id = key_id or ''
 
 
 def _now():
@@ -103,7 +223,7 @@ def _hash_key(token):
 
 def parse_scopes(value):
     if value is None or value == '':
-        return [name for name in ALL_SCOPES if name != 'terminal']
+        return list(DEFAULT_SCOPES)
     if isinstance(value, (list, tuple)):
         items = list(value)
     else:
@@ -122,7 +242,98 @@ def parse_scopes(value):
     return scopes
 
 
-def command_blocked(command):
+def parse_expires_days(value, current_expires=0):
+    if value in (None, ''):
+        return int(current_expires or 0)
+    try:
+        days = int(value)
+    except Exception:
+        raise AgentError('expires_days must be an integer (0 for never)')
+    if days < 0 or days > MAX_EXPIRES_DAYS:
+        raise AgentError('expires_days must be between 0 and %d' % MAX_EXPIRES_DAYS)
+    if days == 0:
+        return 0
+    return _now() + days * 86400
+
+
+def parse_ip_allowlist(value):
+    if value is None or value == '':
+        return []
+    if isinstance(value, (list, tuple)):
+        raw_items = value
+    else:
+        raw_items = re.split(r'[\r\n,;]+', str(value))
+    cleaned = []
+    for item in raw_items:
+        rule = str(item or '').strip()
+        if not rule:
+            continue
+        if rule in ('*', 'all'):
+            continue
+        if '-' in rule:
+            parts = rule.split('-')
+            if len(parts) != 2:
+                raise AgentError('Invalid IP range: %s' % rule)
+            try:
+                start_ip = ipaddress.ip_address(parts[0].strip())
+                end_ip = ipaddress.ip_address(parts[1].strip())
+            except ValueError:
+                raise AgentError('Invalid IP range: %s' % rule)
+            if start_ip.version != end_ip.version or start_ip > end_ip:
+                raise AgentError('Invalid IP range: %s' % rule)
+            norm = '%s-%s' % (start_ip, end_ip)
+        else:
+            try:
+                norm = str(ipaddress.ip_network(rule, strict=False))
+                if '/' not in rule:
+                    norm = str(ipaddress.ip_address(rule))
+            except ValueError:
+                raise AgentError('Invalid IP or CIDR: %s' % rule)
+        if norm not in cleaned:
+            cleaned.append(norm)
+    if len(cleaned) > 50:
+        raise AgentError('At most 50 IP allowlist entries per key')
+    return cleaned
+
+
+def ip_allowed(allowlist, client_ip):
+    if not allowlist:
+        return True
+    try:
+        client = ipaddress.ip_address(str(client_ip or '').strip())
+    except ValueError:
+        return False
+    for rule in allowlist:
+        text = str(rule or '').strip()
+        if not text:
+            continue
+        if text in ('*', 'all'):
+            return True
+        try:
+            if '-' in text:
+                start_s, end_s = text.split('-', 1)
+                start_ip = ipaddress.ip_address(start_s.strip())
+                end_ip = ipaddress.ip_address(end_s.strip())
+                if start_ip.version == client.version and start_ip <= client <= end_ip:
+                    return True
+            else:
+                network = ipaddress.ip_network(text, strict=False)
+                if client.version == network.version and client in network:
+                    return True
+        except ValueError:
+            continue
+    return False
+
+
+def _clean_note(note):
+    text = str(note or '').replace('\r', ' ').replace('\n', ' ').strip()
+    text = re.sub(r'\s+', ' ', text)
+    if len(text) > 120:
+        text = text[:120]
+    return text
+
+
+def command_blocked(command, admin=False):
     text = '' if command is None else str(command)
     if '\x00' in text:
         return 'Invalid command'
@@ -143,6 +354,10 @@ def command_blocked(command):
         return 'Refusing to write a disk device'
     if ':(){' in stripped.replace(' ', ''):
         return 'Refusing a fork bomb'
+    if re.search(r'\b(?:agent_keys\.json|agent_api_fail\.json)\b', lowered):
+        return 'Refusing to access the API key store directly'
+    if admin:
+        return None
     if _database_command(lowered):
         return 'Database clients and export tools are not available in the agent terminal'
     if re.search(
@@ -176,6 +391,21 @@ def _chmod_mode(value):
     return mode
 
 
+def _atomic_json_write(path, payload):
+    folder = os.path.dirname(path)
+    if folder and not os.path.isdir(folder):
+        os.makedirs(folder, 0o700)
+    tmp = '%s.%d.%d.tmp' % (path, os.getpid(), threading.get_ident())
+    with open(tmp, 'w', encoding='utf-8') as handle:
+        json.dump(payload, handle, indent=2)
+        handle.write('\n')
+    os.replace(tmp, path)
+    try:
+        os.chmod(path, 0o600)
+    except Exception:
+        pass
+
+
 class AgentStore(object):
     def __init__(self, path):
         self.path = path
@@ -184,33 +414,25 @@ class AgentStore(object):
         return {'version': 1, 'keys': []}
 
     def load(self):
-        if not os.path.exists(self.path):
-            return self._empty()
-        try:
-            with open(self.path, 'r', encoding='utf-8') as handle:
-                data = json.load(handle)
-        except Exception:
-            return self._empty()
-        if not isinstance(data, dict) or not isinstance(data.get('keys'), list):
-            return self._empty()
-        data.setdefault('version', 1)
-        return data
+        with _STORE_LOCK:
+            if not os.path.exists(self.path):
+                return self._empty()
+            try:
+                with open(self.path, 'r', encoding='utf-8') as handle:
+                    data = json.load(handle)
+            except Exception:
+                return self._empty()
+            if not isinstance(data, dict) or not isinstance(data.get('keys'), list):
+                return self._empty()
+            data.setdefault('version', 1)
+            return data
 
     def save(self, data):
-        folder = os.path.dirname(self.path)
-        if folder and not os.path.isdir(folder):
-            os.makedirs(folder, 0o700)
-        tmp = self.path + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as handle:
-            json.dump(data, handle, indent=2)
-            handle.write('\n')
-        os.replace(tmp, self.path)
-        try:
-            os.chmod(self.path, 0o600)
-        except Exception:
-            pass
+        with _STORE_LOCK:
+            _atomic_json_write(self.path, data)
 
     def public_row(self, row):
+        expires = int(row.get('expires') or 0)
         return {
             'id': row.get('id'),
             'name': row.get('name'),
@@ -219,98 +441,159 @@ class AgentStore(object):
             'enabled': bool(row.get('enabled', True)),
             'created': row.get('created') or 0,
             'last_used': row.get('last_used') or 0,
-            'expires': row.get('expires') or 0,
+            'expires': expires,
+            'expired': bool(expires and expires < _now()),
+            'ip_allowlist': list(row.get('ip_allowlist') or []),
+            'note': row.get('note') or '',
         }
 
     def list_public(self):
         return [self.public_row(row) for row in self.load().get('keys', [])]
 
-    def create(self, name, scopes):
+    def create(self, name, scopes, expires_days=0, ip_allowlist=None, note=''):
         import secrets
-        data = self.load()
-        keys = data.get('keys') or []
-        if len(keys) >= MAX_KEYS:
-            raise AgentError('At most %d agent keys' % MAX_KEYS)
-        clean_name = _clean_name(name)
-        scopes = parse_scopes(scopes)
-        for _ in range(5):
-            key_id = secrets.token_hex(4)
-            if not any(row.get('id') == key_id for row in keys):
-                break
-        else:
-            raise AgentError('Could not allocate a key id')
-        secret = secrets.token_hex(24)
-        token = KEY_PREFIX + key_id + '_' + secret
-        row = {
-            'id': key_id,
-            'name': clean_name,
-            'prefix': KEY_PREFIX + key_id,
-            'hash': _hash_key(token),
-            'scopes': scopes,
-            'enabled': True,
-            'created': _now(),
-            'last_used': 0,
-            'expires': 0,
-        }
-        keys.append(row)
-        data['keys'] = keys
-        self.save(data)
-        public_row = self.public_row(row)
-        public_row['key'] = token
-        return public_row
+        with _STORE_LOCK:
+            data = self.load()
+            keys = data.get('keys') or []
+            if len(keys) >= MAX_KEYS:
+                raise AgentError('At most %d agent keys' % MAX_KEYS)
+            clean_name = _clean_name(name)
+            parsed_scopes = parse_scopes(scopes)
+            expires = parse_expires_days(expires_days, 0)
+            allowlist = parse_ip_allowlist(ip_allowlist)
+            clean_note = _clean_note(note)
+            for _ in range(5):
+                key_id = secrets.token_hex(4)
+                if not any(row.get('id') == key_id for row in keys):
+                    break
+            else:
+                raise AgentError('Could not allocate a key id')
+            secret = secrets.token_hex(24)
+            token = KEY_PREFIX + key_id + '_' + secret
+            row = {
+                'id': key_id,
+                'name': clean_name,
+                'prefix': KEY_PREFIX + key_id,
+                'hash': _hash_key(token),
+                'scopes': parsed_scopes,
+                'enabled': True,
+                'created': _now(),
+                'last_used': 0,
+                'expires': expires,
+                'ip_allowlist': allowlist,
+                'note': clean_note,
+            }
+            keys.append(row)
+            data['keys'] = keys
+            self.save(data)
+            public_row = self.public_row(row)
+            public_row['key'] = token
+            return public_row
+
+    def update(self, key_id, name=None, scopes=None, expires_days=None, ip_allowlist=None, note=None):
+        with _STORE_LOCK:
+            data = self.load()
+            found = None
+            for row in data.get('keys', []):
+                if row.get('id') == key_id:
+                    found = row
+                    break
+            if not found:
+                raise AgentError('Key not found', 404)
+            if name is not None:
+                found['name'] = _clean_name(name)
+            if scopes is not None:
+                found['scopes'] = parse_scopes(scopes)
+            if expires_days is not None and expires_days != '':
+                found['expires'] = parse_expires_days(expires_days, found.get('expires') or 0)
+            if ip_allowlist is not None:
+                found['ip_allowlist'] = parse_ip_allowlist(ip_allowlist)
+            if note is not None:
+                found['note'] = _clean_note(note)
+            self.save(data)
+            return self.public_row(found)
+
+    def regenerate(self, key_id):
+        import secrets
+        with _STORE_LOCK:
+            data = self.load()
+            found = None
+            for row in data.get('keys', []):
+                if row.get('id') == key_id:
+                    found = row
+                    break
+            if not found:
+                raise AgentError('Key not found', 404)
+            token = KEY_PREFIX + key_id + '_' + secrets.token_hex(24)
+            found['hash'] = _hash_key(token)
+            found['prefix'] = KEY_PREFIX + key_id
+            found['last_used'] = 0
+            self.save(data)
+            public_row = self.public_row(found)
+            public_row['key'] = token
+            return public_row
 
     def revoke(self, key_id):
-        data = self.load()
-        kept = [row for row in data.get('keys', []) if row.get('id') != key_id]
-        if len(kept) == len(data.get('keys', [])):
-            raise AgentError('Key not found', 404)
-        data['keys'] = kept
-        self.save(data)
-        return True
+        with _STORE_LOCK:
+            data = self.load()
+            kept = [row for row in data.get('keys', []) if row.get('id') != key_id]
+            if len(kept) == len(data.get('keys', [])):
+                raise AgentError('Key not found', 404)
+            data['keys'] = kept
+            self.save(data)
+            return True
 
     def set_enabled(self, key_id, enabled):
-        data = self.load()
-        found = None
-        for row in data.get('keys', []):
-            if row.get('id') == key_id:
-                row['enabled'] = bool(enabled)
-                found = row
-                break
-        if not found:
-            raise AgentError('Key not found', 404)
-        self.save(data)
-        return self.public_row(found)
+        with _STORE_LOCK:
+            data = self.load()
+            found = None
+            for row in data.get('keys', []):
+                if row.get('id') == key_id:
+                    row['enabled'] = bool(enabled)
+                    found = row
+                    break
+            if not found:
+                raise AgentError('Key not found', 404)
+            self.save(data)
+            return self.public_row(found)
 
-    def verify(self, token):
+    def verify(self, token, client_ip=None):
         token = (token or '').strip()
         if not token.startswith(KEY_PREFIX) or token.count('_') < 2:
             return None
         key_id = token.split('_', 2)[1]
         if not re.match(r'^[0-9a-f]{8}$', key_id):
             return None
-        data = self.load()
-        match = None
-        for row in data.get('keys', []):
-            if row.get('id') == key_id:
-                match = row
-                break
-        if not match:
-            return None
-        digest = _hash_key(token)
-        stored = str(match.get('hash') or '')
-        if len(stored) != len(digest) or not hmac.compare_digest(stored, digest):
-            return None
-        if not match.get('enabled', True):
-            raise AgentError('This API key is disabled', 403)
-        expires = int(match.get('expires') or 0)
-        if expires and expires < _now():
-            raise AgentError('This API key has expired', 403)
-        match['last_used'] = _now()
-        try:
-            self.save(data)
-        except Exception:
-            pass
-        return match
+        with _STORE_LOCK:
+            data = self.load()
+            match = None
+            for row in data.get('keys', []):
+                if row.get('id') == key_id:
+                    match = row
+                    break
+            if not match:
+                return None
+            digest = _hash_key(token)
+            stored = str(match.get('hash') or '')
+            if len(stored) != len(digest) or not hmac.compare_digest(stored, digest):
+                return None
+            if not match.get('enabled', True):
+                raise AgentError('This API key is disabled', 403, key_id=key_id)
+            expires = int(match.get('expires') or 0)
+            if expires and expires < _now():
+                raise AgentError('This API key has expired', 403, key_id=key_id)
+            allowlist = match.get('ip_allowlist') or []
+            if allowlist and not ip_allowed(allowlist, client_ip):
+                raise AgentError('Client IP is not allowed for this API key', 403, key_id=key_id)
+            now = _now()
+            prev = int(match.get('last_used') or 0)
+            if not prev or now - prev >= LAST_USED_THROTTLE:
+                match['last_used'] = now
+                try:
+                    self.save(data)
+                except Exception:
+                    pass
+            return dict(match)
 
 
 def _clean_name(name):
@@ -358,9 +641,10 @@ def _ignore_sensitive(directory, names):
 
 
 class PathPolicy(object):
-    def __init__(self, roots, denied=None):
+    def __init__(self, roots, denied=None, allow_sensitive=False):
         self.roots = [os.path.abspath(root) for root in roots if root]
         self.denied = [os.path.abspath(path) for path in (denied or []) if path]
+        self.allow_sensitive = bool(allow_sensitive)
 
     def _real(self, path):
         if path is None:
@@ -382,7 +666,7 @@ class PathPolicy(object):
                 raise AgentError('Path is blocked', 403)
         for root in self.roots:
             if self._under(real, root):
-                if sensitive_path(real):
+                if not self.allow_sensitive and sensitive_path(real):
                     raise AgentError('Sensitive file is blocked', 403)
                 return real
         raise AgentError('Path is outside the web folders this key can manage', 403)
@@ -534,7 +818,7 @@ class FileOps(object):
 
     def copy(self, src, dst, overwrite=False):
         src_real, dst_real = self._pair(src, dst)
-        if os.path.exists(dst_real) and not _truthy(overwrite):
+        if os.path.lexists(dst_real) and not _truthy(overwrite):
             raise AgentError('Destination already exists', 400)
         if os.path.isdir(src_real) and not os.path.islink(src_real):
             if os.path.lexists(dst_real):
@@ -542,7 +826,8 @@ class FileOps(object):
                     shutil.rmtree(dst_real)
                 else:
                     os.remove(dst_real)
-            shutil.copytree(src_real, dst_real, symlinks=True, ignore=_ignore_sensitive)
+            ignore = None if self.policy.allow_sensitive else _ignore_sensitive
+            shutil.copytree(src_real, dst_real, symlinks=True, ignore=ignore)
         else:
             if os.path.isdir(dst_real) and not os.path.islink(dst_real):
                 raise AgentError('Destination is a directory', 400)
@@ -553,9 +838,9 @@ class FileOps(object):
 
     def move(self, src, dst, overwrite=False):
         src_real, dst_real = self._pair(src, dst)
-        if os.path.exists(dst_real) and not _truthy(overwrite):
+        if os.path.lexists(dst_real) and not _truthy(overwrite):
             raise AgentError('Destination already exists', 400)
-        if os.path.exists(dst_real):
+        if os.path.lexists(dst_real):
             if os.path.isdir(dst_real) and not os.path.islink(dst_real):
                 shutil.rmtree(dst_real)
             else:
@@ -572,8 +857,9 @@ class FileOps(object):
         real = self.policy.allow(path)
         if not os.path.lexists(real):
             raise AgentError('Path does not exist', 404)
-        os.chmod(real, _chmod_mode(mode))
-        return {'path': real, 'mode': oct(_chmod_mode(mode))}
+        parsed = _chmod_mode(mode)
+        os.chmod(real, parsed)
+        return {'path': real, 'mode': oct(parsed)}
 
     def search(self, path, query, limit=50):
         real = self.policy.allow(path)
@@ -636,14 +922,19 @@ def _truthy(value):
     return str(value).strip().lower() in ('1', 'true', 'yes', 'on')
 
 
+def _is_admin(record):
+    return 'admin' in (record.get('scopes') or [])
+
+
 def _need(record, scope):
     scopes = record.get('scopes') or []
-    if scope not in scopes:
-        raise AgentError('This API key does not have the %s permission' % scope, 403)
+    if 'admin' in scopes or scope in scopes:
+        return
+    raise AgentError('This API key does not have the %s permission' % scope, 403)
 
 
-def _run(ctx, command, cwd=None, timeout=30):
-    reason = command_blocked(command)
+def _run(ctx, command, cwd=None, timeout=30, admin=False):
+    reason = command_blocked(command, admin=admin)
     if reason:
         raise AgentError(reason, 403)
     runner = ctx.get('run')
@@ -653,7 +944,8 @@ def _run(ctx, command, cwd=None, timeout=30):
         timeout = int(timeout or 30)
     except Exception:
         raise AgentError('timeout must be a number')
-    timeout = max(1, min(120, timeout))
+    max_timeout = 300 if admin else 120
+    timeout = max(1, min(max_timeout, timeout))
     if cwd:
         cwd = str(cwd)
         if '\x00' in cwd or '\n' in cwd:
@@ -676,6 +968,13 @@ def resolve_service(name, op, version, init_dir, layout):
     name = str(name or '').strip().lower()
     if op not in SERVICE_OPS:
         raise AgentError('op must be one of: %s' % ', '.join(SERVICE_OPS))
+    if name == 'bt':
+        if op not in ('status', 'reload', 'restart'):
+            raise AgentError('bt only supports op=status, reload, or restart')
+        script = os.path.join(init_dir, 'bt')
+        if not os.path.isfile(script):
+            raise AgentError('Init script was not found: %s' % script, 404)
+        return [{'name': 'bt', 'command': '%s %s' % (script, op)}]
     if name == 'php':
         scripts = _php_scripts(init_dir, version)
         if not scripts:
@@ -693,7 +992,7 @@ def resolve_service(name, op, version, init_dir, layout):
         'pure-ftpd': 'pure-ftpd',
     }
     if name not in mapping:
-        raise AgentError('Unknown service. Use nginx, apache, openlitespeed, mysql, redis, memcached, pure-ftpd, or php')
+        raise AgentError('Unknown service. Use nginx, apache, openlitespeed, mysql, redis, memcached, pure-ftpd, php, or bt')
     if name == 'openlitespeed':
         binary = (layout or {}).get('lsws') or '/usr/local/lsws/bin/lswsctrl'
         if op == 'test':
@@ -732,10 +1031,106 @@ def _php_scripts(init_dir, version):
     return found
 
 
+class _SimpleArgs(object):
+    def __init__(self, data=None):
+        self._data = dict(data or {})
+        for key, value in self._data.items():
+            if isinstance(key, str) and key.isidentifier() and not key.startswith('_'):
+                setattr(self, key, value)
+
+    def __contains__(self, key):
+        return key in self._data
+
+    def __getitem__(self, key):
+        return self._data[key]
+
+    def get(self, key, default=None):
+        return self._data.get(key, default)
+
+
+def _make_panel_args(params):
+    if params is None:
+        params = {}
+    if not isinstance(params, dict):
+        raise AgentError('params must be a JSON object')
+    try:
+        import public
+        obj = public.dict_obj()
+        for key, value in params.items():
+            if isinstance(key, str) and key and not key.startswith('_'):
+                obj.set(key, value) if hasattr(obj, 'set') else setattr(obj, key, value)
+        return obj
+    except Exception:
+        return _SimpleArgs(params)
+
+
+def _json_safe(value):
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.startswith('{') or stripped.startswith('['):
+            try:
+                return json.loads(stripped)
+            except Exception:
+                return value
+        return value
+    if value is None or isinstance(value, (bool, int, float)):
+        return value
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    try:
+        json.dumps(value)
+        return value
+    except Exception:
+        return _clip(str(value), MAX_OUTPUT)
+
+
 class Dispatcher(object):
     def __init__(self, policy, context):
         self.files = FileOps(policy)
         self.ctx = context or {}
+
+    def _waf(self):
+        provider = self.ctx.get('waf')
+        if callable(provider):
+            return provider()
+        if provider is not None:
+            return provider
+        return load_ocean_waf()
+
+    def _waf_call(self, method, params=None):
+        waf = self._waf()
+        if waf is None:
+            raise AgentError('Ocean WAF module is not available on this server', 500)
+        args = _SimpleArgs(params or {})
+        fn = getattr(waf, method, None)
+        if not callable(fn):
+            raise AgentError('WAF method is not available: %s' % method, 500)
+        res = fn(args) if method != 'get_config' else fn()
+        if isinstance(res, dict) and res.get('status') is False:
+            raise AgentError(str(res.get('msg') or 'WAF operation failed'), 400)
+        return res
+
+    def _waf_rules_dict(self):
+        cfg = self._waf_call('get_config')
+        data = cfg.get('data') if isinstance(cfg, dict) else {}
+        rules = data.get('rules') if isinstance(data, dict) else {}
+        return dict(rules or {})
+
+    def _waf_mutate_list(self, field, value, add=True):
+        item = str(value or '').strip()
+        if not item:
+            raise AgentError('%s value is required' % field)
+        rules = self._waf_rules_dict()
+        current = list(rules.get(field) or [])
+        if add:
+            if item not in current:
+                current.append(item)
+        else:
+            current = [x for x in current if x != item]
+        rules[field] = current
+        return self._waf_call('save_rules', rules)
 
     def dispatch(self, record, body):
         if not isinstance(body, dict):
@@ -757,6 +1152,56 @@ class Dispatcher(object):
         if action == 'databases.list':
             _need(record, 'deploy')
             return {'databases': self.ctx.get('databases', lambda: [])()}
+        if action == 'waf.get_config':
+            _need(record, 'waf')
+            return self._waf_call('get_config')
+        if action == 'waf.get_logs':
+            _need(record, 'waf')
+            return self._waf_call('get_logs', {
+                'site': body.get('site') or '',
+                'status': body.get('status') or '',
+                'keyword': body.get('keyword') or '',
+                'limit': body.get('limit') or 100,
+            })
+        if action == 'waf.preview_config':
+            _need(record, 'waf')
+            rules = body.get('rules') if isinstance(body.get('rules'), dict) else body
+            return self._waf_call('preview_config', rules)
+        if action == 'waf.save_rules':
+            _need(record, 'waf')
+            incoming = body.get('rules') if isinstance(body.get('rules'), dict) else body
+            if _truthy(body.get('merge', False)):
+                merged = self._waf_rules_dict()
+                for key in list(merged.keys()):
+                    if key in incoming:
+                        merged[key] = incoming[key]
+                payload = merged
+            else:
+                payload = dict(incoming)
+            return self._waf_call('save_rules', payload)
+        if action == 'waf.connect_site':
+            _need(record, 'waf')
+            site = str(body.get('site') or body.get('name') or '').strip()
+            if not site:
+                raise AgentError('site is required')
+            return self._waf_call('connect_site', {'site': site})
+        if action in ('waf.enable', 'waf.disable'):
+            _need(record, 'waf')
+            rules = self._waf_rules_dict()
+            rules['enabled'] = (action == 'waf.enable')
+            return self._waf_call('save_rules', rules)
+        if action in ('waf.block_ip', 'waf.unblock_ip'):
+            _need(record, 'waf')
+            return self._waf_mutate_list('blocked_ips', body.get('ip'), add=(action == 'waf.block_ip'))
+        if action in ('waf.allow_ip', 'waf.unallow_ip'):
+            _need(record, 'waf')
+            return self._waf_mutate_list('allowed_ips', body.get('ip'), add=(action == 'waf.allow_ip'))
+        if action in ('waf.block_path', 'waf.unblock_path'):
+            _need(record, 'waf')
+            return self._waf_mutate_list('blocked_paths', body.get('path'), add=(action == 'waf.block_path'))
+        if action in ('waf.block_agent', 'waf.unblock_agent'):
+            _need(record, 'waf')
+            return self._waf_mutate_list('blocked_agents', body.get('agent'), add=(action == 'waf.block_agent'))
         if action == 'files.list':
             _need(record, 'files')
             return self.files.list_dir(body.get('path'))
@@ -792,7 +1237,8 @@ class Dispatcher(object):
             _need(record, 'files')
             return self.files.chmod(body.get('path'), body.get('mode'))
         if action == 'logs.tail':
-            if 'files' not in (record.get('scopes') or []) and 'deploy' not in (record.get('scopes') or []):
+            scopes = record.get('scopes') or []
+            if 'admin' not in scopes and 'files' not in scopes and 'deploy' not in scopes:
                 raise AgentError('This API key does not have the files or deploy permission', 403)
             return self._tail(body.get('path'), body.get('lines'))
         if action == 'service.status':
@@ -800,10 +1246,38 @@ class Dispatcher(object):
             return self.ctx.get('service_status', lambda: {'services': []})()
         if action == 'service.do':
             _need(record, 'service')
-            return self._service(body)
+            return self._service(body, admin=_is_admin(record))
         if action == 'terminal.run':
             _need(record, 'terminal')
-            return _run(self.ctx, body.get('command') or body.get('cmd'), body.get('cwd'), body.get('timeout'))
+            return _run(
+                self.ctx,
+                body.get('command') or body.get('cmd'),
+                body.get('cwd'),
+                body.get('timeout'),
+                admin=_is_admin(record),
+            )
+        if action == 'panel.status':
+            _need(record, 'admin')
+            return self.ctx.get('panel_status', lambda: self.ctx.get('overview', lambda: {})())()
+        if action == 'panel.logs':
+            _need(record, 'admin')
+            fn = self.ctx.get('panel_logs', read_panel_log)
+            return fn(body.get('source') or 'error', body.get('lines') or 120)
+        if action == 'panel.modules':
+            _need(record, 'admin')
+            return {
+                'modules': sorted(_PANEL_MODULES.keys()),
+                'blocked_methods': sorted(_BLOCKED_ADMIN_METHODS),
+            }
+        if action == 'panel.call':
+            _need(record, 'admin')
+            fn = self.ctx.get('panel_call', call_panel_module)
+            return fn(
+                body.get('module'),
+                body.get('method'),
+                body.get('params') or {},
+                body.get('version') or 'v2',
+            )
         raise AgentError('Unknown action. POST {"action":"help"} to list actions', 404)
 
     def _site(self, name):
@@ -831,12 +1305,12 @@ class Dispatcher(object):
         text = blob.decode('utf-8', 'replace').splitlines()
         return {'path': real, 'lines': text[-count:]}
 
-    def _service(self, body):
+    def _service(self, body, admin=False):
         init_dir = self.ctx.get('init_dir') or '/etc/init.d'
         jobs = resolve_service(body.get('name'), body.get('op') or body.get('operation'), body.get('version'), init_dir, self.ctx.get('layout'))
         results = []
         for job in jobs:
-            ran = _run(self.ctx, job['command'], None, body.get('timeout') or 60)
+            ran = _run(self.ctx, job['command'], None, body.get('timeout') or 60, admin=admin)
             ran['name'] = job['name']
             ran['command'] = job['command']
             results.append(ran)
@@ -914,6 +1388,199 @@ def denied_paths():
     return [os.path.join(panel, name) for name in names]
 
 
+def admin_denied_paths():
+    return [store_path(), fail_path()]
+
+
+def load_ocean_waf():
+    try:
+        import ocean_waf
+        return ocean_waf.ocean_waf()
+    except Exception:
+        pass
+    try:
+        import importlib.util
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ocean_waf.py')
+        if not os.path.isfile(path):
+            return None
+        spec = importlib.util.spec_from_file_location('ocean_waf_agent_bridge', path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.ocean_waf(panel_path=panel_path())
+    except Exception:
+        return None
+
+
+def waf_summary():
+    waf = load_ocean_waf()
+    if waf is None:
+        return {'available': False, 'enabled': False, 'total_rules': 0, 'connected_sites': 0, 'total_sites': 0}
+    try:
+        cfg = waf.get_config()
+        data = cfg.get('data') if isinstance(cfg, dict) else {}
+        rules = data.get('rules') or {}
+        sites = data.get('sites') or []
+        connected = sum(1 for item in sites if isinstance(item, dict) and item.get('connected'))
+        return {
+            'available': True,
+            'enabled': bool(rules.get('enabled')),
+            'total_rules': int(data.get('total_rules') or 0),
+            'connected_sites': connected,
+            'total_sites': len(sites),
+            'nginx_running': bool(data.get('nginx_running')),
+        }
+    except Exception as exc:
+        return {'available': True, 'enabled': False, 'error': str(exc), 'total_rules': 0, 'connected_sites': 0, 'total_sites': 0}
+
+
+def call_panel_module(module_alias, method, params=None, version='v2'):
+    alias = str(module_alias or '').strip()
+    if alias not in _PANEL_MODULES:
+        raise AgentError('Module is not allowed: %s. Call panel.modules to list allowed modules.' % alias, 403)
+    fn_name = str(method or '').strip()
+    if not re.match(r'^[A-Za-z][A-Za-z0-9_]{0,80}$', fn_name):
+        raise AgentError('Invalid method name')
+    if fn_name in _BLOCKED_ADMIN_METHODS:
+        raise AgentError('API token management cannot be called through panel.call', 403)
+    v2_name, v1_name = _PANEL_MODULES[alias]
+    candidates = [v1_name, v2_name] if str(version).lower() == 'v1' else [v2_name, v1_name]
+    mod = None
+    used_name = ''
+    last_err = None
+    for mod_name in candidates:
+        try:
+            mod = __import__(mod_name)
+            used_name = mod_name
+            break
+        except Exception as exc:
+            last_err = exc
+    if mod is None:
+        raise AgentError('Could not load panel module %s: %s' % (alias, last_err), 500)
+    cls_name_candidates = (used_name, v1_name, v2_name, alias)
+    instance = None
+    for cls_name in cls_name_candidates:
+        attr = getattr(mod, cls_name, None)
+        if callable(attr):
+            try:
+                instance = attr()
+                break
+            except TypeError:
+                continue
+    target = instance if instance is not None else mod
+    fn = getattr(target, fn_name, None)
+    if not callable(fn):
+        raise AgentError('Method %s not found on module %s' % (fn_name, used_name), 404)
+    args = _make_panel_args(params)
+    try:
+        result = fn(args)
+    except TypeError:
+        if not params:
+            result = fn()
+        else:
+            raise
+    return {
+        'module': used_name,
+        'method': fn_name,
+        'result': _json_safe(result),
+    }
+
+
+def read_panel_log(source='error', lines=120):
+    key = str(source or 'error').strip().lower()
+    if key not in _PANEL_LOG_SOURCES:
+        raise AgentError('Unknown log source. Choose one of: %s' % ', '.join(sorted(_PANEL_LOG_SOURCES.keys())))
+    kind, rel = _PANEL_LOG_SOURCES[key]
+    if kind == 'abs':
+        path = rel
+    elif kind == 'panel_latest_request':
+        folder = os.path.join(panel_path(), rel)
+        if not os.path.isdir(folder):
+            return {'source': key, 'path': '', 'lines': []}
+        files = sorted(
+            [os.path.join(folder, name) for name in os.listdir(folder) if name.endswith('.json')],
+            key=lambda p: os.path.getmtime(p),
+        )
+        path = files[-1] if files else ''
+    else:
+        path = os.path.join(panel_path(), rel)
+    try:
+        count = min(1000, max(1, int(lines or 120)))
+    except Exception:
+        count = 120
+    if not path or not os.path.isfile(path):
+        return {'source': key, 'path': path, 'lines': []}
+    with open(path, 'rb') as handle:
+        handle.seek(0, os.SEEK_END)
+        size = handle.tell()
+        handle.seek(max(0, size - 512000))
+        blob = handle.read()
+    text = blob.decode('utf-8', 'replace').splitlines()[-count:]
+    return {'source': key, 'path': path, 'lines': text}
+
+
+def read_audit_logs(key_id='', action='', status='', limit=100):
+    path = os.path.join(panel_path(), 'logs', 'agent_api.log')
+    if not os.path.isfile(path):
+        return []
+    try:
+        cap = min(300, max(1, int(limit or 100)))
+    except Exception:
+        cap = 100
+    want_key = str(key_id or '').strip()
+    want_action = str(action or '').strip().lower()
+    want_status = str(status or '').strip().lower()
+    rows = []
+    try:
+        with open(path, 'rb') as handle:
+            handle.seek(0, os.SEEK_END)
+            size = handle.tell()
+            handle.seek(max(0, size - 512000))
+            blob = handle.read()
+    except OSError:
+        return []
+    for line in reversed(blob.decode('utf-8', 'replace').splitlines()):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            item = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(item, dict):
+            continue
+        if want_key and str(item.get('key') or '') != want_key:
+            continue
+        if want_action and want_action not in str(item.get('action') or '').lower():
+            continue
+        if want_status in ('ok', '1', 'true') and not item.get('ok'):
+            continue
+        if want_status in ('fail', 'error', '0', 'false') and item.get('ok'):
+            continue
+        rows.append(item)
+        if len(rows) >= cap:
+            break
+    return rows
+
+
+def legacy_api_summary():
+    path = os.path.join(panel_path(), 'config', 'api.json')
+    if not os.path.isfile(path):
+        return {'open': False, 'ip_count': 0, 'apps_count': 0, 'configured': False}
+    try:
+        with open(path, 'r', encoding='utf-8') as handle:
+            data = json.load(handle)
+        ips = [str(x).strip() for x in (data.get('limit_addr') or []) if str(x).strip()]
+        apps = data.get('apps') or []
+        return {
+            'open': bool(data.get('open')),
+            'ip_count': len(ips),
+            'apps_count': len(apps) if isinstance(apps, list) else 0,
+            'configured': bool(data.get('token_crypt') or data.get('token')),
+        }
+    except Exception:
+        return {'open': False, 'ip_count': 0, 'apps_count': 0, 'configured': False}
+
+
 def _audit(key_id, action, ok, target, ip):
     try:
         folder = os.path.join(panel_path(), 'logs')
@@ -962,30 +1629,21 @@ def _client_ip():
 
 
 def _fail_state():
-    path = fail_path()
-    if not os.path.exists(path):
-        return {}
-    try:
-        with open(path, 'r', encoding='utf-8') as handle:
-            data = json.load(handle)
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
+    with _FAIL_LOCK:
+        path = fail_path()
+        if not os.path.exists(path):
+            return {}
+        try:
+            with open(path, 'r', encoding='utf-8') as handle:
+                data = json.load(handle)
+            return data if isinstance(data, dict) else {}
+        except Exception:
+            return {}
 
 
 def _save_fail(data):
-    path = fail_path()
-    folder = os.path.dirname(path)
-    if folder and not os.path.isdir(folder):
-        os.makedirs(folder, 0o700)
-    tmp = path + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as handle:
-        json.dump(data, handle)
-    os.replace(tmp, path)
-    try:
-        os.chmod(path, 0o600)
-    except Exception:
-        pass
+    with _FAIL_LOCK:
+        _atomic_json_write(fail_path(), data)
 
 
 def check_lock(ip):
@@ -996,28 +1654,30 @@ def check_lock(ip):
 
 
 def mark_fail(ip):
-    data = _fail_state()
-    row = data.get(ip or '') or {'count': 0, 'until': 0}
-    if int(row.get('until') or 0) < _now():
-        row['count'] = int(row.get('count') or 0) + 1
-    if row['count'] >= FAIL_LIMIT:
-        row['until'] = _now() + FAIL_LOCK_SECONDS
-        row['count'] = 0
-    data[ip or ''] = row
-    try:
-        _save_fail(data)
-    except Exception:
-        pass
-
-
-def clear_fail(ip):
-    data = _fail_state()
-    if ip in data:
-        data.pop(ip, None)
+    with _FAIL_LOCK:
+        data = _fail_state()
+        row = data.get(ip or '') or {'count': 0, 'until': 0}
+        if int(row.get('until') or 0) < _now():
+            row['count'] = int(row.get('count') or 0) + 1
+        if row['count'] >= FAIL_LIMIT:
+            row['until'] = _now() + FAIL_LOCK_SECONDS
+            row['count'] = 0
+        data[ip or ''] = row
         try:
             _save_fail(data)
         except Exception:
             pass
+
+
+def clear_fail(ip):
+    with _FAIL_LOCK:
+        data = _fail_state()
+        if ip in data:
+            data.pop(ip, None)
+            try:
+                _save_fail(data)
+            except Exception:
+                pass
 
 
 def _read_key():
@@ -1030,6 +1690,9 @@ def _read_key():
 
 def _read_body():
     from flask import request
+    content_length = request.content_length or 0
+    if content_length > MAX_WRITE + 1024 * 1024:
+        raise AgentError('Request body is too large', 413)
     data = {}
     if request.is_json:
         body = request.get_json(silent=True)
@@ -1051,9 +1714,6 @@ def _read_body():
     for key in request.args.keys():
         if key not in data:
             data[key] = request.args.get(key)
-    content_length = request.content_length or 0
-    if content_length > MAX_WRITE + 1024 * 1024:
-        raise AgentError('Request body is too large', 413)
     return data
 
 
@@ -1081,6 +1741,10 @@ def build_context():
         'databases': list_databases,
         'deploy_check': deploy_check,
         'service_status': service_status,
+        'waf': load_ocean_waf,
+        'panel_status': panel_status,
+        'panel_logs': read_panel_log,
+        'panel_call': call_panel_module,
     }
 
 
@@ -1107,17 +1771,53 @@ def overview():
         info['load'] = [round(value, 2) for value in os.getloadavg()]
     except Exception:
         info['load'] = []
+    info['waf'] = waf_summary()
     return info
 
 
 def detect_webserver():
-    if os.path.exists('/usr/local/lsws/bin/lswsctrl'):
-        return 'openlitespeed'
-    if os.path.exists('/www/server/apache/bin/apachectl'):
+    try:
+        import public
+        ws = str(public.GetWebServer() or '').strip().lower()
+        if ws in ('nginx', 'apache', 'openlitespeed'):
+            return ws
+    except Exception:
+        pass
+    if _pid_alive('/www/server/nginx/logs/nginx.pid'):
+        return 'nginx'
+    if _pid_alive('/www/server/apache/logs/httpd.pid'):
         return 'apache'
     if os.path.exists('/www/server/nginx/sbin/nginx'):
         return 'nginx'
+    if os.path.exists('/www/server/apache/bin/apachectl'):
+        return 'apache'
+    if os.path.exists('/usr/local/lsws/bin/lswsctrl'):
+        return 'openlitespeed'
     return 'unknown'
+
+
+def panel_status():
+    report = overview()
+    report['services'] = service_status().get('services', [])
+    report['recent_errors'] = read_panel_log('error', 15).get('lines', [])
+    report['legacy_api'] = legacy_api_summary()
+    try:
+        if os.path.isfile('/proc/meminfo'):
+            mem = {}
+            with open('/proc/meminfo', 'r', encoding='utf-8', errors='replace') as handle:
+                for line in handle:
+                    parts = line.split(':')
+                    if len(parts) == 2:
+                        mem[parts[0].strip()] = parts[1].strip()
+            report['memory'] = {
+                'total': mem.get('MemTotal', ''),
+                'available': mem.get('MemAvailable', ''),
+                'swap_total': mem.get('SwapTotal', ''),
+                'swap_free': mem.get('SwapFree', ''),
+            }
+    except Exception:
+        pass
+    return report
 
 
 def _query(table, fields, where=None, args=()):
@@ -1307,24 +2007,29 @@ def handle_request():
         check_lock(ip)
         token = _read_key()
         if not token:
-            raise AgentError('Send the API key in Authorization: Bearer <key>', 401)
-        record = AgentStore(store_path()).verify(token)
+            raise AgentError('Send the API key in Authorization: Bearer <key> or X-Ocean-Key: <key>', 401)
+        record = AgentStore(store_path()).verify(token, client_ip=ip)
         if not record:
             mark_fail(ip)
             raise AgentError('API key rejected', 401)
         clear_fail(ip)
         body = _read_body()
-        policy = PathPolicy(default_roots(), denied_paths())
+        if _is_admin(record):
+            policy = PathPolicy([os.sep], admin_denied_paths(), allow_sensitive=True)
+        else:
+            policy = PathPolicy(default_roots(), denied_paths(), allow_sensitive=False)
         result = Dispatcher(policy, build_context()).dispatch(record, body)
         _audit(record.get('id'), body.get('action') or 'help', True, _target_of(body), ip)
         return _response(200, 0, result)
     except AgentError as exc:
         action = body.get('action') if isinstance(body, dict) else ''
-        key_id = record.get('id') if record else ''
+        key_id = record.get('id') if record else (exc.key_id or '')
         _audit(key_id, action, False, str(exc), ip)
         return _response(exc.http_status, -1, str(exc))
     except Exception as exc:
-        _audit('', '', False, str(exc), ip)
+        action = body.get('action') if isinstance(body, dict) else ''
+        key_id = record.get('id') if record else ''
+        _audit(key_id, action, False, str(exc), ip)
         return _response(500, -1, 'Agent API error')
 
 
@@ -1341,6 +2046,17 @@ def _arg(get, name, default=''):
         return get[name]
     except Exception:
         return default
+
+
+def _has_arg(get, name):
+    if get is None:
+        return False
+    if isinstance(get, dict):
+        return name in get
+    try:
+        return name in get
+    except Exception:
+        return hasattr(get, name)
 
 
 def _guard_session():
@@ -1366,11 +2082,17 @@ def admin_list():
     if blocked:
         return blocked
     import public
+    url = api_base()
     return public.return_message(0, 0, {
         'keys': AgentStore(store_path()).list_public(),
-        'api': api_base(),
+        'api': url,
         'scopes': list(ALL_SCOPES),
+        'default_scopes': list(DEFAULT_SCOPES),
+        'waf': waf_summary(),
+        'legacy_api': legacy_api_summary(),
+        'prompt': agent_prompt(url, '<tempel kunci di sini>'),
         'help': HELP,
+        'server_time': _now(),
     })
 
 
@@ -1380,13 +2102,54 @@ def admin_create(get):
         return blocked
     import public
     try:
-        created = AgentStore(store_path()).create(_arg(get, 'name', 'AI'), _arg(get, 'scopes', None))
+        created = AgentStore(store_path()).create(
+            _arg(get, 'name', 'AI'),
+            _arg(get, 'scopes', None),
+            expires_days=_arg(get, 'expires_days', 0),
+            ip_allowlist=_arg(get, 'ip_allowlist', ''),
+            note=_arg(get, 'note', ''),
+        )
     except AgentError as exc:
         return public.return_message(-1, 0, str(exc))
     created['api'] = api_base()
     created['prompt'] = agent_prompt(created['api'], created['key'])
-    _panel_log('Create agent key %s' % created.get('name'))
+    _panel_log('Create agent key %s (%s)' % (created.get('name'), ','.join(created.get('scopes') or [])))
     return public.return_message(0, 0, created)
+
+
+def admin_update(get):
+    blocked = _guard_session()
+    if blocked:
+        return blocked
+    import public
+    try:
+        row = AgentStore(store_path()).update(
+            str(_arg(get, 'id', '')).strip(),
+            name=_arg(get, 'name', None) if _has_arg(get, 'name') else None,
+            scopes=_arg(get, 'scopes', None) if _has_arg(get, 'scopes') else None,
+            expires_days=_arg(get, 'expires_days', None) if _has_arg(get, 'expires_days') else None,
+            ip_allowlist=_arg(get, 'ip_allowlist', None) if _has_arg(get, 'ip_allowlist') else None,
+            note=_arg(get, 'note', None) if _has_arg(get, 'note') else None,
+        )
+    except AgentError as exc:
+        return public.return_message(-1, 0, str(exc))
+    _panel_log('Update agent key %s' % row.get('name'))
+    return public.return_message(0, 0, row)
+
+
+def admin_regenerate(get):
+    blocked = _guard_session()
+    if blocked:
+        return blocked
+    import public
+    try:
+        row = AgentStore(store_path()).regenerate(str(_arg(get, 'id', '')).strip())
+    except AgentError as exc:
+        return public.return_message(-1, 0, str(exc))
+    row['api'] = api_base()
+    row['prompt'] = agent_prompt(row['api'], row['key'])
+    _panel_log('Regenerate agent key %s' % row.get('name'))
+    return public.return_message(0, 0, row)
 
 
 def admin_revoke(get):
@@ -1411,8 +2174,40 @@ def admin_set(get):
         row = AgentStore(store_path()).set_enabled(str(_arg(get, 'id', '')).strip(), _truthy(_arg(get, 'enabled', '1')))
     except AgentError as exc:
         return public.return_message(-1, 0, str(exc))
-    _panel_log('Update agent key')
+    _panel_log('Toggle agent key %s -> %s' % (row.get('name'), row.get('enabled')))
     return public.return_message(0, 0, row)
+
+
+def admin_logs(get):
+    blocked = _guard_session()
+    if blocked:
+        return blocked
+    import public
+    rows = read_audit_logs(
+        key_id=_arg(get, 'key_id', ''),
+        action=_arg(get, 'filter_action', ''),
+        status=_arg(get, 'status', ''),
+        limit=_arg(get, 'limit', 100),
+    )
+    return public.return_message(0, 0, {'logs': rows})
+
+
+def admin_test():
+    blocked = _guard_session()
+    if blocked:
+        return blocked
+    import public
+    info = overview()
+    services = service_status().get('services', [])
+    return public.return_message(0, 0, {
+        'ok': True,
+        'api': api_base(),
+        'overview': info,
+        'waf': info.get('waf') or {},
+        'services': services,
+        'modules_count': len(_PANEL_MODULES),
+        'actions_count': len(HELP['actions']),
+    })
 
 
 def api_base():
@@ -1426,21 +2221,29 @@ def api_base():
 
 def agent_prompt(url, key):
     return (
-        'Kamu punya akses ke server web ini lewat Ocean Panel Agent API.\n'
+        'Kamu punya akses otomasi ke server web Ocean Panel / aaPanel ini lewat Agent API.\n'
         'URL: %s\n'
-        'Header: Authorization: Bearer %s\n'
-        'Kirim POST JSON. Mulai dengan {"action":"deploy.check"} lalu perbaiki situs yang bermasalah.\n'
-        'Action: help, overview, deploy.check, sites.list, sites.get, databases.list, '
-        'files.list, files.read, files.write, files.append, files.delete, files.copy, files.move, '
-        'files.mkdir, files.stat, files.search, files.chmod, logs.tail, service.status, service.do, terminal.run.\n'
-        'files.* hanya boleh di folder web, log, vhost, dan konfigurasi nginx/apache/php.\n'
-        'File .env, kunci privat, wp-config.php, dan dump database tidak bisa dibaca lewat API ini.\n'
-        'Hapus direktori dengan files.delete dan recursive=true. Jangan menghapus root folder.\n'
-        'service.do name: nginx, apache, openlitespeed, mysql, redis, memcached, pure-ftpd, php. '
-        'op: status, test, reload, restart, start, stop. Untuk php sertakan version seperti 82.\n'
-        'terminal.run hanya ada jika izin Terminal dipilih. Klien database tetap ditolak.\n'
+        'Header: Authorization: Bearer %s (atau X-Ocean-Key: %s)\n'
+        'Metode: POST JSON. Mulai dengan {"action":"deploy.check"} (atau {"action":"panel.status"} jika Full Admin aktif).\n'
+        'Izin/Action:\n'
+        '- Umum: help, overview\n'
+        '- Deploy: deploy.check, sites.list, sites.get, databases.list, logs.tail\n'
+        '- WAF (scope waf): waf.get_config, waf.get_logs, waf.preview_config, waf.save_rules (merge=true didukung), '
+        'waf.connect_site, waf.enable, waf.disable, waf.block_ip, waf.unblock_ip, waf.allow_ip, waf.unallow_ip, '
+        'waf.block_path, waf.unblock_path, waf.block_agent, waf.unblock_agent\n'
+        '- File (scope files): files.list, files.read, files.write, files.append, files.delete, files.copy, '
+        'files.move, files.mkdir, files.stat, files.search, files.chmod\n'
+        '- Service (scope service): service.status, service.do (nginx, apache, openlitespeed, mysql, redis, '
+        'memcached, pure-ftpd, php, bt; op: status, test, reload, restart, start, stop)\n'
+        '- Terminal (scope terminal/admin): terminal.run (command, cwd, timeout)\n'
+        '- Full Admin (scope admin): panel.status, panel.logs (source: error|request|agent_api|ocean_guard|task|nginx|nginx_main|apache), '
+        'panel.modules, panel.call (module, method, params, version=v2|v1)\n'
+        'Catatan keamanan:\n'
+        '- Tanpa scope admin, files.* hanya untuk folder web/log/vhost/web-server dan terminal menolak klien DB/file rahasia.\n'
+        '- Dengan scope admin, semua modul panel (kecuali manajemen API token), file server, dan terminal admin dapat dipakai untuk deploy, perbaikan error, dan konfigurasi.\n'
+        '- File key store (agent_keys.json / agent_api_fail.json) dan manajemen token tetap dilindungi.\n'
         'Jangan membagikan kunci ini.'
-    ) % (url, key)
+    ) % (url, key, key)
 
 
 def settings_page():

@@ -261,10 +261,14 @@ class panelApi:
             public.add_security_logs('API configuration', '{} API interface', (stats[data['open']],))
             token = stats[data['open']] + ' success!'
         elif get.t_type == '3':
-            limit_addr = get.limit_addr.split('\n')
-            for rule in limit_addr:
+            raw_lines = (get.limit_addr or '').replace('\r', '').split('\n')
+            limit_addr = []
+            for rule in raw_lines:
                 rule = rule.strip()
-                if not rule or rule in ('*', 'all'):
+                if not rule:
+                    continue
+                if rule in ('*', 'all'):
+                    limit_addr.append(rule)
                     continue
                 try:
                     if '-' in rule:
@@ -275,9 +279,10 @@ class panelApi:
                         ipaddress.ip_network(rule, strict=False)
                 except (ValueError, TypeError):
                     return public.return_message(-1, 0, public.lang("IP address you entered is illegal!"))
+                limit_addr.append(rule)
             data['limit_addr'] = limit_addr
-            public.write_log_gettext('API configuration','Change IP limit to [{}]',(get.limit_addr,))
-            public.add_security_logs('API configuration', 'Change IP limit to [{}]', (get.limit_addr,))
+            public.write_log_gettext('API configuration','Change IP limit to [{}]',('\n'.join(limit_addr),))
+            public.add_security_logs('API configuration', 'Change IP limit to [{}]', ('\n'.join(limit_addr),))
             token ='Saved successfully!'
         self.save_api_config(data)
 

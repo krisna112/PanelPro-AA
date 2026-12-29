@@ -2225,6 +2225,22 @@ class config:
         import agent_api
         return agent_api.admin_set(get)
 
+    def agent_key_update(self, get):
+        import agent_api
+        return agent_api.admin_update(get)
+
+    def agent_key_regenerate(self, get):
+        import agent_api
+        return agent_api.admin_regenerate(get)
+
+    def agent_key_logs(self, get):
+        import agent_api
+        return agent_api.admin_logs(get)
+
+    def agent_key_test(self, get):
+        import agent_api
+        return agent_api.admin_test()
+
     def GetNginxValue(self, get):
         n = nginx.nginx()
         return public.success_v2(n.GetNginxValue())
