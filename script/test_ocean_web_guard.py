@@ -242,6 +242,199 @@ class WebGuardTest(unittest.TestCase):
         self.assertFalse(result['running'])
         self.assertFalse(result['started'])
 
+    def test_nginx_reload_uses_the_panel_config_path(self):
+        conf = os.path.join(self.tmp, 'nginx.conf')
+        with open(conf, 'w', encoding='utf-8') as handle:
+            handle.write('events {}\n')
+        args = guard.nginx_reload_command(os.path.join(self.tmp, 'nginx'), conf)
+        self.assertEqual(args[1:], ['-c', conf, '-s', 'reload'])
+        missing = guard.nginx_reload_command(os.path.join(self.tmp, 'nginx'), os.path.join(self.tmp, 'none.conf'))
+        self.assertEqual(missing[1:], ['-s', 'reload'])
+
+    def test_repair_lua_path_restores_conf_and_guards_init_script(self):
+        vhost_nginx = os.path.join(self.tmp, 'vhost', 'nginx')
+        lua_dir = os.path.join(self.tmp, 'lua')
+        os.makedirs(vhost_nginx)
+        os.makedirs(os.path.join(lua_dir, 'resty'))
+        with open(os.path.join(lua_dir, 'resty', 'core.lua'), 'w', encoding='utf-8') as handle:
+            handle.write('return {}\n')
+        with open(os.path.join(vhost_nginx, 'btwaf.conf'), 'w', encoding='utf-8') as handle:
+            handle.write('# ocean-waf-off lua_package_path "/www/server/btwaf/?.lua";\n')
+        nginx_conf = os.path.join(self.tmp, 'nginx.conf')
+        original_conf = 'http {\n\tinclude proxy.conf;\n}\n'
+        with open(nginx_conf, 'w', encoding='utf-8') as handle:
+            handle.write(original_conf)
+        init_script = os.path.join(self.tmp, 'nginx.init')
+        original_init = (
+            'if [ ! -f "/www/server/panel/vhost/nginx/btwaf.conf" ]; then\n'
+            '\tsed -i "/lua_package_path/d" /www/server/nginx/conf/nginx.conf\n'
+            'else\n'
+            '\tif [ -d "/www/server/btwaf" ]; then\n'
+            '\t\techo ok\n'
+            '\tfi\n'
+            '\tsed -i "/lua_package_path/d" /www/server/nginx/conf/nginx.conf\n'
+            'fi\n'
+            'reload)\n'
+            '\t\tif ! systemctl is-active --quiet $BT_UNIT || ! bt_alive; then\n'
+            '\t\t\tbt_restart >/dev/null 2>&1\n'
+            '\t\tfi\n'
+            '\t\tsystemctl reload $BT_UNIT || { echo " failed"; exit 1; }\n'
+        )
+        with open(init_script, 'w', encoding='utf-8', newline='\n') as handle:
+            handle.write(original_init)
+
+        res = guard.repair_nginx_lua_path(
+            vhost_root=os.path.join(self.tmp, 'vhost'),
+            nginx_conf=nginx_conf,
+            init_script=init_script,
+            lua_dirs=(lua_dir,),
+            tester=lambda: True,
+        )
+        self.assertTrue(res['repaired'])
+        self.assertEqual(res['lua_dir'], lua_dir)
+        # On Windows temp paths contain '\', so exercise the sed guard with a POSIX path too.
+        if '\\' in lua_dir:
+            self.assertTrue(guard.patch_nginx_init_script(init_script, '/www/server/nginx/lib/lua'))
+        else:
+            self.assertTrue(res['init_patched'])
+        with open(nginx_conf, 'r', encoding='utf-8') as handle:
+            updated_conf = handle.read()
+        self.assertIn('lua_package_path "{}/?.lua;;";'.format(lua_dir), updated_conf)
+        with open(nginx_conf + '.ocean-guard.bak', 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), original_conf)
+        with open(init_script, 'r', encoding='utf-8') as handle:
+            updated_init = handle.read()
+        self.assertIn('grep -qsE "^[[:space:]]*lua_package_path[[:space:]]"', updated_init)
+        self.assertIn('bt_restart || { echo " failed"; exit 1; }', updated_init)
+        self.assertNotIn('bt_restart >/dev/null 2>&1', updated_init)
+        # First branch (when btwaf.conf does not exist) must stay untouched.
+        self.assertTrue(updated_init.startswith(
+            'if [ ! -f "/www/server/panel/vhost/nginx/btwaf.conf" ]; then\n'
+            '\tsed -i "/lua_package_path/d" /www/server/nginx/conf/nginx.conf\n'
+        ))
+        # Second call sees the configured directive and does not rewrite.
+        again = guard.repair_nginx_lua_path(
+            vhost_root=os.path.join(self.tmp, 'vhost'),
+            nginx_conf=nginx_conf,
+            init_script=init_script,
+            lua_dirs=(lua_dir,),
+            tester=lambda: True,
+        )
+        self.assertFalse(again['repaired'])
+        self.assertEqual(again['reason'], 'already-configured')
+        self.assertFalse(again['init_patched'])
+
+    def test_repair_lua_path_skips_when_vhost_defines_active_directive(self):
+        vhost_nginx = os.path.join(self.tmp, 'vhost', 'nginx')
+        lua_dir = os.path.join(self.tmp, 'lua')
+        os.makedirs(vhost_nginx)
+        os.makedirs(os.path.join(lua_dir, 'resty'))
+        with open(os.path.join(lua_dir, 'resty', 'core.lua'), 'w', encoding='utf-8') as handle:
+            handle.write('return {}\n')
+        with open(os.path.join(vhost_nginx, 'btwaf.conf'), 'w', encoding='utf-8') as handle:
+            handle.write('lua_package_path "/www/server/btwaf/?.lua";\n')
+        nginx_conf = os.path.join(self.tmp, 'nginx.conf')
+        original = 'http {\n    include proxy.conf;\n}\n'
+        with open(nginx_conf, 'w', encoding='utf-8') as handle:
+            handle.write(original)
+
+        res = guard.repair_nginx_lua_path(
+            vhost_root=os.path.join(self.tmp, 'vhost'),
+            nginx_conf=nginx_conf,
+            init_script='',
+            lua_dirs=(lua_dir,),
+            tester=lambda: True,
+        )
+        self.assertFalse(res['repaired'])
+        self.assertEqual(res['reason'], 'active-vhost-lua-path')
+        with open(nginx_conf, 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), original)
+
+    def test_repair_lua_path_rolls_back_when_config_test_fails(self):
+        lua_dir = os.path.join(self.tmp, 'lua')
+        os.makedirs(os.path.join(lua_dir, 'resty'))
+        with open(os.path.join(lua_dir, 'resty', 'core.lua'), 'w', encoding='utf-8') as handle:
+            handle.write('return {}\n')
+        nginx_conf = os.path.join(self.tmp, 'nginx.conf')
+        original = 'http {\n    include proxy.conf;\n}\n'
+        with open(nginx_conf, 'w', encoding='utf-8') as handle:
+            handle.write(original)
+
+        res = guard.repair_nginx_lua_path(
+            vhost_root=os.path.join(self.tmp, 'vhost'),
+            nginx_conf=nginx_conf,
+            init_script='',
+            lua_dirs=(lua_dir,),
+            tester=lambda: False,
+        )
+        self.assertFalse(res['repaired'])
+        self.assertEqual(res['reason'], 'config-test-failed')
+        with open(nginx_conf, 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), original)
+
+    def test_repair_lua_path_reports_missing_resty_core(self):
+        nginx_conf = os.path.join(self.tmp, 'nginx.conf')
+        original = 'http {\n    include proxy.conf;\n}\n'
+        with open(nginx_conf, 'w', encoding='utf-8') as handle:
+            handle.write(original)
+        res = guard.repair_nginx_lua_path(
+            vhost_root=os.path.join(self.tmp, 'vhost'),
+            nginx_conf=nginx_conf,
+            init_script='',
+            lua_dirs=(os.path.join(self.tmp, 'missing-lua'),),
+            tester=lambda: True,
+        )
+        self.assertFalse(res['repaired'])
+        self.assertEqual(res['reason'], 'resty-core-not-found')
+        with open(nginx_conf, 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), original)
+
+    def test_recover_retries_once_after_resty_core_repair(self):
+        state = {'starts': 0, 'repairs': 0}
+
+        def starter():
+            state['starts'] += 1
+            if state['starts'] == 1:
+                return False, "failed to load the 'resty.core' module"
+            return True, 'ok'
+
+        def repair():
+            state['repairs'] += 1
+            return {'repaired': True, 'reason': 'ok', 'lua_dir': '/www/server/nginx/lib/lua', 'init_patched': True}
+
+        res = guard.recover_nginx(
+            os.path.join(self.tmp, 'vhost'),
+            panel_path=self.tmp,
+            tester=lambda: True,
+            starter=starter,
+            lua_repair=repair,
+        )
+        self.assertTrue(res['running'])
+        self.assertTrue(res['started'])
+        self.assertEqual(state['starts'], 2)
+        self.assertEqual(state['repairs'], 1)
+        self.assertTrue(res['lua_repair']['repaired'])
+
+        other_repairs = []
+        failed = guard.recover_nginx(
+            os.path.join(self.tmp, 'vhost'),
+            panel_path=self.tmp,
+            tester=lambda: True,
+            starter=lambda: (False, 'bind() to 0.0.0.0:80 failed'),
+            lua_repair=lambda: other_repairs.append(1) or {'repaired': True},
+        )
+        self.assertFalse(failed['running'])
+        self.assertEqual(other_repairs, [])
+
+    def test_v2_loader_exports_nginx_helpers(self):
+        v2_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'class_v2', 'web_guard.py'))
+        spec = importlib.util.spec_from_file_location('ocean_web_guard_v2', v2_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertTrue(callable(mod.nginx_reload_command))
+        self.assertTrue(callable(mod.patch_nginx_init_script))
+        self.assertTrue(callable(mod.repair_nginx_lua_path))
+
 
 if __name__ == '__main__':
     unittest.main()

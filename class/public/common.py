@@ -917,24 +917,51 @@ def ServiceReload():
         )
     ]
 
+    def _recover_nginx_reload(res, fallback_cmd):
+        out = res[0] if isinstance(res, (tuple, list)) and len(res) > 0 else ''
+        err = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else ''
+        ran_fallback = False
+        if (err or '').find('nginx.pid') != -1 and fallback_cmd:
+            ran_fallback = True
+            if is_nginx_process_exists():
+                res = ExecShell(fallback_cmd)
+            else:
+                res = ExecShell('/etc/init.d/nginx start')
+            out = res[0] if isinstance(res, (tuple, list)) and len(res) > 0 else ''
+            err = res[1] if isinstance(res, (tuple, list)) and len(res) > 1 else ''
+        combined = ((out or '') + '\n' + (err or '')).lower()
+        needs_recover = (
+            'resty.core' in combined
+            or 'cannot reload' in combined
+            or 'failed' in combined
+            or ran_fallback
+        )
+        if needs_recover and not is_nginx_process_exists():
+            try:
+                import web_guard
+                web_guard.recover_nginx()
+            except Exception as exc:
+                print_log("recover_nginx error: {}".format(exc))
+        return res
+
     result = None
     # 多服务模式：遍历所有服务并执行
     if is_multi:
         for path, cmd, err_cmd in services:
             if os.path.exists(path):
                 result = ExecShell(cmd)
-                # 处理nginx pid异常
-                if "nginx" in path and result[1].find("nginx.pid") != -1:
-                    result = ExecShell(err_cmd)
+                # 处理nginx pid或启动异常
+                if "nginx" in path:
+                    result = _recover_nginx_reload(result, err_cmd)
 
     # 单服务模式：找到第一个存在的服务执行
     else:
         for path, cmd, err_cmd in services:
             if os.path.exists(path):
                 result = ExecShell(cmd)
-                # 处理nginx pid异常
-                if "nginx" in path and result[1].find("nginx.pid") != -1:
-                    result = ExecShell(err_cmd)
+                # 处理nginx pid或启动异常
+                if "nginx" in path:
+                    result = _recover_nginx_reload(result, err_cmd)
                 break  # 只执行第一个匹配的服务
 
     return result

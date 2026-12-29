@@ -136,11 +136,11 @@ class system:
         tmp['version'] = public.xss_version(public.readFile(version_file))
         tmp['status'] = False
         if serviceName=="nginx":
-            mPID=public.readFile("/www/server/nginx/logs/nginx.pid")
-            if mPID:
+            mPID=(public.readFile("/www/server/nginx/logs/nginx.pid") or "").strip()
+            if mPID.isdigit():
                 isStart="ps ax | awk '{ print $1 }' | grep -e \"^"+mPID+"$\""
-                result = public.ExecShell(isStart)[0]
-                if "running" in result:
+                result = (public.ExecShell(isStart)[0] or "").strip()
+                if result:
                     tmp['status'] = True
         else:
             result=public.ExecShell("/etc/init.d/"+serviceName+" status")[0]
@@ -1477,7 +1477,7 @@ class system:
                 public.ExecShell('/etc/init.d/nginx start')
 
             result = public.ExecShell('ulimit -n 8192 ; '+self.setupPath+'/nginx/sbin/nginx -t -c '+self.setupPath+'/nginx/conf/nginx.conf')
-            if result[1].find('perserver') != -1:
+            if result[1].find('successful') == -1 and result[1].find('perserver') != -1:
                 limit = self.setupPath + '/nginx/conf/nginx.conf'
                 nginxConf = public.readFile(limit)
                 limitConf = "limit_conn_zone $binary_remote_addr zone=perip:10m;\n\t\tlimit_conn_zone $server_name zone=perserver:10m;"
@@ -1486,7 +1486,7 @@ class system:
                 public.ExecShell('/etc/init.d/nginx start')
                 return public.return_message(0, 0, public.lang("Configuration file mismatch caused by reinstalling Nginx fixed"))
 
-            if result[1].find('proxy') != -1:
+            if result[1].find('successful') == -1 and result[1].find('proxy') != -1:
                 import panelSite
                 panelSite.panelSite().CheckProxy(get)
                 public.ExecShell('/etc/init.d/nginx start')
@@ -1523,9 +1523,10 @@ class system:
             result.append('')
             result.append('')
 
-        if result[1].find('nginx.pid') != -1:
-            public.ExecShell('pkill -9 nginx && sleep 1')
-            public.ExecShell('/etc/init.d/nginx start')
+        if get.name == 'nginx' and len(result) > 1 and (result[1] or '').find('nginx.pid') != -1:
+            if self.check_service_status('nginx'):
+                public.ExecShell('pkill -9 nginx && sleep 1')
+            result = public.ExecShell('/etc/init.d/nginx start')
         if get.type != 'test':
             public.write_log_gettext("Software manager", 'Executed successfully [{}]!',(execStr,))
 
@@ -1546,8 +1547,9 @@ class system:
                         if recovered.get('running'):
                             return public.return_message(0, 0, public.lang("Executed successfully!"))
                         detail = (recovered.get('detail') or '')[-1800:]
-                    except Exception:
-                        detail = ''
+                    except Exception as exc:
+                        detail = str(exc)[-1800:]
+                        public.print_log("recover_nginx error: {}".format(detail))
                     if detail and isinstance(result, tuple) and len(result) > 1:
                         result = [result[0], (result[1] or '') + '\n' + detail]
                     elif detail and isinstance(result, list) and len(result) > 1:

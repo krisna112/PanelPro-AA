@@ -63,8 +63,21 @@ NGINX_BIN = '/www/server/nginx/sbin/nginx'
 NGINX_CONF = '/www/server/nginx/conf/nginx.conf'
 NGINX_PID = '/www/server/nginx/logs/nginx.pid'
 NGINX_ERROR_LOG = '/www/server/nginx/logs/error.log'
+NGINX_INIT = '/etc/init.d/nginx'
+NGINX_LUA_DIRS = ('/www/server/nginx/lib/lua', '/www/server/btwaf', '/www/server/free_waf')
 _BACKUP_SUFFIX = '.ocean-guard.bak'
 _UPDATE_ARCHIVE = '/tmp/panel.zip'
+_LUA_PATH_LINE_RE = re.compile(r'^[ \t]*lua_package_path[ \t]+')
+_INCLUDE_PROXY_RE = re.compile(r'^[ \t]*include[ \t]+proxy\.conf[ \t]*;')
+_INIT_LUA_SED_RE = re.compile(
+    r'(?m)(^[ \t]*fi[ \t]*\r?\n)([ \t]*)sed -i "/lua_package_path/d" /www/server/nginx/conf/nginx\.conf[ \t]*(\r?\n[ \t]*fi[ \t]*$)'
+)
+_INIT_RELOAD_RE = re.compile(
+    r'(?m)^([ \t]*)if ! systemctl is-active --quiet \$BT_UNIT \|\| ! bt_alive; then\r?\n'
+    r'[ \t]*bt_restart >/dev/null 2>&1\r?\n'
+    r'[ \t]*fi\r?\n'
+    r'[ \t]*systemctl reload \$BT_UNIT \|\| \{ echo " failed"; exit 1; \}'
+)
 
 
 def parse_panel_version(text):
@@ -159,6 +172,15 @@ def nginx_test_command(binary=None, conf=None):
     return [binary, '-t']
 
 
+def nginx_reload_command(binary=None, conf=None):
+    """Reload nginx using the panel config path when present."""
+    binary = binary or NGINX_BIN
+    conf = conf or NGINX_CONF
+    if conf and os.path.isfile(conf):
+        return [binary, '-c', conf, '-s', 'reload']
+    return [binary, '-s', 'reload']
+
+
 def _run(args, timeout=30):
     proc = subprocess.run(
         args,
@@ -187,9 +209,9 @@ def _builtin_test(kind):
 
 def _builtin_reload(kind):
     if kind == 'nginx':
-        binary = '/www/server/nginx/sbin/nginx'
-        pid = '/www/server/nginx/logs/nginx.pid'
-        args = [binary, '-s', 'reload']
+        binary = NGINX_BIN
+        pid = NGINX_PID
+        args = nginx_reload_command(binary)
     elif kind == 'apache':
         binary = '/www/server/apache/bin/apachectl'
         pid = '/www/server/apache/logs/httpd.pid'
@@ -476,8 +498,162 @@ def start_nginx():
     return False, detail
 
 
-def recover_nginx(vhost_root=None, panel_path=None, tester=None, starter=None):
-    """Restore a broken guard if needed, then start nginx when it is not running."""
+def _active_vhost_lua_paths(vhost_nginx_dir):
+    found = []
+    if not vhost_nginx_dir or not os.path.isdir(vhost_nginx_dir):
+        return found
+    for name in sorted(os.listdir(vhost_nginx_dir)):
+        if not name.endswith('.conf'):
+            continue
+        path = os.path.join(vhost_nginx_dir, name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            text = _read(path)
+        except OSError:
+            continue
+        for idx, line in enumerate(text.splitlines(), 1):
+            if _LUA_PATH_LINE_RE.match(line):
+                found.append((path, idx, line.strip()))
+    return found
+
+
+def _find_nginx_lua_dir(lua_dirs=None):
+    for cand in (lua_dirs if lua_dirs is not None else NGINX_LUA_DIRS):
+        if not cand:
+            continue
+        if (os.path.isfile(os.path.join(cand, 'resty', 'core.lua'))
+                or os.path.isfile(os.path.join(cand, 'resty', 'core', 'init.lua'))):
+            return cand
+    return None
+
+
+def _safe_lua_dir(path):
+    return bool(path) and not any(ch in path for ch in ('"', "'", '\n', '\r', ';'))
+
+
+def patch_nginx_init_script(init_script=None, lua_dir=None):
+    """Stop /etc/init.d/nginx from dropping lua_package_path when btwaf.conf has none."""
+    path = NGINX_INIT if init_script is None else init_script
+    if not path or not os.path.isfile(path):
+        return False
+    try:
+        original = _read(path)
+    except OSError:
+        return False
+    updated = original
+    if lua_dir and _safe_lua_dir(lua_dir) and '\\' not in lua_dir:
+        def _repl_sed(match):
+            ind = match.group(2)
+            return (
+                match.group(1)
+                + ind + 'if grep -qsE "^[[:space:]]*lua_package_path[[:space:]]" '
+                + '/www/server/panel/vhost/nginx/btwaf.conf /www/server/panel/vhost/nginx/free_waf.conf; then\n'
+                + ind + '\tsed -i "/lua_package_path/d" /www/server/nginx/conf/nginx.conf\n'
+                + ind + 'elif ! grep -qsE "^[[:space:]]*lua_package_path[[:space:]]" /www/server/nginx/conf/nginx.conf; then\n'
+                + ind + '\tsed -i \'/include proxy\\.conf;/a \\        lua_package_path "' + lua_dir + '/?.lua;;";\' /www/server/nginx/conf/nginx.conf\n'
+                + ind + 'fi'
+                + match.group(3)
+            )
+        updated, _n_sed = _INIT_LUA_SED_RE.subn(_repl_sed, updated, count=1)
+
+    def _repl_reload(match):
+        ind = match.group(1)
+        return (
+            ind + 'if ! systemctl is-active --quiet $BT_UNIT || ! bt_alive; then\n'
+            + ind + '\tbt_restart || { echo " failed"; exit 1; }\n'
+            + ind + 'else\n'
+            + ind + '\tsystemctl reload $BT_UNIT || { echo " failed"; exit 1; }\n'
+            + ind + 'fi'
+        )
+    updated, _n_rel = _INIT_RELOAD_RE.subn(_repl_reload, updated, count=1)
+    if updated == original:
+        return False
+    try:
+        mode = os.stat(path).st_mode & 0o777
+        bak = path + _BACKUP_SUFFIX
+        if not os.path.exists(bak):
+            _write(bak, original)
+        _write(path, updated)
+        os.chmod(path, mode)
+    except OSError:
+        return False
+    return True
+
+
+def repair_nginx_lua_path(vhost_root=None, nginx_conf=None, init_script=None, lua_dirs=None, tester=None):
+    """Restore lua_package_path in nginx.conf when OpenResty fails to load resty.core."""
+    info = {'repaired': False, 'reason': '', 'lua_dir': '', 'init_patched': False}
+    conf_path = NGINX_CONF if nginx_conf is None else nginx_conf
+    if not conf_path or not os.path.isfile(conf_path):
+        info['reason'] = 'nginx-conf-missing'
+        return info
+    vhost_nginx = os.path.join(vhost_root, 'nginx') if vhost_root else ''
+    if _active_vhost_lua_paths(vhost_nginx):
+        info['reason'] = 'active-vhost-lua-path'
+        return info
+    lua_dir = _find_nginx_lua_dir(lua_dirs)
+    if not lua_dir or not _safe_lua_dir(lua_dir):
+        info['reason'] = 'resty-core-not-found'
+        return info
+    info['lua_dir'] = lua_dir
+    try:
+        original = _read(conf_path)
+    except OSError:
+        info['reason'] = 'nginx-conf-unreadable'
+        return info
+
+    target_line = '        lua_package_path "{}/?.lua;;";'.format(lua_dir)
+    lines = original.splitlines()
+    existing = [ln for ln in lines if _LUA_PATH_LINE_RE.match(ln)]
+    has_target = any((lua_dir + '/?.lua') in ln for ln in existing)
+    if has_target and len(existing) == 1:
+        info['init_patched'] = patch_nginx_init_script(init_script, lua_dir)
+        info['reason'] = 'already-configured'
+        return info
+
+    kept = [ln for ln in lines if not _LUA_PATH_LINE_RE.match(ln)]
+    out = []
+    inserted = False
+    for ln in kept:
+        out.append(ln)
+        if not inserted and _INCLUDE_PROXY_RE.match(ln):
+            out.append(target_line)
+            inserted = True
+    if not inserted:
+        info['reason'] = 'include-proxy-not-found'
+        return info
+    updated = '\n'.join(out) + '\n'
+    try:
+        bak = conf_path + _BACKUP_SUFFIX
+        if not os.path.exists(bak):
+            _write(bak, original)
+        _write(conf_path, updated)
+    except OSError:
+        info['reason'] = 'nginx-conf-write-failed'
+        return info
+
+    if callable(tester):
+        try:
+            ok = bool(tester())
+        except Exception:
+            ok = False
+        if not ok:
+            try:
+                _write(conf_path, original)
+            except OSError:
+                pass
+            info['reason'] = 'config-test-failed'
+            return info
+
+    info['init_patched'] = patch_nginx_init_script(init_script, lua_dir)
+    info['repaired'] = True
+    info['reason'] = 'ok'
+    return info
+
+
+def recover_nginx(vhost_root=None, panel_path=None, tester=None, starter=None, lua_repair=None):
+    """Restore a broken guard or missing lua_package_path if needed, then start nginx."""
     if panel_path is None:
         panel_path = '/www/server/panel'
     if vhost_root is None:
@@ -514,21 +690,55 @@ def recover_nginx(vhost_root=None, panel_path=None, tester=None, starter=None):
         if log_tail and log_tail not in result['detail']:
             result['detail'] = (result['detail'] + '\n' + log_tail).strip()[-1800:]
         return result
-    if starter is None:
-        if _nginx_running():
-            result['running'] = True
-            return result
-        started, detail = start_nginx()
-    else:
-        try:
-            started, detail = starter()
-        except Exception as exc:
-            result['detail'] = str(exc)
-            return result
+
+    def _attempt_start():
+        if starter is None:
+            if _nginx_running():
+                return True, 'already-running'
+            return start_nginx()
+        return starter()
+
+    try:
+        started, detail = _attempt_start()
+    except Exception as exc:
+        result['detail'] = str(exc)
+        return result
     result['started'] = bool(started)
     result['running'] = bool(started) or _nginx_running()
     if detail and detail != 'already-running':
         result['detail'] = detail[-1800:]
+
+    if not result['running'] and 'resty.core' in (result.get('detail') or ''):
+        repair = None
+        if lua_repair is not None:
+            try:
+                repair = lua_repair()
+            except Exception as exc:
+                result['detail'] = ((result.get('detail') or '') + '\n' + str(exc)).strip()[-1800:]
+        elif starter is None:
+            try:
+                repair = repair_nginx_lua_path(vhost_root=vhost_root, tester=tester)
+            except Exception as exc:
+                result['detail'] = ((result.get('detail') or '') + '\n' + str(exc)).strip()[-1800:]
+        if isinstance(repair, dict):
+            result['lua_repair'] = repair
+            if repair.get('repaired'):
+                try:
+                    ok = bool(tester())
+                except Exception as exc:
+                    result['detail'] = ((result.get('detail') or '') + '\n' + str(exc)).strip()[-1800:]
+                    ok = False
+                if ok:
+                    try:
+                        started, detail = _attempt_start()
+                    except Exception as exc:
+                        result['detail'] = ((result.get('detail') or '') + '\n' + str(exc)).strip()[-1800:]
+                        return result
+                    result['started'] = bool(started)
+                    result['running'] = bool(started) or _nginx_running()
+                    if detail and detail != 'already-running':
+                        result['detail'] = detail[-1800:]
+
     if not result['running']:
         log_tail = _error_log_tail()
         if log_tail and log_tail not in (result['detail'] or ''):

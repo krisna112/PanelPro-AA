@@ -105,9 +105,24 @@ def service_reload():
     setup_path = "/www/server"
     if os.path.exists('{}/nginx/sbin/nginx'.format(setup_path)):
         result = public.ExecShell('/etc/init.d/nginx reload')
-        if result[1].find('nginx.pid') != -1:
-            public.ExecShell('pkill -9 nginx && sleep 1')
-            public.ExecShell('/etc/init.d/nginx start')
+        err = result[1] if isinstance(result, (tuple, list)) and len(result) > 1 else ''
+        out = result[0] if isinstance(result, (tuple, list)) and len(result) > 0 else ''
+        if (err or '').find('nginx.pid') != -1:
+            if public.is_nginx_process_exists():
+                public.ExecShell('pkill -9 nginx && sleep 1')
+            result = public.ExecShell('/etc/init.d/nginx start')
+            err = result[1] if isinstance(result, (tuple, list)) and len(result) > 1 else ''
+            out = result[0] if isinstance(result, (tuple, list)) and len(result) > 0 else ''
+        combined = ((out or '') + '\n' + (err or '')).lower()
+        if (
+            ('resty.core' in combined or 'cannot reload' in combined or 'failed' in combined or 'nginx.pid' in combined)
+            and not public.is_nginx_process_exists()
+        ):
+            try:
+                import web_guard
+                web_guard.recover_nginx()
+            except Exception as exc:
+                public.print_log("recover_nginx error: {}".format(exc))
     elif os.path.exists('{}/apache/bin/apachectl'.format(setup_path)):
         result = public.ExecShell('/etc/init.d/httpd reload')
     else:
