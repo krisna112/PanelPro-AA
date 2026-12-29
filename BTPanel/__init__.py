@@ -1452,7 +1452,12 @@ def ocean_waf_api(pdata=None):
     comReturn = comm.local()
     if comReturn: return comReturn
     import ocean_waf
-    return publicObject(ocean_waf.ocean_waf(), ('get_config', 'save_rules'), None, pdata)
+    return publicObject(
+        ocean_waf.ocean_waf(),
+        ('get_config', 'save_rules', 'get_logs', 'preview_config', 'connect_site'),
+        None,
+        pdata,
+    )
 
 
 @app.route('/api', methods=method_all)

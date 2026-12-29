@@ -15,3 +15,5 @@ render_nginx = _MOD.render_nginx
 apply_rules = _MOD.apply_rules
 list_sites = _MOD.list_sites
 empty_rules = _MOD.empty_rules
+connect_site_conf = _MOD.connect_site_conf
+parse_access_logs = _MOD.parse_access_logs
