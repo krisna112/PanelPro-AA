@@ -1017,6 +1017,20 @@ class system:
                 if n > num: break
 
             if not self.check_service_status(get.name):
+                if get.name == 'nginx':
+                    detail = ''
+                    try:
+                        import web_guard
+                        recovered = web_guard.recover_nginx()
+                        if recovered.get('running'):
+                            return public.return_msg_gettext(True, public.lang("Executed successfully!"))
+                        detail = (recovered.get('detail') or '')[-1800:]
+                    except Exception:
+                        detail = ''
+                    if detail and isinstance(result, tuple) and len(result) > 1:
+                        result = [result[0], (result[1] or '') + '\n' + detail]
+                    elif detail and isinstance(result, list) and len(result) > 1:
+                        result[1] = (result[1] or '') + '\n' + detail
                 if len(result[1]) > 1 and get.name != 'pure-ftpd' and get.name != 'redis':
                     return public.returnMsg(False, public.lang('<p>failed to activate: <p>' + result[1].replace('\n','<br>')))
                 else:

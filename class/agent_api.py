@@ -1085,7 +1085,7 @@ def build_context():
 
 
 def overview():
-    info = {'panel_version': '8.29.1', 'time': _now()}
+    info = {'panel_version': '8.29.2', 'time': _now()}
     try:
         from flask import g
         if getattr(g, 'version', None):

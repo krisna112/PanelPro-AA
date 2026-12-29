@@ -157,6 +157,91 @@ class WebGuardTest(unittest.TestCase):
         self.assertTrue(guard.share_blocked(os.path.join(self.tmp, 'backup.sql')))
         self.assertFalse(guard.share_blocked(site))
 
+    def test_nginx_test_uses_the_panel_config_path(self):
+        conf = os.path.join(self.tmp, 'nginx.conf')
+        with open(conf, 'w', encoding='utf-8') as handle:
+            handle.write('events {}\n')
+        args = guard.nginx_test_command(os.path.join(self.tmp, 'nginx'), conf)
+        self.assertEqual(args[1:], ['-t', '-c', conf])
+
+    def test_failed_guard_backup_is_restored_and_kept(self):
+        nginx_dir = os.path.join(self.tmp, 'vhost', 'nginx')
+        os.makedirs(nginx_dir)
+        conf = os.path.join(nginx_dir, 'example.com.conf')
+        bak = conf + '.ocean-guard.bak'
+        good = 'server {\n    listen 80;\n}\n'
+        bad = good + '    # OCEAN-GUARD broken\n'
+        with open(conf, 'w', encoding='utf-8') as handle:
+            handle.write(bad)
+        with open(bak, 'w', encoding='utf-8') as handle:
+            handle.write(good)
+
+        def tester():
+            with open(conf, 'r', encoding='utf-8') as handle:
+                return 'OCEAN-GUARD' not in handle.read()
+
+        restored = guard.restore_guard_backups(os.path.join(self.tmp, 'vhost'), tester)
+        self.assertEqual(restored, [conf])
+        with open(conf, 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), good)
+        self.assertTrue(os.path.isfile(bak))
+
+    def test_restore_rolls_back_when_the_backup_still_fails(self):
+        nginx_dir = os.path.join(self.tmp, 'vhost', 'nginx')
+        os.makedirs(nginx_dir)
+        conf = os.path.join(nginx_dir, 'example.com.conf')
+        bak = conf + '.ocean-guard.bak'
+        bad = 'server { # OCEAN-GUARD broken }\n'
+        other = 'server { listen 80; }\n'
+        with open(conf, 'w', encoding='utf-8') as handle:
+            handle.write(bad)
+        with open(bak, 'w', encoding='utf-8') as handle:
+            handle.write(other)
+        restored = guard.restore_guard_backups(os.path.join(self.tmp, 'vhost'), lambda: False)
+        self.assertEqual(restored, [])
+        with open(conf, 'r', encoding='utf-8') as handle:
+            self.assertIn('OCEAN-GUARD', handle.read())
+        with open(bak, 'r', encoding='utf-8') as handle:
+            self.assertEqual(handle.read(), other)
+
+    def test_recover_starts_nginx_only_after_a_good_test(self):
+        calls = []
+        started = guard.recover_nginx(
+            os.path.join(self.tmp, 'vhost'),
+            panel_path=self.tmp,
+            tester=lambda: True,
+            starter=lambda: calls.append('start') or (True, 'ok'),
+        )
+        self.assertEqual(calls, ['start'])
+        self.assertTrue(started['running'])
+        calls.clear()
+        stayed = guard.recover_nginx(
+            os.path.join(self.tmp, 'vhost'),
+            panel_path=self.tmp,
+            tester=lambda: False,
+            starter=lambda: calls.append('start') or (True, 'no'),
+        )
+        self.assertEqual(calls, [])
+        self.assertFalse(stayed['running'])
+        self.assertIn('configuration test failed', stayed['detail'])
+
+    def test_missing_nginx_binary_does_not_start_anything(self):
+        real = guard.os.path.isfile
+
+        def wrapped(path):
+            if path == guard.NGINX_BIN:
+                return False
+            return real(path)
+
+        guard.os.path.isfile = wrapped
+        try:
+            result = guard.recover_nginx(os.path.join(self.tmp, 'missing'), panel_path=self.tmp)
+        finally:
+            guard.os.path.isfile = real
+        self.assertEqual(result['detail'], 'nginx binary not found')
+        self.assertFalse(result['running'])
+        self.assertFalse(result['started'])
+
 
 if __name__ == '__main__':
     unittest.main()

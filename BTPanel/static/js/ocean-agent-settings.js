@@ -11,10 +11,6 @@
     return node ? node.getAttribute('token') || '' : '';
   }
 
-  function onSettings() {
-    return /\/config(\/|$)/.test(location.pathname);
-  }
-
   function unwrap(data) {
     if (!data || typeof data !== 'object') {
       return { ok: false, error: 'Respons panel tidak dikenali' };
@@ -83,11 +79,6 @@
     var style = document.createElement('style');
     style.id = 'ocean-agent-style';
     style.textContent = [
-      '.ocean-agent-btn{position:fixed;right:22px;bottom:22px;z-index:200000;border:0;border-radius:999px;',
-      'background:#0f766e;color:#fff;font:600 14px/1.2 "Segoe UI",sans-serif;padding:12px 16px;cursor:pointer;',
-      'box-shadow:0 8px 24px rgba(15,118,110,.35)}',
-      '.ocean-agent-overlay{position:fixed;inset:0;z-index:200001;background:rgba(15,23,42,.45);',
-      'display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 16px}',
       '.ocean-agent-panel{width:min(860px,100%);background:#fff;color:#142033;border-radius:16px;',
       'box-shadow:0 20px 60px rgba(15,23,42,.25);font:14px/1.5 "Segoe UI",sans-serif}',
       '.ocean-agent-head{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 8px}',
@@ -112,6 +103,19 @@
       '.ocean-agent-ghost{background:#eef2f6;color:#142033}',
       '.ocean-agent-secret{width:100%;box-sizing:border-box;min-height:88px;border:1px solid #d5deea;',
       'border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Consolas,monospace}',
+      '.ocean-agent-inline{color:inherit}',
+      '.ocean-agent-inline .ocean-agent-panel{width:100%;max-width:920px;background:transparent;color:inherit;',
+      'box-shadow:none;border-radius:0}',
+      '.ocean-agent-inline .ocean-agent-head{padding:4px 0 8px}',
+      '.ocean-agent-inline .ocean-agent-head h2,.ocean-agent-inline .ocean-agent-head p{color:inherit}',
+      '.ocean-agent-inline .ocean-agent-body{padding:0 0 12px}',
+      '.ocean-agent-inline .ocean-agent-note,.ocean-agent-inline .ocean-agent-scopes label,',
+      '.ocean-agent-inline .ocean-agent-key{background:color-mix(in srgb,currentColor 6%,transparent);',
+      'border-color:color-mix(in srgb,currentColor 16%,transparent);color:inherit}',
+      '.ocean-agent-inline .ocean-agent-form input[type=text],.ocean-agent-inline .ocean-agent-secret{',
+      'background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 22%,transparent)}',
+      '.ocean-agent-inline .ocean-agent-ghost{background:color-mix(in srgb,currentColor 10%,transparent);color:inherit}',
+      '.ocean-agent-inline .ocean-agent-meta,.ocean-agent-inline .ocean-agent-scopes small{color:color-mix(in srgb,currentColor 68%,transparent)}',
       '@media(max-width:700px){.ocean-agent-scopes{grid-template-columns:1fr}}'
     ].join('');
     document.head.appendChild(style);
@@ -198,6 +202,7 @@
       body.appendChild(full);
     }
     panel.appendChild(body);
+    if (inline) container.classList.add('ocean-agent-inline');
     container.appendChild(panel);
 
     function showError(text) {
@@ -308,55 +313,8 @@
     ].join('\n');
   }
 
-  function openOverlay() {
-    var old = document.getElementById('ocean-agent-overlay');
-    if (old) old.remove();
-    var overlay = el('div', 'ocean-agent-overlay');
-    overlay.id = 'ocean-agent-overlay';
-    overlay.addEventListener('click', function (event) {
-      if (event.target === overlay) overlay.remove();
-    });
-    document.body.appendChild(overlay);
-    render(overlay, false);
-  }
-
-  function ensureButton() {
-    if (document.getElementById('ocean-agent-btn')) return;
-    var button = el('button', 'ocean-agent-btn', 'Agent API');
-    button.id = 'ocean-agent-btn';
-    button.type = 'button';
-    button.onclick = openOverlay;
-    document.body.appendChild(button);
-  }
-
-  function sync() {
-    if (window.__oceanAgentAlways) return;
-    if (onSettings()) ensureButton();
-    else {
-      var button = document.getElementById('ocean-agent-btn');
-      if (button) button.remove();
-    }
-  }
-
+  window.OceanAgentSettings = { render: function (container) { render(container, true); } };
   ensureStyle();
   var root = document.getElementById('ocean-agent-root');
-  if (root && window.__oceanAgentAlways) {
-    render(root, true);
-    return;
-  }
-  var push = history.pushState;
-  var replace = history.replaceState;
-  history.pushState = function () {
-    var result = push.apply(this, arguments);
-    setTimeout(sync, 0);
-    return result;
-  };
-  history.replaceState = function () {
-    var result = replace.apply(this, arguments);
-    setTimeout(sync, 0);
-    return result;
-  };
-  window.addEventListener('popstate', sync);
-  setInterval(sync, 1500);
-  sync();
+  if (root) render(root, true);
 })();

@@ -8,6 +8,7 @@
 # +-------------------------------------------------------------------
 import os
 import re
+import shlex
 import subprocess
 import time
 
@@ -58,6 +59,12 @@ _SHARE_NAMES = {
     'wp-config.php', 'configuration.php', 'id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519',
     'credentials.json', 'secrets.json', 'master.key',
 }
+NGINX_BIN = '/www/server/nginx/sbin/nginx'
+NGINX_CONF = '/www/server/nginx/conf/nginx.conf'
+NGINX_PID = '/www/server/nginx/logs/nginx.pid'
+NGINX_ERROR_LOG = '/www/server/nginx/logs/error.log'
+_BACKUP_SUFFIX = '.ocean-guard.bak'
+_UPDATE_ARCHIVE = '/tmp/panel.zip'
 
 
 def parse_panel_version(text):
@@ -143,18 +150,37 @@ def _binary(kind):
     return path if os.path.isfile(path) else None
 
 
+def nginx_test_command(binary=None, conf=None):
+    """Same check the panel uses before it will start nginx."""
+    binary = binary or NGINX_BIN
+    conf = conf or NGINX_CONF
+    if conf and os.path.isfile(conf):
+        return [binary, '-t', '-c', conf]
+    return [binary, '-t']
+
+
+def _run(args, timeout=30):
+    proc = subprocess.run(
+        args,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=timeout,
+    )
+    text = ((proc.stdout or b'') + (proc.stderr or b'')).decode('utf-8', 'replace')
+    return proc.returncode, text
+
+
 def _builtin_test(kind):
     binary = _binary(kind)
     if not binary:
         return True
     try:
-        proc = subprocess.run(
-            [binary, '-t'],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=30,
-        )
-        return proc.returncode == 0
+        if kind == 'nginx':
+            args = nginx_test_command(binary)
+        else:
+            args = [binary, '-t']
+        code, _text = _run(args)
+        return code == 0
     except Exception:
         return False
 
@@ -184,7 +210,12 @@ def _log(panel_path, result):
         if not os.path.isdir(folder):
             return
         path = os.path.join(folder, 'ocean-guard.log')
-        line = 'changed=%d restored=%d\n' % (len(result.get('changed') or []), len(result.get('restored') or []))
+        recover = result.get('recover') or {}
+        line = 'changed=%d restored=%d nginx_running=%s\n' % (
+            len(result.get('changed') or []),
+            len(result.get('restored') or []),
+            '1' if recover.get('running') else '0',
+        )
         with open(path, 'a', encoding='utf-8') as handle:
             handle.write(line)
     except Exception:
@@ -230,6 +261,8 @@ def protect_deployed_sites(vhost_root=None, tester=None, reload_cb=None, panel_p
     result = {'changed': [], 'restored': [], 'skipped': ''}
     if not os.path.isdir(vhost_root):
         result['skipped'] = 'no-vhost'
+        if tester is None:
+            result['recover'] = recover_nginx(vhost_root, panel_path=panel_path)
         return result
     lock = _acquire_lock(panel_path)
     if not lock:
@@ -283,8 +316,223 @@ def protect_deployed_sites(vhost_root=None, tester=None, reload_cb=None, panel_p
                 _builtin_reload(kind)
         except Exception:
             pass
+    if tester is None:
+        try:
+            result['recover'] = recover_nginx(vhost_root, panel_path=panel_path)
+        except Exception as exc:
+            result['recover'] = {'running': False, 'started': False, 'restored': [], 'detail': str(exc)}
     _release_lock(lock)
     _log(panel_path, result)
+    return result
+
+
+def _nginx_running():
+    if _pid_file_running():
+        return True
+    if not os.path.isdir('/proc') or not os.path.isfile(NGINX_BIN):
+        return False
+    needle = NGINX_BIN.encode('utf-8')
+    try:
+        names = os.listdir('/proc')
+    except OSError:
+        return False
+    for name in names:
+        if not name.isdigit():
+            continue
+        try:
+            raw = open(os.path.join('/proc', name, 'cmdline'), 'rb').read()
+        except OSError:
+            continue
+        if needle in raw.replace(b'\x00', b' '):
+            return True
+    return False
+
+
+def _pid_file_running():
+    if not os.path.isfile(NGINX_PID):
+        return False
+    try:
+        pid = int(open(NGINX_PID, 'r', encoding='utf-8', errors='replace').read().strip().split()[0])
+    except (OSError, ValueError, IndexError):
+        return False
+    if pid <= 0 or not os.path.isdir('/proc/%d' % pid):
+        return False
+    try:
+        raw = open('/proc/%d/cmdline' % pid, 'rb').read()
+    except OSError:
+        return False
+    return b'nginx' in raw
+
+
+def _error_log_tail(limit=20):
+    if not os.path.isfile(NGINX_ERROR_LOG):
+        return ''
+    try:
+        with open(NGINX_ERROR_LOG, 'r', encoding='utf-8', errors='replace') as handle:
+            lines = handle.readlines()
+    except OSError:
+        return ''
+    return ''.join(lines[-limit:]).strip()[-1800:]
+
+
+def _iter_guard_backups(folder):
+    if not folder or not os.path.isdir(folder):
+        return
+    for dirpath, dirnames, filenames in os.walk(folder):
+        dirnames[:] = [name for name in dirnames if name not in _SKIP_DIRS]
+        for name in filenames:
+            if not name.endswith('.conf' + _BACKUP_SUFFIX):
+                continue
+            bak = os.path.join(dirpath, name)
+            conf = bak[:-len(_BACKUP_SUFFIX)]
+            if os.path.isfile(conf):
+                yield conf, bak
+
+
+def restore_guard_backups(vhost_root, tester, kind='nginx'):
+    """Copy guard backups back when the live nginx test fails.
+
+    The backup file is kept. If the test still fails, the previous text is
+    written back so an unrelated error is not hidden.
+    """
+    if not callable(tester):
+        return []
+    try:
+        if tester():
+            return []
+    except Exception:
+        return []
+    folder = os.path.join(vhost_root, kind) if vhost_root else ''
+    snapshots = []
+    for conf, bak in _iter_guard_backups(folder):
+        try:
+            if os.path.getsize(conf) > 1500000 or os.path.getsize(bak) > 1500000:
+                continue
+            current = _read(conf)
+            if MARKER not in current:
+                continue
+            previous = _read(bak)
+            _write(conf, previous)
+        except OSError:
+            continue
+        snapshots.append((conf, current))
+    if not snapshots:
+        return []
+    try:
+        ok = bool(tester())
+    except Exception:
+        ok = False
+    if not ok:
+        for conf, current in snapshots:
+            try:
+                _write(conf, current)
+            except OSError:
+                pass
+        return []
+    return [conf for conf, _current in snapshots]
+
+
+def _start_nginx_once():
+    if not os.path.isfile(NGINX_BIN):
+        return False, 'nginx binary not found'
+    if _nginx_running():
+        return True, 'already-running'
+    if os.path.isfile(NGINX_PID):
+        try:
+            os.remove(NGINX_PID)
+        except OSError:
+            pass
+    bash = '/bin/bash'
+    if not os.path.isfile(bash):
+        return False, 'bash not found'
+    command = 'ulimit -n 8192; exec %s -c %s' % (shlex.quote(NGINX_BIN), shlex.quote(NGINX_CONF))
+    try:
+        code, text = _run([bash, '-c', command])
+    except Exception as exc:
+        return False, str(exc)
+    time.sleep(0.4)
+    if code == 0 or _nginx_running():
+        return True, text.strip()
+    detail = text.strip()
+    log_tail = _error_log_tail()
+    if log_tail and log_tail not in detail:
+        detail = (detail + '\n' + log_tail).strip()
+    return False, detail or 'nginx did not stay running'
+
+
+def start_nginx():
+    """Start aaPanel nginx directly. systemd's nginx.service often exits after a good test."""
+    ok, detail = _start_nginx_once()
+    if ok or _nginx_running():
+        return True, detail
+    if 'No space left on device' in (detail or '') and os.path.isfile(_UPDATE_ARCHIVE):
+        try:
+            os.remove(_UPDATE_ARCHIVE)
+        except OSError:
+            return False, detail
+        ok, detail = _start_nginx_once()
+        if ok or _nginx_running():
+            return True, detail
+    return False, detail
+
+
+def recover_nginx(vhost_root=None, panel_path=None, tester=None, starter=None):
+    """Restore a broken guard if needed, then start nginx when it is not running."""
+    if panel_path is None:
+        panel_path = '/www/server/panel'
+    if vhost_root is None:
+        vhost_root = os.path.join(panel_path, 'vhost')
+    result = {'running': False, 'started': False, 'restored': [], 'detail': ''}
+
+    def builtin_tester():
+        if not os.path.isfile(NGINX_BIN):
+            result['detail'] = 'nginx binary not found'
+            return False
+        try:
+            code, text = _run(nginx_test_command())
+        except Exception as exc:
+            result['detail'] = str(exc)
+            return False
+        result['detail'] = text.strip()[-1800:]
+        return code == 0
+
+    if tester is None:
+        if not os.path.isfile(NGINX_BIN):
+            result['detail'] = 'nginx binary not found'
+            return result
+        tester = builtin_tester
+    result['restored'] = restore_guard_backups(vhost_root, tester)
+    try:
+        ok = bool(tester())
+    except Exception as exc:
+        result['detail'] = str(exc)
+        return result
+    if not ok:
+        if not result['detail']:
+            result['detail'] = 'nginx configuration test failed'
+        log_tail = _error_log_tail()
+        if log_tail and log_tail not in result['detail']:
+            result['detail'] = (result['detail'] + '\n' + log_tail).strip()[-1800:]
+        return result
+    if starter is None:
+        if _nginx_running():
+            result['running'] = True
+            return result
+        started, detail = start_nginx()
+    else:
+        try:
+            started, detail = starter()
+        except Exception as exc:
+            result['detail'] = str(exc)
+            return result
+    result['started'] = bool(started)
+    result['running'] = bool(started) or _nginx_running()
+    if detail and detail != 'already-running':
+        result['detail'] = detail[-1800:]
+    if not result['running']:
+        log_tail = _error_log_tail()
+        if log_tail and log_tail not in (result['detail'] or ''):
+            result['detail'] = ((result['detail'] or '') + '\n' + log_tail).strip()[-1800:]
     return result
 
 
