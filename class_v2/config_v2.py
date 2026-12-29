@@ -2209,6 +2209,22 @@ class config:
         import panel_api_v2 as panelApi
         return panelApi.panelApi().get_tmp_token(get)
 
+    def agent_key_list(self, get):
+        import agent_api
+        return agent_api.admin_list()
+
+    def agent_key_create(self, get):
+        import agent_api
+        return agent_api.admin_create(get)
+
+    def agent_key_revoke(self, get):
+        import agent_api
+        return agent_api.admin_revoke(get)
+
+    def agent_key_set(self, get):
+        import agent_api
+        return agent_api.admin_set(get)
+
     def GetNginxValue(self, get):
         n = nginx.nginx()
         return public.success_v2(n.GetNginxValue())

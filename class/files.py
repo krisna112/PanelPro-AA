@@ -88,7 +88,7 @@ class files:
                     return False
             return True
         except:
-            return True
+            return False
 
     # 网站目录后续安全处理
     def site_path_safe(self, get):

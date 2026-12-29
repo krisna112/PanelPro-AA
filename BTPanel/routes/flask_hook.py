@@ -2,6 +2,10 @@
 from BTPanel.app import *
 from public.client_ip import INVALID_PROXY_IP, apply_client_ip, get_proxy_client_ip
 
+def _is_ocean_agent_api():
+    return request.path in ('/agent', '/v2/agent')
+
+
 # Flask请求勾子
 @app.before_request
 def request_check():
@@ -48,7 +52,7 @@ def request_check():
     if session.get('debug') == 1: return
     g.get_csrf_html_token_key = public.get_csrf_html_token_key()
 
-    if app.config['BASIC_AUTH_OPEN']:
+    if app.config['BASIC_AUTH_OPEN'] and not _is_ocean_agent_api():
         if request.path in [
                 '/public', '/download', '/mail_sys', '/hook', '/down',
                 '/check_bind', '/get_app_bind_status'

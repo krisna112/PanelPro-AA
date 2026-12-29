@@ -312,6 +312,22 @@ def acme_v2(pdata=None):
     return publicObject(acme_v2_object, defs, None, pdata)
 
 
+@app.route('/agent', methods=method_all)
+@app.route(route_v2 + '/agent', methods=method_all)
+def ocean_agent_api():
+    import agent_api
+    return agent_api.handle_request()
+
+
+@app.route('/agent/settings', methods=method_get)
+@app.route(route_v2 + '/agent/settings', methods=method_get)
+def ocean_agent_settings():
+    comReturn = comm.local()
+    if comReturn: return comReturn
+    import agent_api
+    return agent_api.settings_page()
+
+
 @app.route(route_v2 + '/api', methods=method_all)
 def api_v2(pdata=None):
     # APP使用的API接口管理
@@ -744,6 +760,10 @@ def config_v2(pdata=None):
         'SetNginxValue',
         'get_token',
         'set_token',
+        'agent_key_list',
+        'agent_key_create',
+        'agent_key_revoke',
+        'agent_key_set',
         'set_admin_path',
         'is_pro',
         'set_msg_config',

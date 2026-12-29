@@ -68,8 +68,13 @@ server
     #REWRITE-END
     
     #禁止访问的文件或目录
-    location ~ ^/(\.user\.ini|\.htaccess|\.git|\.svn|\.project|LICENSE|README\.md)
+    # OCEAN-GUARD sensitive files and database dumps
+    location ~* (\.user\.ini|\.htaccess|\.htpasswd|\.env.*|\.project|\.bashrc|\.bash_profile|\.bash_logout|\.DS_Store|\.gitignore|\.gitattributes|LICENSE|README\.md|CLAUDE\.md|CHANGELOG\.md|CHANGELOG|CONTRIBUTING\.md|TODO\.md|FAQ\.md|composer\.json|composer\.lock|package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|\.\w+~|\.swp|\.swo|\.bak(up)?|\.old|\.tmp|\.temp|\.log|\.sql(\.gz)?|\.sqlite3?|\.dump|docker-compose\.yml|docker\.env|Dockerfile|wp-config\.php|configuration\.php|id_rsa|id_ed25519|\.pem|\.key|application(-\w+)?\.(ya?ml|properties))$
     {
+        return 404;
+    }
+
+    location ~* /(\.git|\.svn|\.bzr|\.vscode|\.claude|\.idea|\.ssh|\.github|\.npm|\.yarn|\.pnpm|\.cache|\.husky|node_modules|runtime)/ {
         return 404;
     }
     

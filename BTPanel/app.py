@@ -199,6 +199,7 @@ admin_path_checks = [
     '/userRegister',  # 面板内注册
     '/docker',
     '/btdocker',
+    '/agent',
 ]
 if admin_path in admin_path_checks: admin_path = '/bt'
 if admin_path[-1] == '/': admin_path = admin_path[:-1]

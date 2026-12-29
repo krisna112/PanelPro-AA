@@ -89,10 +89,15 @@ APACHE_CONF = r"""Listen {port}
     </FilesMatch>
 
     #DENY FILES
-    <Files ~ (\.user.ini|\.htaccess|\.git|\.svn|\.project|LICENSE|README.md)$>
-      Order allow,deny
-      Deny from all
-    </Files>
+    # OCEAN-GUARD sensitive files and database dumps
+    <FilesMatch "(?i)(\.user\.ini|\.htaccess|\.htpasswd|\.env.*|\.project|\.bashrc|\.DS_Store|\.gitignore|LICENSE|README\.md|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|\.bak(up)?|\.old|\.tmp|\.temp|\.log|\.sql(\.gz)?|\.sqlite3?|\.dump|docker-compose\.yml|Dockerfile|wp-config\.php|configuration\.php|id_rsa|id_ed25519|\.pem|\.key)$">
+       Order allow,deny
+       Deny from all
+    </FilesMatch>
+    <DirectoryMatch "(?i)/(\.git|\.svn|\.bzr|\.vscode|\.idea|\.ssh|\.github|node_modules)(/|$)">
+       Order allow,deny
+       Deny from all
+    </DirectoryMatch>
 
     #PATH
     <Directory "{root_dir}">

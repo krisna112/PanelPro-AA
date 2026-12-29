@@ -1645,7 +1645,8 @@ Install_Bt() {
     # unpacked panel instead of relying only on the downloaded zip.
     if [ -f "${PANEL_REPO_DIR}/tools.py" ] && [ -f "${PANEL_REPO_DIR}/BT-Panel" ]; then
         echo "Installing panel from local repository source: ${PANEL_REPO_DIR}"
-        (cd "${PANEL_REPO_DIR}" && tar --exclude='./.git' --exclude='./.idea' --exclude='./.github' -cf - .) | (cd ${setup_path}/server/panel && tar -xf -)
+        (cd "${PANEL_REPO_DIR}" && tar --exclude='./.git' --exclude='./.idea' --exclude='./.github' --exclude='./data' --exclude='./ssl' --exclude='./vhost' --exclude='./plugin' --exclude='./logs' --exclude='./config' --exclude='./pyenv' -cf - .) | (cd ${setup_path}/server/panel && tar -xf -)
+        echo "True" > ${setup_path}/server/panel/data/panel_pro.pl
     fi
 
     if [ ! -f "${setup_path}/server/panel/tools.py" ] || [ ! -f "${setup_path}/server/panel/BT-Panel" ]; then

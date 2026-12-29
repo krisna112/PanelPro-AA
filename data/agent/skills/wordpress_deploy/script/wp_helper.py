@@ -243,6 +243,18 @@ def run_wp_cli(args: List[str], php_version: str, cwd: Optional[str] = None) -> 
 
 
 # ========== Web Config Generation ==========
+# Keep this block aligned with class/web_guard.py NGINX_GUARD.
+_OCEAN_NGINX_GUARD = r"""    # OCEAN-GUARD sensitive files and database dumps
+    location ~* (\.user\.ini|\.htaccess|\.htpasswd|\.env.*|\.project|\.bashrc|\.bash_profile|\.bash_logout|\.DS_Store|\.gitignore|\.gitattributes|LICENSE|README\.md|CLAUDE\.md|CHANGELOG\.md|CHANGELOG|CONTRIBUTING\.md|TODO\.md|FAQ\.md|composer\.json|composer\.lock|package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|\.\w+~|\.swp|\.swo|\.bak(up)?|\.old|\.tmp|\.temp|\.log|\.sql(\.gz)?|\.sqlite3?|\.dump|docker-compose\.yml|docker\.env|Dockerfile|wp-config\.php|configuration\.php|id_rsa|id_ed25519|\.pem|\.key|application(-\w+)?\.(ya?ml|properties))$
+    {
+        return 404;
+    }
+
+    location ~* /(\.git|\.svn|\.bzr|\.vscode|\.claude|\.idea|\.ssh|\.github|\.npm|\.yarn|\.pnpm|\.cache|\.husky|node_modules|runtime)/ {
+        return 404;
+    }"""
+
+
 def gen_nginx_conf(domain: str, php_version: str, site_path: str) -> str:
     """Generate Nginx virtual host configuration."""
     rewrite_conf = os.path.join(VHOST_REWRITE, domain + '.conf')
@@ -271,10 +283,7 @@ def gen_nginx_conf(domain: str, php_version: str, site_path: str) -> str:
     include {rewrite_conf};
     #REWRITE-END
 
-    location ~ ^/(\\.user\\.ini|\\.htaccess|\\.git|\\.env|\\.svn|\\.project|LICENSE|README.md)
-    {{
-        return 404;
-    }}
+{_OCEAN_NGINX_GUARD}
 
     location ~ \\.well-known{{
         allow all;

@@ -453,6 +453,10 @@ comm = common.panelAdmin()
 method_all = ['GET', 'POST']
 method_get = ['GET']
 method_post = ['POST']
+
+
+def _is_ocean_agent_api():
+    return request.path in ('/agent', '/v2/agent')
 json_header = {'Content-Type': 'application/json; charset=utf-8'}
 text_header = {'Content-Type': 'text/plain; charset=utf-8'}
 cache.set('p_token', 'bmac_' + public.Md5(public.get_mac_address()))
@@ -511,6 +515,7 @@ admin_path_checks = [
     '/docker',
     '/btdocker',
     '/breaking_through',
+    '/agent',
 ]
 if admin_path in admin_path_checks: admin_path = '/bt'
 if admin_path[-1] == '/': admin_path = admin_path[:-1]
@@ -701,7 +706,7 @@ def request_check():
     if session.get('debug') == 1: return
     g.get_csrf_html_token_key = public.get_csrf_html_token_key()
 
-    if app.config['BASIC_AUTH_OPEN']:
+    if app.config['BASIC_AUTH_OPEN'] and not _is_ocean_agent_api():
         if request.path in [
             '/public', '/download', '/mail_sys', '/hook', '/down',
             '/check_bind', '/get_app_bind_status'
@@ -1423,6 +1428,23 @@ def acme(pdata=None):
 #     return publicObject(message_object, defs, action, None)
 
 
+@app.route('/agent', methods=method_all)
+@app.route('/v2/agent', methods=method_all)
+def ocean_agent_api():
+    # Kunci Agent API. Login panel tidak dipakai di sini; setiap permintaan wajib membawa kunci.
+    import agent_api
+    return agent_api.handle_request()
+
+
+@app.route('/agent/settings', methods=method_get)
+@app.route('/v2/agent/settings', methods=method_get)
+def ocean_agent_settings():
+    comReturn = comm.local()
+    if comReturn: return comReturn
+    import agent_api
+    return agent_api.settings_page()
+
+
 @app.route('/api', methods=method_all)
 def api(pdata=None):
     # APP使用的API接口管理
@@ -1777,6 +1799,10 @@ def config(pdata=None):
         'SetNginxValue',
         'get_token',
         'set_token',
+        'agent_key_list',
+        'agent_key_create',
+        'agent_key_revoke',
+        'agent_key_set',
         'set_admin_path',
         'is_pro',
         'set_msg_config',
@@ -2087,6 +2113,9 @@ def download():
     if '..' in filepath.split('/') or '..' in filepath.split('\\'):
         return public.ReturnJson(False, "INVALID PATH"), json_header
     filename = os.path.abspath(filepath)
+    import web_guard
+    if web_guard.download_blocked(filename):
+        return public.ReturnJson(False, "INVALID PATH"), json_header
 
     if not os.path.exists(filename):
         return public.ReturnJson(False, "File not exists"), json_header
@@ -2992,6 +3021,9 @@ def down(token=None, fname=None):
             if os.path.isdir(filename):
                 return get_dir_down(filename, token, find)
 
+        import web_guard
+        if web_guard.share_blocked(filename):
+            return abort(404)
         if request.args.get('play') == 'true':
             import panelVideo
             start, end = panelVideo.get_range(request)
@@ -5439,6 +5471,10 @@ def config_v2(pdata=None):
         'SetNginxValue',
         'get_token',
         'set_token',
+        'agent_key_list',
+        'agent_key_create',
+        'agent_key_revoke',
+        'agent_key_set',
         'set_admin_path',
         'is_pro',
         'set_msg_config',
@@ -5942,6 +5978,9 @@ def download_v2():
     if '..' in filepath.split('/') or '..' in filepath.split('\\'):
         return public.ReturnJson(False, "INVALID PATH"), json_header
     filename = os.path.abspath(filepath)
+    import web_guard
+    if web_guard.download_blocked(filename):
+        return public.ReturnJson(False, "INVALID PATH"), json_header
     if not os.path.exists(filename):
         return public.ReturnJson(False, "File not exists"), json_header
     if os.path.isdir(filename):
@@ -6460,6 +6499,9 @@ def down_v2(token=None, fname=None):
             if os.path.isdir(filename):
                 return get_dir_down(filename, token, find)
 
+        import web_guard
+        if web_guard.share_blocked(filename):
+            return abort(404)
         if request.args.get('play') == 'true':
             import panel_video_v2
             start, end = panel_video_v2.get_range(request)
@@ -7883,3 +7925,17 @@ def check_apsess_path():
     g.apsess_verified = True
     session['apsess_verified'] = True
     return True
+
+
+def _ocean_protect_deployed_sites():
+    try:
+        import web_guard
+        web_guard.protect_deployed_sites()
+    except Exception:
+        pass
+
+
+try:
+    threading.Thread(target=_ocean_protect_deployed_sites, daemon=True).start()
+except Exception:
+    pass

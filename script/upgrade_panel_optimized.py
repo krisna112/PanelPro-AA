@@ -719,6 +719,7 @@ def update_panel_files(n_list, src_dir, retry_count=3, start_func=None):
 
             res = check_hash(n_list, src_dir, PANEL_PATH)
             if not res:
+                ensure_local_pro_flag()
                 print_x('Restarting panel...')
                 if start_func and callable(start_func):
                     start_func()
@@ -747,6 +748,68 @@ def update_panel_files(n_list, src_dir, retry_count=3, start_func=None):
     return False
 
 
+# Official update zips replace this fork and open the pay dialog again.
+# Update and Repair download the GitHub source instead.
+GITHUB_SOURCE_ZIP = 'https://github.com/krisna112/PanelPro-AA/archive/refs/heads/master.zip'
+LOCAL_STATE_PREFIXES = (
+    'data/',
+    'ssl/',
+    'vhost/',
+    'plugin/',
+    'logs/',
+    'config/',
+    'pyenv/',
+    'temp/',
+    'tmp/',
+    '.git/',
+    '.github/',
+    '.idea/',
+)
+
+
+def panel_file_is_replaceable(relative_path: str) -> bool:
+    rel = relative_path.replace('\\', '/').lstrip('/')
+    if not rel or rel.endswith('.pyc') or rel.endswith('.pyo'):
+        return False
+    if rel.startswith('__pycache__/') or '/__pycache__/' in '/{}/'.format(rel):
+        return False
+    for prefix in LOCAL_STATE_PREFIXES:
+        if rel == prefix[:-1] or rel.startswith(prefix):
+            return False
+    return True
+
+
+def find_extracted_panel(tmp_dir: str) -> str:
+    direct = os.path.join(tmp_dir, 'panel')
+    if os.path.isfile(os.path.join(direct, 'BT-Panel')):
+        return direct
+    try:
+        names = os.listdir(tmp_dir)
+    except Exception:
+        return ''
+    for name in names:
+        cand = os.path.join(tmp_dir, name)
+        if (
+            os.path.isdir(cand)
+            and os.path.isfile(os.path.join(cand, 'BT-Panel'))
+            and os.path.isfile(os.path.join(cand, 'tools.py'))
+        ):
+            return cand
+    return ''
+
+
+def ensure_local_pro_flag():
+    path = '{}/data/panel_pro.pl'.format(PANEL_PATH)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        current = read_file(path) or ''
+        if current.strip() != 'True':
+            write_file(path, 'True')
+            print_x('Local Pro flag written')
+    except Exception as e:
+        print_x('WARNING: Could not write local Pro flag: {}'.format(e))
+
+
 def install_with_pkg_file(package_file: str, start_func=None):
     if not package_file:
         print_x('ERROR: Invalid upgrade package file')
@@ -755,10 +818,10 @@ def install_with_pkg_file(package_file: str, start_func=None):
     print_x('Extracting [{}]...'.format(package_file))
 
     unzip(package_file, tmp_dir)
-    src_dir = tmp_dir + '/panel/'
-    if not os.path.exists(src_dir):
+    src_dir = find_extracted_panel(tmp_dir)
+    if not src_dir:
         print_x('ERROR: Extraction failed')
-        return
+        return False
 
     # 使用os.walk遍历目录树, 收集会更新的文件列表
     f_list = []
@@ -772,7 +835,9 @@ def install_with_pkg_file(package_file: str, start_func=None):
             #     continue
             # 构造相对路径
             full_path = os.path.join(root, filename)
-            relative_path = full_path.replace(src_dir, '').lstrip('/')
+            relative_path = os.path.relpath(full_path, src_dir)
+            if not panel_file_is_replaceable(relative_path):
+                continue
             f_list.append(relative_path)
 
     if len(f_list) < 100:
@@ -786,8 +851,34 @@ def install_with_pkg_file(package_file: str, start_func=None):
             # 恢复备份
             copy_dir(f_list, bak_dir, PANEL_PATH, "Restoring backup files:")
             print_x('Operation failed, backup has been restored successfully...')
+            clear_tmp()
+            return False
+        clear_tmp()
+        return True
     clear_tmp()
-    return
+    return False
+
+
+def install_from_github(start_func=None) -> bool:
+    print_x('Downloading Ocean Panel source from GitHub')
+    print_x('Sites, databases, certificates, and the panel login are left in place')
+    tmp_file = '/tmp/panel.zip'
+    try:
+        if os.path.exists(tmp_file):
+            os.remove(tmp_file)
+    except Exception:
+        pass
+    if not download_with_progress(GITHUB_SOURCE_ZIP, tmp_file):
+        print_x('ERROR: Failed to download the Ocean Panel source')
+        return False
+    try:
+        size = os.path.getsize(tmp_file)
+    except Exception:
+        size = 0
+    if size < 1024 * 1024:
+        print_x('ERROR: Ocean Panel archive is incomplete')
+        return False
+    return install_with_pkg_file(tmp_file, start_func=start_func) is True
 
 
 def run() -> int:
@@ -796,48 +887,15 @@ def run() -> int:
         install_with_pkg_file(args_data.package_file)
         return 1
 
-    if args_data.action == 'repair_panel':
-        # v = Version.get_now_version() # 不使用当前版本
-        v = Version(args_data.version)
-        if not v:
-            print_x('ERROR: Failed to get current panel version; try using [ upgrade_panel ]')
-            return 1
-    elif args_data.action == 'upgrade_panel':
-        v = Version(args_data.version)
-        if not v:
-            print_x('ERROR: Failed to get the latest version, please check network connectivity')
-            return 1
-    else:
+    if args_data.action not in ('repair_panel', 'upgrade_panel'):
         print_x('ERROR: Invalid arguments')
         return 1
 
-    v.get_check_sum()
-    v.show_dry_run()  # 展示升级信息
-    if args_data.dry_run:  # 如果仅展示信息，则返回
-        return 0 if v.checksum else 1  # 如果获取校验信息成功则退出信号码为0
-
-    if not v.checksum:
-        print_x('ERROR: No remote version checksum information available')
-        return 1
-    # 前置 run_pre_script
-    if not v.run_pre_script():
-        print_x('ERROR: Pre-processing failed, cannot continue upgrade; please check network connectivity')
-        return 1
-
-    tmp_file = '/tmp/panel.zip'
-    if not v.download_panel_zip(tmp_file):
-        return 1
-    if not os.path.exists(tmp_file):
-        print_x('ERROR: Download failed')
-        return 1
-
-    action_text = "repair" if args_data.action == 'repair_panel' else "upgrade"
-    print_x('Package downloaded successfully: {}, starting {}...'.format(tmp_file, action_text))
-    install_with_pkg_file(
-        tmp_file,
-        start_func=v.run_after_script  # 后置 run_after_script
-    )
-    return 0
+    print_x('Ocean Panel updates from https://github.com/krisna112/PanelPro-AA')
+    if args_data.dry_run:
+        print_x('Dry run only. No files will be changed.')
+        return 0
+    return 0 if install_from_github() else 1
 
 
 def main():

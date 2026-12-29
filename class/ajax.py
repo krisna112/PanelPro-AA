@@ -723,6 +723,11 @@ class ajax:
                     updateInfo['is_beta'] = 1
                 session['updateInfo'] = updateInfo
 
+            try:
+                import web_guard
+                web_guard.apply_ocean_version(updateInfo)
+            except Exception:
+                pass
 
             # 输出忽略的版本
             updateInfo['ignore'] = []
@@ -748,26 +753,14 @@ class ajax:
             #是否执行升级程序 
             if(updateInfo['force'] == True or hasattr(get,'toUpdate') == True or os.path.exists('data/autoUpdate.pl') == True):
                 if updateInfo['is_beta'] == 1: updateInfo['version'] = updateInfo['beta']['version']
-                setupPath = public.GetConfigValue('setup_path')
-                uptype = 'update'
-                httpUrl = public.get_url()
-                if httpUrl: updateInfo['downUrl'] =  httpUrl + '/install/' + uptype + '/LinuxPanel_EN-' + updateInfo['version'] + '.zip'
-                public.downloadFile(updateInfo['downUrl'],'panel.zip')
-                if os.path.getsize('panel.zip') < 1048576: return public.return_msg_gettext(False, public.lang("File download failed, please try again or update manually!"))
-                cmd = 'unzip -o panel.zip -d {}/ && chmod 700 {}/panel/BT-Panel'.format(setupPath, setupPath)
-                public.print_log(cmd)
-                public.ExecShell(cmd)
-
-                if os.path.exists('/www/server/panel/runserver.py'): public.ExecShell('rm -f /www/server/panel/*.pyc')
-                if os.path.exists('/www/server/panel/class/common.py'): public.ExecShell('rm -f /www/server/panel/class/*.pyc')
-                
-                if os.path.exists('panel.zip'):os.remove("panel.zip")
-                session['version'] = updateInfo['version']
-                if 'getCloudPlugin' in session: del(session['getCloudPlugin'])
-                if updateInfo['is_beta'] == 1: self.to_beta()
-                public.ExecShell("/etc/init.d/bt start")
-                public.writeFile('data/restart.pl','True')
-                return public.return_msg_gettext(True,'Successful to update to {}',(updateInfo['version'],))
+                # Official LinuxPanel zips replace this fork. Pull PanelPro-AA instead.
+                version = str(updateInfo.get('version') or session.get('version') or public.version())
+                shell = "nohup {} -u {}/script/upgrade_panel_optimized.py upgrade_panel {} &>/tmp/upgrade_panel.log &".format(
+                    public.get_python_bin(), public.get_panel_path(), version
+                )
+                public.print_log(shell)
+                public.ExecShell(shell)
+                return public.return_msg_gettext(True, public.lang("Update task has been started, please check"))
 
             public.ExecShell('rm -rf /www/server/phpinfo/*')
             return public.returnMsg(True,updateInfo)
@@ -1138,10 +1131,15 @@ class ajax:
     </FilesMatch>
     
     #DENY FILES
-    <Files ~ (\.user.ini|\.htaccess|\.git|\.svn|\.project|LICENSE|README.md)$>
-      Order allow,deny
-      Deny from all
-    </Files>
+    # OCEAN-GUARD sensitive files and database dumps
+    <FilesMatch "(?i)(\.user\.ini|\.htaccess|\.htpasswd|\.env.*|\.project|\.bashrc|\.DS_Store|\.gitignore|LICENSE|README\.md|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|\.bak(up)?|\.old|\.tmp|\.temp|\.log|\.sql(\.gz)?|\.sqlite3?|\.dump|docker-compose\.yml|Dockerfile|wp-config\.php|configuration\.php|id_rsa|id_ed25519|\.pem|\.key)$">
+       Order allow,deny
+       Deny from all
+    </FilesMatch>
+    <DirectoryMatch "(?i)/(\.git|\.svn|\.bzr|\.vscode|\.idea|\.ssh|\.github|node_modules)(/|$)">
+       Order allow,deny
+       Deny from all
+    </DirectoryMatch>
     
     #PATH
     <Directory "/www/wwwroot/bt.youbadbad.cn/">

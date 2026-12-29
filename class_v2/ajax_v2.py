@@ -1170,8 +1170,17 @@ echo "=====================================" """
 
             # 重启面板 默认开启系统监控
             # public.writeFile('data/control.conf', '30')
-            #pro
-            if os.path.exists('data/panel_pro.pl'): updateInfo['version']=session['version']
+            # Ocean Panel publishes its version on GitHub. The Pro flag used to
+            # copy the installed version over the remote one, so Update never
+            # showed a newer release.
+            try:
+                import web_guard
+                if not web_guard.apply_ocean_version(updateInfo).get('ocean_version'):
+                    if os.path.exists('data/panel_pro.pl'):
+                        updateInfo['version'] = session['version']
+            except Exception:
+                if os.path.exists('data/panel_pro.pl'):
+                    updateInfo['version'] = session['version']
 
             # 判断本地版本是否最新
             updateInfo['local_is_latest'] = False
@@ -1222,7 +1231,7 @@ echo "=====================================" """
                 if get.version is None:
                     return public.fail_v2('version is error')
                 if updateInfo['is_beta'] == 1: self.to_beta()
-                shell = self.__generate_upgrade_cmd('upgrade_panel', get.version, updateInfo.get('is_pro', 0) == 1)
+                shell = self.__generate_upgrade_cmd('upgrade_panel', get.version, False)
                 public.ExecShell(shell)
                 return public.success_v2('Update task has been started, please check')
             # ==================== 日志进度, 新分支 End =====================
@@ -1232,43 +1241,16 @@ echo "=====================================" """
             if(updateInfo['force'] == True or hasattr(get,'toUpdate') == True or os.path.exists('data/autoUpdate.pl') == True):
                 if not public.IsRestart():
                     return public.return_message(-1, 0, public.lang("Please run the program when all install tasks finished!"))
-                panel_update_name = '/LinuxPanel_EN-'
-                if updateInfo['is_beta'] == 1: updateInfo['version'] = updateInfo['beta']['version']
-                if updateInfo['is_pro'] == 1:
-                    updateInfo['version'] = updateInfo['pro']['version']
-                    panel_update_name = '/LinuxPanelPro_EN-'
-
-                setupPath = public.GetConfigValue('setup_path')
-                uptype = 'update'
-                httpUrl = public.get_url()
-                if httpUrl: updateInfo['downUrl'] = httpUrl + '/install/' + uptype + panel_update_name + updateInfo['version'] + '.zip'
-                public.downloadFile(updateInfo['downUrl'],'panel.zip')
-                if os.path.getsize('panel.zip') < 1048576: return public.return_message(-1, 0, public.lang("File download failed, please try again or update manually!"))
-                cmd = 'unzip -o panel.zip -d {}/ && chmod 700 {}/panel/BT-Panel'.format(setupPath, setupPath)
-                public.print_log(cmd)
-                public.ExecShell(cmd)
-
-                # 清除pycache编译缓存
-                remove_py_caches = [
-                    '{}/__pycache__'.format(public.get_panel_path()),
-                    '{}/class/__pycache__'.format(public.get_panel_path()),
-                    '{}/class_v2/__pycache__'.format(public.get_panel_path()),
-                ]
-
-                for pycache_dir in remove_py_caches:
-                    if os.path.exists(pycache_dir):
-                        os.system('rm -rf {}'.format(pycache_dir))
-
-                # if os.path.exists('/www/server/panel/runserver.py'): public.ExecShell('rm -f /www/server/panel/*.pyc')
-                # if os.path.exists('/www/server/panel/class/common.py'): public.ExecShell('rm -f /www/server/panel/class/*.pyc')
-
-                if os.path.exists('panel.zip'):os.remove("panel.zip")
-                session['version'] = updateInfo['version']
-                if 'getCloudPlugin' in session: del(session['getCloudPlugin'])
-                if updateInfo['is_beta'] == 1: self.to_beta()
-                public.ExecShell("/etc/init.d/bt start")
-                public.writeFile('data/restart.pl','True')
-                return public.return_message(0,0, public.gettext_msg('Successful to update to {}',(updateInfo['version'],)))
+                if updateInfo['is_beta'] == 1 and updateInfo.get('beta', {}).get('version'):
+                    updateInfo['version'] = updateInfo['beta']['version']
+                # Do not unpack the official LinuxPanel zip. That package replaces
+                # this fork and the pay dialog comes back. The upgrade script
+                # pulls PanelPro-AA and keeps local panel data.
+                version = str(updateInfo.get('version') or session.get('version') or public.version())
+                shell = self.__generate_upgrade_cmd('upgrade_panel', version, False)
+                public.print_log(shell)
+                public.ExecShell(shell)
+                return public.success_v2('Update task has been started, please check')
 
             public.ExecShell('rm -rf /www/server/phpinfo/*')
             return public.return_message(0, 0, updateInfo)
@@ -1716,10 +1698,15 @@ echo "=====================================" """
         </FilesMatch>
         
         #DENY FILES
-        <Files ~ (\.user.ini|\.htaccess|\.git|\.svn|\.project|LICENSE|README.md)$>
-          Order allow,deny
-          Deny from all
-        </Files>
+        # OCEAN-GUARD sensitive files and database dumps
+        <FilesMatch "(?i)(\.user\.ini|\.htaccess|\.htpasswd|\.env.*|\.project|\.bashrc|\.DS_Store|\.gitignore|LICENSE|README\.md|composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|\.bak(up)?|\.old|\.tmp|\.temp|\.log|\.sql(\.gz)?|\.sqlite3?|\.dump|docker-compose\.yml|Dockerfile|wp-config\.php|configuration\.php|id_rsa|id_ed25519|\.pem|\.key)$">
+           Order allow,deny
+           Deny from all
+        </FilesMatch>
+        <DirectoryMatch "(?i)/(\.git|\.svn|\.bzr|\.vscode|\.idea|\.ssh|\.github|node_modules)(/|$)">
+           Order allow,deny
+           Deny from all
+        </DirectoryMatch>
         
         #PATH
         <Directory "/www/wwwroot/bt.youbadbad.cn/">

@@ -281,6 +281,22 @@ def acme(pdata=None):
 #     return publicObject(message_object, defs, action, None)
 
 
+@app.route('/agent', methods=method_all)
+@app.route('/v2/agent', methods=method_all)
+def ocean_agent_api():
+    import agent_api
+    return agent_api.handle_request()
+
+
+@app.route('/agent/settings', methods=method_get)
+@app.route('/v2/agent/settings', methods=method_get)
+def ocean_agent_settings():
+    comReturn = comm.local()
+    if comReturn: return comReturn
+    import agent_api
+    return agent_api.settings_page()
+
+
 @app.route('/api', methods=method_all)
 def api(pdata=None):
     # APP使用的API接口管理
@@ -706,6 +722,10 @@ def config(pdata=None):
         'SetNginxValue',
         'get_token',
         'set_token',
+        'agent_key_list',
+        'agent_key_create',
+        'agent_key_revoke',
+        'agent_key_set',
         'set_admin_path',
         'is_pro',
         'set_msg_config',
@@ -988,6 +1008,9 @@ def download():
     # if filename in ['alioss','qiniu','upyun','txcos','ftp','msonedrive','gcloud_storage', 'gdrive', 'aws_s3']: return panel_cloud()
     if not os.path.exists(filename):
         return public.ReturnJson(False, "FILE_NOT_EXISTS"), json_header
+    import web_guard
+    if web_guard.download_blocked(filename):
+        return public.ReturnJson(False, "INVALID PATH"), json_header
 
     if request.args.get('play') == 'true':
         import panelVideo
@@ -1451,6 +1474,9 @@ def down(token=None, fname=None):
             if os.path.isdir(filename):
                 return get_dir_down(filename, token, find)
 
+        import web_guard
+        if web_guard.share_blocked(filename):
+            return abort(404)
         if request.args.get('play') == 'true':
             import panelVideo
             start, end = panelVideo.get_range(request)
