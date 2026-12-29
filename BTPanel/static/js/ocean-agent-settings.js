@@ -79,13 +79,12 @@
     var style = document.createElement('style');
     style.id = 'ocean-agent-style';
     style.textContent = [
-      '.min-h-48px:has(> .menu-list){height:auto !important;max-height:none !important;overflow:visible !important;',
-      'align-items:flex-start !important}',
-      '.n-card:has(.menu-list),.n-card__content:has(.menu-list){overflow:visible !important}',
-      '.menu-list{flex-wrap:wrap !important;align-content:flex-start !important;height:auto !important;',
-      'overflow:visible !important;row-gap:2px}',
-      '.menu-list .menu-item{flex:0 0 auto !important;white-space:nowrap !important;position:relative !important;',
-      'top:auto !important;transform:none !important}',
+      '.min-h-48px:has(> .menu-list){height:48px !important;overflow:hidden !important;align-items:center !important}',
+      '.min-h-48px:has(> .menu-list) > .menu-list{flex:1 1 auto !important;min-width:0 !important;',
+      'flex-wrap:nowrap !important;overflow-x:auto !important;overflow-y:hidden !important;height:48px !important}',
+      '.menu-list .menu-item{flex:0 0 auto !important;white-space:nowrap !important}',
+      '.menu-list::-webkit-scrollbar{height:4px}',
+      '.menu-list::-webkit-scrollbar-thumb{background:rgba(127,127,127,.45);border-radius:4px}',
       '.ocean-agent-panel{width:min(880px,100%);background:#fff;color:#142033;border-radius:22px;',
       'box-shadow:0 16px 40px rgba(15,23,42,.08);font:14px/1.55 "Segoe UI",sans-serif;border:1px solid rgba(15,23,42,.06)}',
       '.ocean-agent-head{display:flex;justify-content:space-between;gap:12px;padding:22px 24px 0}',
@@ -346,8 +345,169 @@
     ].join('\n');
   }
 
+  var SERVICE_LABELS = {
+    service: 1, layanan: 1, dienst: 1, 'dịch vụ': 1, 'сервіси': 1,
+    '服务': 1, '服務': 1, 'الخدمة': 1, 'ບໍລິການ': 1
+  };
+
+  function labelOf(node) {
+    return (node.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function onSettings() {
+    return /\/setting(\/|$)/.test(location.pathname);
+  }
+
+  function directItems(list) {
+    var found = [];
+    var child = list.firstElementChild;
+    while (child) {
+      if (child.classList && child.classList.contains('menu-item')) found.push(child);
+      child = child.nextElementSibling;
+    }
+    return found;
+  }
+
+  function copyScope(from, to) {
+    for (var i = 0; i < from.attributes.length; i++) {
+      var attr = from.attributes[i];
+      if (attr.name.indexOf('data-v-') === 0) to.setAttribute(attr.name, attr.value);
+    }
+  }
+
+  function reveal(list, item) {
+    var edge = item.offsetLeft + item.offsetWidth + 16;
+    if (edge > list.scrollLeft + list.clientWidth) list.scrollLeft = edge - list.clientWidth;
+    else if (item.offsetLeft < list.scrollLeft) list.scrollLeft = Math.max(0, item.offsetLeft - 12);
+  }
+
+  function showFallback(list, tab) {
+    var page = list.closest('.p-16px');
+    if (!page) return;
+    var card = list.closest('.mb-12px') || list.parentElement;
+    var children = page.children;
+    for (var i = 0; i < children.length; i++) {
+      var child = children[i];
+      if (child === card || child.id === 'ocean-api-token-host') continue;
+      if (!child.hasAttribute('data-ocean-token-hidden')) {
+        child.setAttribute('data-ocean-token-hidden', child.style.display || '');
+      }
+      child.style.display = 'none';
+    }
+    var host = document.getElementById('ocean-api-token-host');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ocean-api-token-host';
+      page.appendChild(host);
+      render(host, true);
+    }
+    host.style.display = '';
+    var items = directItems(list);
+    for (var j = 0; j < items.length; j++) items[j].classList.remove('active');
+    tab.classList.add('active');
+  }
+
+  function hideFallback(list) {
+    var page = list && list.closest ? list.closest('.p-16px') : document.querySelector('.p-16px');
+    if (!page) return;
+    var hidden = page.querySelectorAll('[data-ocean-token-hidden]');
+    for (var i = 0; i < hidden.length; i++) {
+      hidden[i].style.display = hidden[i].getAttribute('data-ocean-token-hidden');
+      hidden[i].removeAttribute('data-ocean-token-hidden');
+    }
+    var host = document.getElementById('ocean-api-token-host');
+    if (host) host.style.display = 'none';
+  }
+
+  function makeTab(list, service) {
+    var tab = document.createElement('div');
+    tab.className = (service.className || 'menu-item').replace(/\bactive\b/g, '').replace(/\s+/g, ' ').trim();
+    tab.setAttribute('data-ocean-api-tab', '1');
+    copyScope(service, tab);
+    tab.textContent = 'API Token';
+    tab.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      showFallback(list, tab);
+    });
+    return tab;
+  }
+
+  function bindList(list) {
+    if (list.dataset.oceanTokenBound) return;
+    list.dataset.oceanTokenBound = '1';
+    list.addEventListener('click', function (event) {
+      var item = event.target.closest ? event.target.closest('.menu-item') : null;
+      if (!item || item.getAttribute('data-ocean-api-tab') === '1') return;
+      hideFallback(list);
+    });
+  }
+
+  function pinTokenTab() {
+    if (!onSettings()) {
+      hideFallback(null);
+      return;
+    }
+    var lists = document.querySelectorAll('.menu-list');
+    for (var i = 0; i < lists.length; i++) {
+      var list = lists[i];
+      bindList(list);
+      var items = directItems(list);
+      var service = null;
+      var token = null;
+      for (var j = 0; j < items.length; j++) {
+        var name = labelOf(items[j]);
+        if (!service && SERVICE_LABELS[name]) service = items[j];
+        if (!token && (name === 'api token' || name === 'agent api' || items[j].getAttribute('data-ocean-api-tab') === '1')) {
+          token = items[j];
+        }
+      }
+      if (token && token.getAttribute('data-ocean-api-tab') !== '1') {
+        var extra = list.querySelector('[data-ocean-api-tab]');
+        if (extra) extra.remove();
+        reveal(list, token);
+        continue;
+      }
+      if (!service) continue;
+      if (!token) token = makeTab(list, service);
+      if (service.nextElementSibling !== token) list.insertBefore(token, service.nextSibling);
+      reveal(list, token);
+    }
+  }
+
+  function watchTokenTab() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () {
+        queued = false;
+        pinTokenTab();
+      });
+    }
+    if (!window.__oceanTokenWatch) {
+      window.__oceanTokenWatch = true;
+      var push = history.pushState;
+      var replace = history.replaceState;
+      history.pushState = function () {
+        var result = push.apply(this, arguments);
+        schedule();
+        return result;
+      };
+      history.replaceState = function () {
+        var result = replace.apply(this, arguments);
+        schedule();
+        return result;
+      };
+      window.addEventListener('popstate', schedule);
+    }
+    if (document.body) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    schedule();
+  }
+
   window.OceanAgentSettings = { render: function (container) { render(container, true); } };
   ensureStyle();
   var root = document.getElementById('ocean-agent-root');
   if (root) render(root, true);
+  else watchTokenTab();
 })();
