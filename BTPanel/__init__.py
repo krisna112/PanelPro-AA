@@ -1460,6 +1460,21 @@ def ocean_waf_api(pdata=None):
     )
 
 
+@app.route('/ocean_disk_analysis', methods=method_all)
+@app.route(route_v2 + '/ocean_disk_analysis', methods=method_all)
+def ocean_disk_analysis_api(pdata=None):
+    # Disk Analysis & Junk Cleaner bawaan Ocean Panel. Login & CSRF tetap wajib.
+    comReturn = comm.local()
+    if comReturn: return comReturn
+    import ocean_disk_analysis
+    return publicObject(
+        ocean_disk_analysis.ocean_disk_analysis(),
+        ('get_overview', 'scan_path', 'largest_files', 'scan_junk', 'clean_junk', 'delete_path'),
+        None,
+        pdata,
+    )
+
+
 @app.route('/api', methods=method_all)
 def api(pdata=None):
     # APP使用的API接口管理

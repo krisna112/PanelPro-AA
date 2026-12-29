@@ -266,6 +266,10 @@ class panelPlugin:
 
     #同步安装
     def install_sync(self,pluginInfo,get):
+        if pluginInfo.get('name') == 'disk_analysis':
+            import ocean_disk_analysis
+            return ocean_disk_analysis.stage_plugin_package(
+                self.__tmp_path, self.__install_path, self.__install_opt)
         import panelAuth
         try:
             token = panelAuth.panelAuth().create_serverid(None)['token']
@@ -377,7 +381,7 @@ class panelPlugin:
         if not pluginInfo: return public.return_msg_gettext(False, public.lang("The specified plugin does not exist!"))
         if pluginInfo['type'] != 5:
             pluginPath = self.__install_path + '/' + pluginInfo['name']
-            if pluginInfo['type'] != 6:
+            if pluginInfo['type'] != 6 and pluginInfo['name'] != 'disk_analysis':
                 download_url = session['download_url'] + '/install/plugin/' + pluginInfo['name'] + '_en/install.sh'
                 toFile = '/tmp/%s.sh' % pluginInfo['name']
                 public.downloadFile(download_url,toFile)
@@ -1104,8 +1108,27 @@ class panelPlugin:
                     else:
                         softInfo["php_ini"] = "/www/server/php/{}/etc/php.ini".format(v1)
 
-                return self.check_status(softInfo)
+                if sName == 'disk_analysis':
+                    import ocean_disk_analysis
+                    local_desc = ocean_disk_analysis.build_plugin_descriptor(self.__install_path)
+                    softInfo['endtime'] = 0
+                    softInfo['price'] = 0
+                    softInfo['type'] = 6
+                    softInfo['install_checks'] = local_desc['install_checks']
+                    softInfo['uninstall_checks'] = local_desc['uninstall_checks']
+                    softInfo['uninsatll_checks'] = local_desc['uninsatll_checks']
+                    softInfo['ps'] = local_desc['ps']
+                data = self.check_status(softInfo)
+                if sName == 'disk_analysis':
+                    data['endtime'] = 0
+                    if data.get('setup'):
+                        data['status'] = True
+                        data['admin'] = True
+                return data
 
+        if sName == 'disk_analysis':
+            import ocean_disk_analysis
+            return ocean_disk_analysis.build_plugin_descriptor(self.__install_path)
         return False
 
 
@@ -2000,7 +2023,7 @@ class panelPlugin:
         filename = self.__install_path + '/' + get.name + '/index.html'
         if not os.path.exists(filename): return public.return_msg_gettext(False, public.lang("This plugin does NOT have template!"))
         mimetype = 'text/html'
-        cache_time = 0 if public.is_debug() else 86400
+        cache_time = 0 if (public.is_debug() or get.name == 'disk_analysis') else 86400
         self.plugin_open_total(get.name)
         import flask
         if flask.__version__ < "2.1.0":
@@ -2473,6 +2496,10 @@ class panelPlugin:
             @return dict
         '''
         self.__plugin_name = upgrade_plugin_name
+        if upgrade_plugin_name == 'disk_analysis':
+            import ocean_disk_analysis
+            return ocean_disk_analysis.stage_plugin_package(
+                self.__tmp_path, self.__install_path, self.__install_opt)
         plugin_info = self.__get_plugin_find(upgrade_plugin_name)
         if not plugin_info:
             raise public.PanelError('Plugin not found')

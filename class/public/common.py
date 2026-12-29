@@ -9370,6 +9370,13 @@ def re_download_main(plugin_name, plugin_path=None):
 
 # 运行插件API
 def run_plugin(plugin_name: str, def_name: str, args: dict_obj):
+    if plugin_name == 'disk_analysis':
+        import ocean_disk_analysis
+        svc = ocean_disk_analysis.ocean_disk_analysis()
+        fn = getattr(svc, def_name, None)
+        if not callable(fn):
+            return {'status': False, 'msg': 'Unknown disk_analysis action: %s' % def_name}
+        return fn(args)
     import PluginLoader
     res = PluginLoader.plugin_run(plugin_name, def_name, args)
     if isinstance(res, dict):
@@ -9381,8 +9388,16 @@ def run_plugin(plugin_name: str, def_name: str, args: dict_obj):
 
 
 def run_plugin_v2(plugin_name: str, def_name: str, args: dict_obj):
-    import PluginLoader
-    res = PluginLoader.plugin_run(plugin_name, def_name, args)
+    if plugin_name == 'disk_analysis':
+        import ocean_disk_analysis
+        svc = ocean_disk_analysis.ocean_disk_analysis()
+        fn = getattr(svc, def_name, None)
+        if not callable(fn):
+            return return_message(-1, 0, 'Unknown disk_analysis action: %s' % def_name)
+        res = fn(args)
+    else:
+        import PluginLoader
+        res = PluginLoader.plugin_run(plugin_name, def_name, args)
     # print_log(res)
     if isinstance(res, dict):
         if 'status' in res and res['status'] == False and 'msg' in res:
