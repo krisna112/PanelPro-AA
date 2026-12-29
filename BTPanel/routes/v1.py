@@ -1647,7 +1647,10 @@ def panel_other(name=None, fun=None, stype=None):
             stype = tmp[1]
         if fun:
             if name == 'btwaf' and fun == 'index':
-                pass
+                return Response(
+                    '<!doctype html><html><head><meta charset="utf-8"><title>Ocean WAF</title></head><body></body></html>',
+                    content_type='text/html; charset=utf-8',
+                )
             elif name == 'firewall' and fun == 'get_file':
                 pass
             elif fun == 'static':

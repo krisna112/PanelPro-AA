@@ -3212,11 +3212,14 @@ def panel_other(name=None, fun=None, stype=None):
             if len(tmp) == 1: tmp.append('')
             stype = tmp[1]
         if fun:
-            # The WAF page is a browser document at /btwaf/index and does not
-            # send x-http-token. Keep this an elif chain so that document is
-            # not rejected. Other plugin actions still require the token.
+            # Ocean WAF replaces the legacy /btwaf/index plugin document. Serving
+            # the old plugin page inside view-waf.js loads legacy JS without
+            # apsess and hits /login?dologin=True, killing the active session.
             if name == 'btwaf' and fun == 'index':
-                pass
+                return Response(
+                    '<!doctype html><html><head><meta charset="utf-8"><title>Ocean WAF</title></head><body></body></html>',
+                    content_type='text/html; charset=utf-8',
+                )
             elif name == 'firewall' and fun == 'get_file':
                 pass
             elif fun == 'static':
@@ -6746,8 +6749,14 @@ def panel_other_v2(name=None, fun=None, stype=None):
             if len(tmp) == 1: tmp.append('')
             stype = tmp[1]
         if fun:
+            # Ocean WAF replaces the legacy /btwaf/index plugin document. Serving
+            # the old plugin page inside view-waf.js loads legacy JS without
+            # apsess and hits /login?dologin=True, killing the active session.
             if name == 'btwaf' and fun == 'index':
-                pass
+                return Response(
+                    '<!doctype html><html><head><meta charset="utf-8"><title>Ocean WAF</title></head><body></body></html>',
+                    content_type='text/html; charset=utf-8',
+                )
             elif name == 'firewall' and fun == 'get_file':
                 pass
             elif fun == 'static':
